@@ -7,7 +7,7 @@
   --btn-bg:var(--green); --btn-fg:var(--cream); --btn-bg-hover:#1C231E;
   --tag-bg:var(--cream); --tag-fg:var(--green); --amp:var(--coral);
   --display:Alice,Georgia,Cambria,'Times New Roman',serif;
-  --body:Calibri,Carlito,'Segoe UI',ui-sans-serif,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  --body:'Albert Sans',Calibri,Carlito,'Segoe UI',ui-sans-serif,-apple-system,Roboto,Arial,sans-serif;
   --measure:64ch; --pad:clamp(1.25rem,5vw,3rem); --gutter:clamp(2.5rem,7vw,5.5rem);
 }
 :root.tint{--ground:#DDE6EA}
@@ -177,6 +177,19 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 .note{margin-left:auto;max-width:30ch;font-size:.8125rem}
+/* ---------- How we work: dark ethos band above the closer ---------- */
+.ethos{background:var(--green);color:var(--cream);text-align:center}
+.ethos .eyebrow{color:var(--cream);opacity:.55}
+.ethos h2{color:var(--cream);max-width:24ch;margin:0 auto;letter-spacing:-.02em;
+  font-size:clamp(1.7rem,1.3rem + 1.8vw,2.6rem)}
+.ethos p{color:var(--cream);opacity:.85;margin:1.2rem auto 0;max-width:46ch}
+.ethos b{color:var(--cream);font-weight:600}
+.ethos .pillars{font-family:var(--display);opacity:1;margin-top:1.6rem;
+  font-size:clamp(1.25rem,1.1rem + .7vw,1.6rem)}
+.held-dark{text-align:left;display:inline-block;opacity:.6;max-width:42ch;font-size:.8125rem;
+  border-left-color:rgba(250,248,244,.45);margin-top:2.25rem!important}
+.ethos + .closer{border-top:1px solid rgba(250,248,244,.18)}
+
 /* ---------- Amae steal: budget-led routing ---------- */
 .budget{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin-top:2rem}
 .bud{display:flex;flex-direction:column;gap:.3rem;background:var(--surface);border:1px solid var(--mist);
@@ -229,7 +242,7 @@ footer a:hover{color:var(--ink)}
   <section class="hero">
     <div class="wrap">
       <p class="opener reveal">You know she&rsquo;s about to go through a life&#8209;changing experience. You just don&rsquo;t know what would actually help.</p>
-      <h1 class="reveal">Nobody prepares you for the fourth trimester. <span>We do.</span></h1>
+      <h1 class="reveal">Nobody really prepares you for the fourth trimester. <span>We do.</span></h1>
       <p class="lede reveal">Post&#8209;birth recovery kits and journals, for body and for mind, beyond the first 42 days.</p>
       <div class="paths reveal">
         <a class="btn" href="#join">Gifting for someone else</a>
@@ -244,13 +257,31 @@ footer a:hover{color:var(--ink)}
 
   <section class="band chips-band">
     <div class="wrap">
-      <p class="eyebrow">Built with mothers from day one</p>
+      <p class="eyebrow">Built with mothers &amp; birth parents from day one</p>
       <ul class="chips">
-        <li>130+ mothers surveyed</li>
+        <li>130+ mothers &amp; birth parents surveyed</li>
+        <li>115+ gift buyers surveyed</li>
         <li>Clinically reviewed</li>
-        <li>For body and for mind</li>
         <li>Beyond the first 42 days</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="band" id="building">
+    <div class="wrap">
+      <p class="eyebrow">What we&rsquo;re building</p>
+      <h2 class="statement sm">A platform that makes it easy to gift care.</h2>
+      <p class="prose" style="margin-top:1.4rem;color:var(--muted)">Most gifts for new parents are for the baby. We&rsquo;re building one for the parent &mdash; the care and help that make the weeks after birth easier.</p>
+      <div class="probs" style="margin-top:2rem">
+        <div class="prob">
+          <h3>Home recovery kits</h3>
+          <p>Made to be given, or chosen for yourself.</p>
+        </div>
+        <div class="prob">
+          <h3>Service vouchers</h3>
+          <p>When you can&rsquo;t be there in person, send the help instead. Physiotherapy, postnatal massage, ready&#8209;made meals and mother&rsquo;s help.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -271,11 +302,31 @@ footer a:hover{color:var(--ink)}
   <section class="band">
     <div class="wrap stack prose">
       <p class="eyebrow">The research</p>
-      <h2>Mothers know best</h2>
-      <p>We asked over 130 mothers what they actually needed after giving birth. They told us what they wished someone had given them.</p>
+      <h2>Mothers &amp; birth parents know best</h2>
+      <p>We asked over 130 mothers and birth parents what they actually needed after giving birth, and over 115 of the people who buy gifts for them. They told us what they wished someone had given them.</p>
       <p class="held"><span class="heldtag">Figures on hold &mdash; awaiting citable sample and date</span>
         78% had never received a recovery kit of any kind. 40% didn&rsquo;t know the NHS offered perinatal mental health support. One in five felt their emotional wellbeing wasn&rsquo;t taken seriously.</p>
       <p class="pull">So we built the thing they described.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Still listening</p>
+      <h2 class="statement sm">We&rsquo;re not finished asking.</h2>
+      <div class="probs" style="margin-top:2rem">
+        <div class="prob">
+          <h3>There is no one mode of recovery.</h3>
+          <p>fourth &amp; beyond is shaped by a multitude of postpartum experiences. If you&rsquo;ve given birth in the past 24 months, tell us what actually helped, what didn&rsquo;t, and everything in between.</p>
+          <p style="margin-top:1rem"><a class="btn" href="https://form.typeform.com/to/C1bWFyop">Fill the survey</a></p>
+        </div>
+        <div class="prob">
+          <h3>Make the gift count.</h3>
+          <p>Built with the community who buys for the parents, too. If you&rsquo;ve bought a gift for a new parent in the last 12 months, or plan to, every response helps us build something worth giving.</p>
+          <p class="micro" style="margin-top:.6rem">Plus a chance to win a &pound;30 John Lewis gift voucher.</p>
+          <p style="margin-top:1rem"><a class="btn" href="https://form.typeform.com/to/PUT0bJxc">Fill the survey</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -323,7 +374,7 @@ footer a:hover{color:var(--ink)}
         </details>
         <details class="product">
           <summary><span class="pname">Service Vouchers</span><span class="pmeta">Add&#8209;on</span></summary>
-          <div class="pbody"><p>Physiotherapy, counselling, night nanny support and ready&#8209;made meals. For when what she needs is a person, not a product.</p></div>
+          <div class="pbody"><p>Physiotherapy, postnatal massage, ready&#8209;made meals and mother&rsquo;s help. For when what she needs is a person, not a product.</p></div>
         </details>
       </div>
       <p class="choose"><b>Gifting? Send the Full kit.</b> Nobody knows in advance how the birth will go &mdash; including her.</p>
@@ -374,6 +425,18 @@ footer a:hover{color:var(--ink)}
         <details><summary>Is this medical advice?</summary><div class="fbody"><p>No. Everything is clinically reviewed, but it doesn&rsquo;t replace advice from your midwife, GP or health visitor.</p></div></details>
         <details><summary>When do you launch?</summary><div class="fbody"><p>Spring 2027. Founding members get first access.</p></div></details>
       </div>
+    </div>
+  </section>
+
+
+  <section class="ethos">
+    <div class="wrap">
+      <p class="eyebrow">How we work</p>
+      <h2>Give care, not just things.</h2>
+      <p>Lived experience, expert guidance, and <b>2% of our revenue goes to the PANDAS Foundation</b> &mdash; perinatal mental health support.</p>
+      <p class="pillars">Information. Choice. Recovery.</p>
+      <p class="held held-dark"><span class="heldtag">On hold &mdash; awaiting a written agreement with PANDAS</span>
+        UK charity rules require a written commercial participator agreement before a &ldquo;2% of our revenue&rdquo; claim can be published. Everything else in this section can go live today.</p>
     </div>
   </section>
 
