@@ -135,6 +135,19 @@ main{flex:1;padding:18px 16px 110px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:15px}
 .chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--sage)}
+#v-ms .mssec{display:none}
+#v-ms[data-open=prep] [data-sec=prep],#v-ms[data-open=people] [data-sec=people],#v-ms[data-open=birth] [data-sec=birth],#v-ms[data-open=ms] [data-sec=ms]{display:block}
+#v-ms:not([data-open=""]) #mshub{display:none}
+.mshead{padding:4px 2px 6px}.mshead h2{margin:0;font:400 28px Alice,serif}.mshead p{margin:4px 0 0}
+.mstile{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;color:inherit;text-decoration:none}
+.mstile .mi{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--mid)}
+.mstile .mi svg{width:26px;height:26px}
+.mstile .mt{flex:1;min-width:0}.mstile b{display:block;font:400 19px/1.25 Alice,serif;color:var(--ink)}
+.mstile small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.mstile em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;color:var(--mid);background:var(--cream);border-radius:999px;padding:3px 10px;margin-top:8px}
+.mstile .chev{flex:none;width:20px;height:20px;color:var(--soft)}
+.msback{display:inline-flex;align-items:center;gap:4px;color:var(--mid);text-decoration:none;font-size:15px;font-weight:600;margin:-4px 0 8px -4px;padding:6px 4px}
+.msback svg{width:20px;height:20px}
 .mcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 14px 12px;margin-top:12px}
 .mcard h3{margin:0 0 2px;font:400 20px Alice,serif}
 .grp{margin:14px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
@@ -243,7 +256,8 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
         <div id="pats"></div>
       </section>
       <section class="view" id="v-ms">
-        <div class="card"><h2>Getting ready for an appointment</h2><p class="muted">Fill this in and it turns into what to say. Show it on your phone, or copy it.</p>
+        <div id="mshub"></div>
+        <div class="card mssec" data-sec="prep"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>Getting ready for an appointment</h2><p class="muted">Fill this in and it turns into what to say. Show it on your phone, or copy it.</p>
           <label class="l" for="p-what">What's been happening?</label><textarea id="p-what" data-p="what" placeholder="e.g. headaches every afternoon"></textarea>
           <label class="l" for="p-when">When did it start?</label><input type="text" id="p-when" data-p="when" placeholder="e.g. last Tuesday">
           <label class="l">Is it changing?</label><div class="chips" id="p-change"></div>
@@ -251,14 +265,14 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
           <div class="script" id="script"></div>
           <p class="muted" style="margin-top:12px">Questions you can always ask: Does this need checking? What would mean I should call back sooner? Who do I call out of hours?</p>
           <div class="row"><button class="btn ghost" id="copyscript">Copy what to say</button><span class="msg" id="smsg" aria-live="polite"></span></div></div>
-        <div class="card"><h2>My people</h2><p class="muted">Who can you reach out to without explaining everything? Kept on this phone only.</p><div id="people"></div>
+        <div class="card mssec" data-sec="people"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My people</h2><p class="muted">Who can you reach out to without explaining everything? Kept on this phone only.</p><div id="people"></div>
           <form class="row" id="padd"><input type="text" id="pname" placeholder="Name" aria-label="Name" style="flex:1"><button class="btn">Add</button></form></div>
-        <div class="card"><h2>My birth, in my words</h2><p class="muted">Only if it feels useful, and at your own pace. Many NHS maternity units offer a birth reflections appointment, where you can go through your notes with a midwife. You can ask for one.</p>
+        <div class="card mssec" data-sec="birth"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My birth, in my words</h2><p class="muted">Only if it feels useful, and at your own pace. Many NHS maternity units offer a birth reflections appointment, where you can go through your notes with a midwife. You can ask for one.</p>
           <label class="l" for="b-stand">What stands out to me about the birth</label><textarea id="b-stand" data-b="stand"></textarea>
           <label class="l" for="b-conf">Moments that felt confusing, rushed or unclear</label><textarea id="b-conf" data-b="unclear"></textarea>
           <label class="l" for="b-q">Questions I still have</label><textarea id="b-q" data-b="questions"></textarea>
           <p class="muted" style="margin-top:10px" id="bsaved">Saves as you type.</p></div>
-        <div class="card"><h2>Milestones</h2><p class="muted">Tick them off in your own time. There's no right order.</p><div id="mslist"></div>
+        <div class="card mssec" data-sec="ms"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>Milestones</h2><p class="muted">Tick them off in your own time. There's no right order.</p><div id="mslist"></div>
           <form class="row" id="msadd"><input type="text" id="msnew" placeholder="Add your own" aria-label="New milestone" style="flex:1"><button class="btn">Add</button></form></div>
       </section>
       <section class="view" id="v-help">
@@ -427,7 +441,25 @@ function scriptText(){
 }
 function renderScript(){const t=scriptText();$('script').textContent=t||'Fill in what\'s been happening and your words appear here.';$('script').style.opacity=t?1:.6}
 function renderRefl(){const d=S.days[ymd(new Date())]||{};for(const el of document.querySelectorAll('[data-r]'))if(document.activeElement!==el)el.value=d[el.dataset.r]||''}
+const MSSEC=[
+ ['prep','Getting ready for an appointment','Turn what\'s happening into what to say','<path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5z"/><path d="M9 13h6M9 16h4"/>'],
+ ['people','My people','Who you can reach out to','<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14c3 0 6 2 6 5"/>'],
+ ['birth','My birth, in my words','Only if and when it feels useful','<path d="M5 4h10l4 4v12H5z"/><path d="M8 12h8M8 16h5"/>'],
+ ['ms','Milestones','Little firsts, in your own time','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>']];
+let msSec=null;
+function msStatus(k){
+  if(k=='prep')return S.prep.what?'Ready to show':'';
+  if(k=='people')return S.people.length?S.people.length+(S.people.length==1?' person':' people'):'';
+  if(k=='birth')return Object.values(S.debrief).some(v=>v&&v.trim())?'Started':'';
+  if(k=='ms'){const n=S.ms.filter(m=>m.d).length;return n?`${n} of ${S.ms.length} ticked`:''}
+}
+function renderHub(){
+  $('mshub').innerHTML=`<div class="mshead"><h2>My space</h2><p class="muted">Private to you, kept on this phone. Open one when it helps.</p></div>`+
+    MSSEC.map(([k,t,sub,svg])=>{const st=msStatus(k);return `<a class="mstile" href="#ms-${k}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></span><span class="mt"><b>${esc(t)}</b><small>${esc(sub)}</small>${st?`<em>${esc(st)}</em>`:''}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('');
+  $('v-ms').dataset.open=msSec||'';
+}
 function renderMs(){
+  renderHub();
   $('mslist').innerHTML=S.ms.map((m,i)=>`<label class="ms"><input type="checkbox" data-mi="${i}" ${m.d?'checked':''}><span>${esc(m.t)}</span><small>${m.d?esc(dayName(m.d)):''}</small></label>`).join('');
 }
 const RICON=['<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>','<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>','<path d="M4 6h16v10H9l-5 4z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'];
@@ -689,7 +721,7 @@ if('serviceWorker' in navigator&&location.protocol!='file:'&&!framed){
 }
 
 /* ---------- routing and start ---------- */
-function route(){const h=location.hash.slice(1);view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
+function route(){let h=location.hash.slice(1);msSec=null;if(/^ms-(prep|people|birth|ms)$/.test(h)){msSec=h.slice(3);h='ms'}view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(view=='ms'&&S)renderHub();if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
 addEventListener('hashchange',route);
 function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
 function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist()}
