@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postpartum Healing Tracker</title>
+<meta name="claude:search" content="A postpartum recovery tracker with a daily check-in for pain, mood, energy, sleep, bleeding, symptoms and self-care. A twelve-week calendar grid colours each day by how recovery is going, with a trend chart, milestones, appointments and warning signs. Similar to a Notion healing tracker template or a recovery journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, calm, everyday care
+   IDEA the recovery calendar a midwife hands you at discharge: twelve weeks of small squares to fill in
+   PICTURE a 12-week day grid, each square tinted rose by that day's recovery score, today ringed
+   COLOUR white ground, peony blush band, berry ink, deep rose accent, sage for self-care
+   TYPE Fraunces display + Nunito Sans text
+   LAYOUT blush band with title, day count and grid full width; then check-in beside trends; milestones, visits, history */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f15);--ink:light-dark(#3a1027,#f6e4ec);--soft:light-dark(#7d5568,#c9a6b6);--band:light-dark(#fbe3ea,#2c1520);--panel:light-dark(#fff,#22131b);--line:light-dark(#ecd3dc,#4a2a39);--rose:light-dark(#c2185b,#f06292);--sage:light-dark(#4f7d63,#8cc3a2);--warn:light-dark(#b3261e,#ff8a80);--c0:light-dark(#f7d7e1,#3d1d2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:14px}
+h3{font-size:18px;font-weight:500;margin:18px 0 8px}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band)}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.day{font-family:Fraunces,Georgia,serif;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--rose);white-space:nowrap}
+.day small{display:block;font:600 14px "Nunito Sans",sans-serif;color:var(--soft);margin-top:6px}
+.birth{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:2.6em repeat(12,minmax(0,1fr));gap:5px;font-size:13px;color:var(--soft)}
+.grid .wk{text-align:center;white-space:nowrap}
+.grid .dl{align-self:center;white-space:nowrap}
+.cell{aspect-ratio:1;border-radius:6px;border:1px solid var(--line);background:var(--panel);padding:0;cursor:pointer;max-height:46px;transition:transform .15s}
+.cell:hover{transform:scale(1.08)}
+.cell.fut{opacity:.45;cursor:default}.cell.fut:hover{transform:none}
+.cell.today{outline:2.5px solid var(--ink);outline-offset:1px}
+.cell.sel{outline:2.5px solid var(--rose);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 24px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.stat b{display:block;font:500 28px/1.1 Fraunces,Georgia,serif;white-space:nowrap}
+.stat span{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px)}
+label{font-weight:600;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+input,textarea,select{font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px}
+textarea{width:100%;min-height:72px;resize:vertical;margin-top:6px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible{outline:2.5px solid var(--rose);outline-offset:2px}
+.sl{margin-top:16px}
+.sl .top2{display:flex;justify-content:space-between;gap:10px}
+.sl output{font-weight:700;color:var(--rose);white-space:nowrap}
+input[type=range]{width:100%;appearance:none;background:transparent;border:0;padding:0;min-height:36px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c0),var(--rose))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c0),var(--rose))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--bg);border:3px solid var(--rose)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font:600 14px "Nunito Sans",sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.chips.care .chip[aria-pressed=true]{background:var(--sage);border-color:var(--sage)}
+.btn{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--rose);background:var(--rose);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--rose)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.msg{font-size:14px;color:var(--sage);font-weight:700}
+.fig{position:relative;height:240px;margin-top:6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "Nunito Sans",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.keys{display:flex;gap:16px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.keys i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:4px;margin-right:5px}
+.alert{border:1.5px solid var(--warn);color:var(--warn);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:16px;display:none}
+.warn ul{padding-left:20px;margin:6px 0 10px}.warn li{margin:4px 0}
+.warn p{margin:8px 0;font-size:15px}
+.nowrap{white-space:nowrap}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list li:last-child{border-bottom:0}
+.ms{display:flex;gap:10px;align-items:center}
+.ms input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--sage)}
+.ms.done span{color:var(--soft);text-decoration:line-through}
+.when{font-size:14px;color:var(--soft);white-space:nowrap}
+.x{background:none;border:0;color:var(--soft);font-size:20px;cursor:pointer;min-width:36px;min-height:36px;border-radius:8px}
+.x:hover{color:var(--warn)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:12px}
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist th{text-align:left;font-weight:700;color:var(--soft);border-bottom:1px solid var(--line);padding:8px 6px;font-size:14px}
+.hist td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}
+.hist td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist tr{cursor:pointer}.hist tbody tr:hover{background:var(--band)}
+.empty{color:var(--soft);font-size:15px;padding:8px 0}
+.scroll{overflow-x:auto}
+.foot{font-size:13px;color:var(--soft)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{gap:3px;grid-template-columns:2.2em repeat(12,minmax(0,1fr))}.cell{border-radius:4px}.add{grid-template-columns:minmax(0,1fr)}.hist{font-size:13px}.hist .hide{display:none}}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Postpartum healing tracker</h1>
+      <div class="birth"><label for="birth">Baby's birthday</label><input type="date" id="birth"><select id="btype" aria-label="Birth type"><option value="vaginal">Vaginal birth</option><option value="c-section">C-section</option></select></div>
+    </div>
+    <div class="day" id="dayno">Day –<small id="daysub"></small></div>
+  </div>
+  <div class="grid" id="grid" aria-label="Recovery calendar, 12 weeks"></div>
+  <div class="legend"><span>Recovery score:</span><span><i style="background:var(--c0)"></i>tough day</span><span><i style="background:color-mix(in srgb,var(--rose) 55%,var(--c0))"></i>okay</span><span><i style="background:var(--rose)"></i>good day</span><span><i></i>not logged</span><span>Tap a day to log or edit it.</span></div>
+  <div class="stats" id="stats"></div>
+  <p class="note" id="sample" hidden>Showing sample days so you can see how it works. Set the birthday or save a check-in and they disappear.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <form class="panel" id="form">
+    <div class="alert" id="alert" role="alert"></div>
+    <h2>Daily check-in</h2>
+    <div class="row" style="margin-top:0"><label for="fdate">Date</label><input type="date" id="fdate" required></div>
+    <div class="sl"><div class="top2"><label for="pain">Pain</label><output id="painO"></output></div><input type="range" id="pain" min="0" max="10" value="4"></div>
+    <div class="sl"><div class="top2"><label for="mood">Mood</label><output id="moodO"></output></div><input type="range" id="mood" min="1" max="5" value="3"></div>
+    <div class="sl"><div class="top2"><label for="energy">Energy</label><output id="energyO"></output></div><input type="range" id="energy" min="1" max="5" value="3"></div>
+    <div class="row"><label for="sleep">Sleep (hours, total)</label><input type="number" id="sleep" min="0" max="24" step="0.5" style="width:7em" value="5"></div>
+    <h3>Bleeding (lochia)</h3><div class="chips" id="bleed" role="radiogroup"></div>
+    <h3>Symptoms</h3><div class="chips" id="sym"></div>
+    <h3>Self-care done</h3><div class="chips care" id="care"></div>
+    <h3><label for="meds">Medication taken</label></h3><input id="meds" style="width:100%" placeholder="e.g. ibuprofen 600mg 8am, 4pm">
+    <h3><label for="notes">Notes and small wins</label></h3><textarea id="notes"></textarea>
+    <div class="actions"><button class="btn" type="submit">Save check-in</button><button class="btn ghost" type="button" id="del">Delete this day</button><span class="msg" id="msg" aria-live="polite"></span></div>
+  </form>
+  <div>
+    <div class="panel">
+      <h2 id="trendT">How you're trending</h2>
+      <div class="keys"><span><i style="background:var(--rose)"></i>Pain (0–10)</span><span><i style="background:var(--sage)"></i>Mood ×2</span><span><i style="background:var(--soft)"></i>Sleep (h)</span></div>
+      <div class="fig"><svg id="chart" role="img" aria-label="Pain, mood and sleep over the last 14 logged days"></svg></div>
+      <div class="actions"><button class="btn ghost sm" type="button" id="copy">Copy last 7 days for my provider</button><span class="msg" id="cmsg" aria-live="polite"></span></div>
+    </div>
+    <div class="panel warn" style="margin-top:20px">
+      <h2>Call your provider now if you have</h2>
+      <ul>
+        <li>Bleeding that soaks a pad in an hour, or clots bigger than an egg</li>
+        <li>Fever of 100.4°F / 38°C or higher</li>
+        <li>Severe headache that won't go away, or vision changes</li>
+        <li>Pain, redness or swelling in one calf or leg</li>
+        <li>Incision or stitches that are red, hot, opening or oozing</li>
+        <li>Foul-smelling discharge</li>
+      </ul>
+      <p><b>Call emergency services (911 in the US, 999 UK, 112 EU)</b> for chest pain, trouble breathing, a seizure, or thoughts of harming yourself or your baby.</p>
+      <p>Feeling low or anxious for more than two weeks is common and treatable. US: National Maternal Mental Health Hotline <span class="nowrap">1-833-852-6262</span> (24/7, call or text). Postpartum Support International helpline <span class="nowrap">1-800-944-4773</span>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div class="panel">
+    <h2>Recovery milestones</h2>
+    <ul class="list" id="mslist"></ul>
+    <form class="add" id="msadd"><input id="msnew" aria-label="New milestone" placeholder="Add a milestone"><button class="btn sm" type="submit">Add</button></form>
+  </div>
+  <div class="panel">
+    <h2>Appointments</h2>
+    <ul class="list" id="aplist"></ul>
+    <form class="add" id="apadd"><input id="apname" aria-label="Appointment" placeholder="e.g. Pelvic floor PT" required><input type="date" id="apdate" aria-label="Appointment date" required><button class="btn sm" type="submit">Add</button></form>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap panel">
+  <h2>Check-in history</h2>
+  <div class="scroll"><table class="hist"><thead><tr><th>Date</th><th class="n">Day</th><th class="n">Pain</th><th class="n">Mood</th><th class="n">Sleep</th><th>Bleeding</th><th class="hide">Notes</th></tr></thead><tbody id="hist"></tbody></table></div>
+  <p class="foot" id="store">Your entries are saved privately to your account.</p>
+</div></section>
+
+<script>
+{
+const BLEED=['None','Spotting','Light','Moderate','Heavy'];
+const SYM=['Cramping','Perineal soreness','Incision pain','Breast engorgement','Sore nipples','Swelling','Headache','Constipation','Night sweats','Hemorrhoids','Anxiety','Tearful','Fever'];
+const CARE=['Drank water','Took meds','Sitz bath / peri bottle','Short walk','Pelvic floor','Nap','Ate a real meal','Showered','Asked for help','Time outside'];
+const MOODS=['Very low','Low','Okay','Good','Great'];
+const ENER=['Drained','Tired','Steady','Good','Energised'];
+const DEF_MS=['First shower at home','First short walk outside','Pain manageable without meds','Bleeding has stopped','First outing with baby','6-week postpartum checkup','Cleared for exercise','Started pelvic floor therapy'];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>parse(s).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const today=()=>ymd(new Date());
+
+let S={profile:null,entries:{},ms:null,appts:[]},sample=false,db=null,col=null,sel=today();
+
+function makeSample(){
+  const b=addDays(today(),-12);S.profile={birth:b,type:'vaginal'};S.entries={};
+  const rows=[[7,2,1,3,4],[7,2,2,3.5,4],[6,2,2,4,4],[6,1,2,4,3],[5,2,2,4.5,3],[5,3,3,5,3],[4,3,3,4,3],[4,3,3,5.5,2],[3,4,3,5,2],[4,3,3,4.5,2],[3,4,4,6,2],[2,4,4,5.5,1]];
+  rows.forEach((r,i)=>{const d=addDays(b,i+1);S.entries[d]={date:d,pain:r[0],mood:r[1],energy:r[2],sleep:r[3],bleed:r[4],sym:i<5?['Cramping','Perineal soreness']:i==8?['Tearful']:['Breast engorgement'],care:['Drank water','Took meds',...(i>5?['Short walk']:[])],meds:i<7?'Ibuprofen 600mg x3':'',notes:i==11?'Walked to the corner and back. Felt like me for a minute.':i==8?'Cried at a commercial. Partner took the night feed.':''}});
+  S.ms=DEF_MS.map((t,i)=>({t,d:i<2?addDays(b,i*4+4):''}));
+  S.appts=[{n:'Lactation consultant',d:addDays(today(),2)},{n:'6-week postpartum checkup',d:addDays(b,42)}];
+  sample=true;
+}
+function dropSample(){if(!sample)return;sample=false;const keep=S.profile;S.entries={};S.ms=DEF_MS.map(t=>({t,d:''}));S.appts=[];S.profile=keep}
+
+const score=e=>Math.round((e.mood-1)/4*35+(e.energy-1)/4*25+(10-e.pain)/10*40);
+const tint=v=>`color-mix(in srgb,var(--rose) ${Math.round(v)}%,var(--c0))`;
+
+function renderGrid(){
+  const b=S.profile?.birth,t=today(),g=$('grid');let h='<span></span>';
+  for(let w=0;w<12;w++)h+=`<span class="wk">${window.innerWidth<600?w+1:'Wk '+(w+1)}</span>`;
+  for(let d=0;d<7;d++){
+    h+=`<span class="dl">D${d+1}</span>`;
+    for(let w=0;w<12;w++){
+      const n=w*7+d+1;
+      if(!b){h+=`<button class="cell fut" disabled aria-label="Day ${n}"></button>`;continue}
+      const ds=addDays(b,n-1),e=S.entries[ds],fut=ds>t;
+      const st=e?`style="background:${tint(score(e))};border-color:transparent"`:'';
+      h+=`<button type="button" class="cell${fut?' fut':''}${ds==t?' today':''}${ds==sel?' sel':''}" data-d="${ds}" ${fut?'disabled':''} ${st} aria-label="Day ${n}, ${fmt(ds)}${e?', score '+score(e):', not logged'}" title="Day ${n} · ${fmt(ds)}${e?' · score '+score(e):''}"></button>`;
+    }
+  }
+  g.innerHTML=h;
+}
+function renderHead(){
+  const b=S.profile?.birth;$('birth').value=b||'';$('btype').value=S.profile?.type||'vaginal';
+  if(!b){$('dayno').innerHTML='Day –<small>Set the birthday to start</small>';return}
+  const n=diff(b,today())+1;
+  $('dayno').innerHTML=`Day ${n}<small>Week ${Math.ceil(n/7)} postpartum${n<=42?' · '+(42-n)+' days to the 6-week mark':''}</small>`;
+}
+function renderStats(){
+  const es=Object.values(S.entries).sort((a,b)=>a.date<b.date?-1:1),l=es.slice(-3),p=es.slice(-6,-3);
+  const avg=(a,k)=>a.length?a.reduce((s,e)=>s+(+e[k]||0),0)/a.length:null;
+  const pn=avg(l,'pain'),pp=avg(p,'pain'),sl=avg(es.slice(-7),'sleep'),last=es.at(-1);
+  const care=es.slice(-7).reduce((s,e)=>s+(e.care?.length||0),0);
+  const trend=pn!=null&&pp!=null?(pn<pp?'easing':pn>pp?'rising':'steady'):'';
+  $('stats').innerHTML=[
+    [pn!=null?pn.toFixed(1)+'/10':'–','Pain, last 3 days'+(trend?' · '+trend:'')],
+    [last?BLEED[last.bleed]:'–','Bleeding at last check-in'],
+    [sl!=null?sl.toFixed(1)+' h':'–','Average sleep, last 7 days'],
+    [String(care),'Self-care moments this week'],
+    [String(es.length),'Days logged']
+  ].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('sample').hidden=!sample;
+}
+function chips(el,list,on,radio){el.innerHTML=list.map((t,i)=>`<button type="button" class="chip" ${radio?'role="radio"':''} aria-pressed="${radio?on===i:on.includes(t)}" data-v="${radio?i:esc(t)}">${esc(t)}</button>`).join('')}
+function loadForm(d){
+  sel=d;const e=S.entries[d];$('fdate').value=d;
+  $('pain').value=e?.pain??4;$('mood').value=e?.mood??3;$('energy').value=e?.energy??3;$('sleep').value=e?.sleep??5;
+  chips($('bleed'),BLEED,e?.bleed??2,true);chips($('sym'),SYM,e?.sym||[]);chips($('care'),CARE,e?.care||[]);
+  $('meds').value=e?.meds||'';$('notes').value=e?.notes||'';$('del').hidden=!e;outs();renderGrid();checkAlert();
+}
+function outs(){$('painO').textContent=$('pain').value+' / 10';$('moodO').textContent=MOODS[$('mood').value-1];$('energyO').textContent=ENER[$('energy').value-1]}
+const pressed=el=>[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.v);
+function checkAlert(){
+  const s=pressed($('sym')),bl=+pressed($('bleed'))[0],a=$('alert'),m=[];
+  if(bl==4)m.push('Heavy bleeding: if you soak a pad in an hour or pass large clots, call your provider now.');
+  if(s.includes('Fever'))m.push('Fever: at 100.4°F / 38°C or higher, call your provider today.');
+  a.textContent=m.join(' ');a.style.display=m.length?'block':'none';
+}
+function drawChart(){
+  const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const es=Object.values(S.entries).sort((a,b)=>a.date<b.date?-1:1).slice(-14);
+  if(es.length<2){$('trendT').textContent="How you're trending";s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Log two days to see your trend</text>`;return}
+  const L=28,R=12,T=10,B=26,x=i=>L+i*(W-L-R)/(es.length-1),y=v=>T+(1-v/10)*(H-T-B);
+  const line=(k,f,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${es.map((e,i)=>x(i).toFixed(1)+','+y(Math.min(10,f(e))).toFixed(1)).join(' ')}"/>`;
+  let h='';for(const v of[0,5,10])h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const step=W<520?Math.ceil(es.length/4):Math.ceil(es.length/7);
+  es.forEach((e,i)=>{if(i%step==0||i==es.length-1)h+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${esc(fmt(e.date))}</text>`});
+  h+=line('sleep',e=>+e.sleep||0,'var(--soft)',2)+line('mood',e=>e.mood*2,'var(--sage)',3)+line('pain',e=>e.pain,'var(--rose)',3.5);
+  const le=es.at(-1);h+=`<circle cx="${x(es.length-1)}" cy="${y(le.pain)}" r="5" fill="var(--rose)"/>`;
+  s.innerHTML=h;
+  const f=es[0].pain,l=le.pain;$('trendT').textContent=l<f?`Pain down from ${f} to ${l}`:l>f?`Pain up from ${f} to ${l}`:"How you're trending";
+}
+function renderMs(){
+  $('mslist').innerHTML=S.ms.map((m,i)=>`<li><label class="ms${m.d?' done':''}"><input type="checkbox" data-i="${i}" ${m.d?'checked':''}><span>${esc(m.t)}</span></label><span>${m.d?`<span class="when">${esc(fmt(m.d))}</span>`:''}<button class="x" data-xm="${i}" aria-label="Remove ${esc(m.t)}">×</button></span></li>`).join('')||'<li class="empty">No milestones yet.</li>';
+}
+function renderAp(){
+  const t=today(),a=[...S.appts].sort((x,y)=>x.d<y.d?-1:1);
+  $('aplist').innerHTML=a.map(p=>`<li><span><b>${esc(p.n)}</b><br><span class="when">${esc(parse(p.d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}${p.d<t?' · past':p.d==t?' · today':' · in '+diff(t,p.d)+' days'}</span></span><button class="x" data-xa="${S.appts.indexOf(p)}" aria-label="Remove ${esc(p.n)}">×</button></li>`).join('')||'<li class="empty">No appointments yet.</li>';
+}
+function renderHist(){
+  const b=S.profile?.birth,es=Object.values(S.entries).sort((a,b)=>a.date<b.date?1:-1);
+  $('hist').innerHTML=es.map(e=>`<tr data-d="${esc(e.date)}"><td class="nowrap">${esc(fmt(e.date))}</td><td class="n">${b?diff(b,e.date)+1:''}</td><td class="n">${+e.pain}</td><td class="n">${esc(MOODS[e.mood-1])}</td><td class="n">${+e.sleep||0} h</td><td>${esc(BLEED[e.bleed])}</td><td class="hide">${esc(e.notes)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No check-ins yet. Your first one appears here.</td></tr>';
+}
+function renderAll(){renderHead();renderGrid();renderStats();drawChart();renderMs();renderAp();renderHist()}
+
+/* storage: private db rows, localStorage as fallback */
+const LS='pp-tracker-v1';
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+async function put(key,val){
+  if(!sample)lsSave();
+  if(!col)return;
+  try{val==null?await col.doc(key).delete():await col.doc(key).set(val)}catch(e){$('store').textContent='Could not save to your account just now; kept on this device.'}
+}
+const saveMeta=()=>{put('profile',S.profile);put('milestones',{list:S.ms});put('appts',{list:S.appts})};
+
+$('form').addEventListener('submit',ev=>{
+  ev.preventDefault();const d=$('fdate').value;if(!d)return;
+  const wasSample=sample;dropSample();
+  const e={date:d,pain:+$('pain').value,mood:+$('mood').value,energy:+$('energy').value,sleep:+$('sleep').value||0,bleed:+(pressed($('bleed'))[0]??0),sym:pressed($('sym')),care:pressed($('care')),meds:$('meds').value.trim(),notes:$('notes').value.trim(),saved:new Date().toISOString()};
+  S.entries[d]=e;put('day-'+d,e);if(wasSample)saveMeta();
+  renderAll();loadForm(d);$('msg').textContent='Saved. Well done for checking in.';setTimeout(()=>$('msg').textContent='',3000);
+});
+$('del').addEventListener('click',()=>{const d=$('fdate').value;if(!S.entries[d]||sample)return;delete S.entries[d];put('day-'+d,null);renderAll();loadForm(d)});
+$('fdate').addEventListener('change',()=>$('fdate').value&&loadForm($('fdate').value));
+for(const id of['pain','mood','energy'])$(id).addEventListener('input',outs);
+for(const id of['sym','care'])$(id).addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');checkAlert()}});
+$('bleed').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;for(const c of $('bleed').children)c.setAttribute('aria-pressed',c==b);checkAlert()});
+$('grid').addEventListener('click',ev=>{const c=ev.target.closest('.cell[data-d]');if(c&&!c.disabled){loadForm(c.dataset.d);$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+$('hist').addEventListener('click',ev=>{const r=ev.target.closest('tr[data-d]');if(r){loadForm(r.dataset.d);$('form').scrollIntoView()}});
+function setProfile(){const wasSample=sample;dropSample();S.profile={birth:$('birth').value,type:$('btype').value};if(wasSample)saveMeta();else put('profile',S.profile);renderAll();loadForm(sel)}
+$('birth').addEventListener('change',()=>$('birth').value&&setProfile());
+$('btype').addEventListener('change',setProfile);
+$('mslist').addEventListener('change',ev=>{const i=ev.target.dataset.i;if(i==null)return;const ws=sample;dropSample();if(ws)renderAll();S.ms[i].d=ev.target.checked?today():'';put('milestones',{list:S.ms});if(ws)saveMeta();renderMs()});
+$('mslist').addEventListener('click',ev=>{const i=ev.target.dataset.xm;if(i==null)return;const ws=sample;dropSample();if(!ws)S.ms.splice(i,1);saveMeta();renderAll()});
+$('msadd').addEventListener('submit',ev=>{ev.preventDefault();const t=$('msnew').value.trim();if(!t)return;const ws=sample;dropSample();S.ms.push({t,d:''});$('msnew').value='';ws?saveMeta():put('milestones',{list:S.ms});renderAll()});
+$('apadd').addEventListener('submit',ev=>{ev.preventDefault();const n=$('apname').value.trim(),d=$('apdate').value;if(!n||!d)return;const ws=sample;dropSample();S.appts.push({n,d});$('apname').value='';$('apdate').value='';ws?saveMeta():put('appts',{list:S.appts});renderAll()});
+$('aplist').addEventListener('click',ev=>{const i=ev.target.dataset.xa;if(i==null)return;const ws=sample;dropSample();if(!ws)S.appts.splice(i,1);saveMeta();renderAll()});
+$('copy').addEventListener('click',async()=>{
+  const b=S.profile?.birth,es=Object.values(S.entries).sort((a,b)=>a.date<b.date?-1:1).slice(-7);
+  const txt=`Postpartum recovery summary${b?' (birth '+b+', '+S.profile.type+')':''}\n`+es.map(e=>`${e.date}${b?' day '+(diff(b,e.date)+1):''}: pain ${e.pain}/10, mood ${MOODS[e.mood-1].toLowerCase()}, sleep ${e.sleep}h, bleeding ${BLEED[e.bleed].toLowerCase()}${e.sym?.length?', symptoms: '+e.sym.join(', ').toLowerCase():''}${e.meds?', meds: '+e.meds:''}${e.notes?' — '+e.notes:''}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('cmsg').textContent='Copied.'}catch(e){$('cmsg').textContent='Copy was blocked by the browser.'}
+  setTimeout(()=>$('cmsg').textContent='',3000);
+});
+const ro=new ResizeObserver(()=>{drawChart()});ro.observe($('chart'));
+let lastW=window.innerWidth;window.addEventListener('resize',()=>{if((lastW<600)!=(window.innerWidth<600))renderGrid();lastW=window.innerWidth});
+
+function fromLocal(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.entries){S=Object.assign({profile:null,entries:{},ms:DEF_MS.map(t=>({t,d:''})),appts:[]},r);return true}}catch(e){}return false}
+if(!fromLocal())makeSample();
+renderAll();loadForm(sample?addDays(S.profile.birth,12):today());
+
+(async()=>{
+  try{
+    const [d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+    if(!d||!u){$('store').textContent='Saved on this device only.';return}
+    const id=await u.id();db=d;col=db.collection('data/users/'+id);
+    const snap=await col.get();
+    if(snap.metadata?.fromCache&&!snap.docs.length)return;
+    if(!snap.docs.length){if(!sample){saveMeta();for(const e of Object.values(S.entries))put('day-'+e.date,e)}return}
+    const n={profile:null,entries:{},ms:DEF_MS.map(t=>({t,d:''})),appts:[]};
+    for(const s of snap.docs){const v=s.data(),k=s.id;if(k=='profile')n.profile=v;else if(k=='milestones')n.ms=[...(v.list||[])];else if(k=='appts')n.appts=[...(v.list||[])];else if(k.startsWith('day-'))n.entries[v.date]={...v}}
+    S=n;sample=false;lsSave();renderAll();loadForm(today());
+  }catch(e){$('store').textContent='Saved on this device only.'}
+})();
+}
+</script>
+</body>
+</html>
