@@ -148,6 +148,20 @@ main{flex:1;padding:18px 16px 110px}
 .mstile .chev{flex:none;width:20px;height:20px;color:var(--soft)}
 .msback{display:inline-flex;align-items:center;gap:4px;color:var(--mid);text-decoration:none;font-size:15px;font-weight:600;margin:-4px 0 8px -4px;padding:6px 4px}
 .msback svg{width:20px;height:20px}
+.pdots{display:flex;align-items:center;gap:6px;margin:0 0 12px}.pdots i{width:28px;height:5px;border-radius:3px;background:var(--line)}.pdots i.on{background:var(--mid)}.pdots span{margin-left:8px;font-size:13px;color:var(--soft)}
+#prep h2{margin:0 0 4px}
+#prep .tiles{margin-top:14px}
+.pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
+.pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.plogs{border:0;padding:12px 0 0}
+.pact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pact .btn.pink{flex:1}
+.pedit{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.linkb{background:none;border:0;padding:8px 0;color:var(--mid);font-size:15px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.fullscript{position:fixed;inset:0;z-index:60;background:var(--plum);color:var(--sage);padding:24px 22px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.fullscript .btn{align-self:flex-end;color:var(--sage);box-shadow:inset 0 0 0 1.5px var(--sand)}
+.fullscript small{color:var(--pink);font-size:15px;font-weight:600}
+.fullscript .fs{font:400 26px/1.4 Alice,serif}.fullscript .sp small{color:var(--pink);font:600 13px 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.sp+.sp{margin-top:12px}.sp small{display:block;font:600 12px 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}.sp p{margin:0}.sp ul{margin:0;padding-left:20px}
 .mcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 14px 12px;margin-top:12px}
 .mcard h3{margin:0 0 2px;font:400 20px Alice,serif}
 .grp{margin:14px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
@@ -257,14 +271,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
       </section>
       <section class="view" id="v-ms">
         <div id="mshub"></div>
-        <div class="card mssec" data-sec="prep"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>Getting ready for an appointment</h2><p class="muted">Fill this in and it turns into what to say. Show it on your phone, or copy it.</p>
-          <label class="l" for="p-what">What's been happening?</label><textarea id="p-what" data-p="what" placeholder="e.g. headaches every afternoon"></textarea>
-          <label class="l" for="p-when">When did it start?</label><input type="text" id="p-when" data-p="when" placeholder="e.g. last Tuesday">
-          <label class="l">Is it changing?</label><div class="chips" id="p-change"></div>
-          <label class="l" for="p-ask">What do I want to ask?</label><textarea id="p-ask" data-p="ask"></textarea>
-          <div class="script" id="script"></div>
-          <p class="muted" style="margin-top:12px">Questions you can always ask: Does this need checking? What would mean I should call back sooner? Who do I call out of hours?</p>
-          <div class="row"><button class="btn ghost" id="copyscript">Copy what to say</button><span class="msg" id="smsg" aria-live="polite"></span></div></div>
+        <div class="card mssec" data-sec="prep"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><div id="prep"></div></div>
         <div class="card mssec" data-sec="people"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My people</h2><p class="muted">Who can you reach out to without explaining everything? Kept on this phone only.</p><div id="people"></div>
           <form class="row" id="padd"><input type="text" id="pname" placeholder="Name" aria-label="Name" style="flex:1"><button class="btn">Add</button></form></div>
         <div class="card mssec" data-sec="birth"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My birth, in my words</h2><p class="muted">Only if it feels useful, and at your own pace. Many NHS maternity units offer a birth reflections appointment, where you can go through your notes with a midwife. You can ask for one.</p>
@@ -366,9 +373,9 @@ const ROUTES=[
  ['Your midwife, GP or health visitor','','Tell them how you\'ve been feeling. Your numbers are below.']];
 const LS='fb-diary-proto-v1';
 let S=null,view='today',filter='all';
-function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],prep:{what:'',when:'',change:'',ask:''},ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
+function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],prep:{who:'',date:'',topics:[],what:'',when:'',change:'',asks:[],ask:'',logs:true},ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.prep={...blank().prep,...(r.prep||{})};return o}}catch(e){}return null}
+function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.prep={...blank().prep,...(r.prep||{})};if(!Array.isArray(o.prep.topics))o.prep.topics=[];if(!Array.isArray(o.prep.asks))o.prep.asks=[];return o}}catch(e){}return null}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2200)}
 
@@ -427,19 +434,69 @@ function renderDiary(){
 }
 const CHANGE=['Getting better','About the same','Getting worse','Comes and goes'];
 function renderSpace(){
-  for(const el of document.querySelectorAll('[data-p]'))if(document.activeElement!==el)el.value=S.prep[el.dataset.p]||'';
-  $('p-change').innerHTML=CHANGE.map(c=>`<button type="button" class="chip" data-ch="${c}" aria-pressed="${S.prep.change==c}">${c}</button>`).join('');
-  renderScript();
+  renderPrep();
   for(const el of document.querySelectorAll('[data-b]'))if(document.activeElement!==el)el.value=S.debrief[el.dataset.b]||'';
   $('people').innerHTML=S.people.map((p,i)=>`<div class="person"><b>${esc(p.n)}</b><button class="x" data-xp="${i}" aria-label="Remove ${esc(p.n)}">×</button><label class="ms" style="padding:0;border:0;grid-column:1/-1"><input type="checkbox" data-pk="${i}" ${p.knows?'checked':''}><span class="sub3">Knows how I've actually been feeling</span></label></div>`).join('')||'<p class="muted">No one added yet.</p>';
 }
-function scriptText(){
-  const p=S.prep,b=S.birth;if(!p.what)return '';
-  const wk=b?Math.max(0,Math.floor((parse(ymd(new Date()))-parse(b))/(7*864e5))):null;
-  return (b?`I gave birth on ${parse(b).toLocaleDateString(undefined,{day:'numeric',month:'long'})}${wk!=null?`, ${wk==0?'less than a week':wk==1?'1 week':wk+' weeks'} ago`:''}. `:'I recently gave birth. ')+
-    `${p.when?'Since '+p.when.replace(/^since\s+/i,'')+', ':''}I've had ${p.what.replace(/[.\s]+$/,'')}.`+(p.change?` It's ${p.change.toLowerCase()}.`:'')+(p.ask?` I'd like to ask: ${p.ask.replace(/\s+$/,'')}`:'');
+const WHO=['Midwife','Health visitor','GP','Physio','Someone else'];
+const PTOP=[['Bleeding','bleed'],['Pain','pain'],['Stitches or wound','scar'],['Feeding','feed'],['Sleep','sleep'],['How I feel','mood'],['Peeing or pooing','<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9 14h6"/>'],['Something else','note']];
+const PWHEN=['Today','Yesterday','A few days ago','About a week ago','Since the birth'];
+const PQS=['Does this need checking?','Is this usual at this stage?','What would mean I should call back sooner?','Who do I call out of hours?','Is there anything I can do at home?','When should I see you again?'];
+let pstep=0;const PSTEPS=4;
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+/* facts from her own diary, last 7 days: counts and her own words only */
+function diaryFacts(){
+  const P=S.prep,since=Date.now()-7*864e5,E=S.entries.filter(e=>+new Date(e.at)>=since);
+  const want=k=>!P.topics.length||P.topics.some(t=>(PTOP.find(x=>x[0]==t)||[])[1]==k||(k=='pain'&&t=='Stitches or wound'));
+  const out=[],of=t=>E.filter(e=>e.type==t);
+  const pn=of('pain');if(want('pain')&&pn.length){const w=[...new Set(pn.flatMap(e=>e.data.where||[]))];out.push(`pain ${pn.length} ${pn.length==1?'time':'times'}, up to ${Math.max(...pn.map(e=>+e.data.level||0))} out of 10`+(w.length?` (${list(w.map(lc))})`:''))}
+  const bl=of('bleed');if(want('bleed')&&bl.length){const w=[...new Set(bl.map(e=>BLEED[e.data.level]))];out.push(`bleeding I described as ${list(w.map(lc))}`)}
+  const sl=of('sleep');if(want('sleep')&&sl.length){const byd={};for(const e of sl){const d=ymd(new Date(e.at));byd[d]=(byd[d]||0)+(+e.data.hours||0)}const v=Object.values(byd);out.push(`about ${fmtH(v.reduce((a,b)=>a+b,0)/v.length)} of sleep a day`)}
+  const fe=of('feed');if(want('feed')&&fe.length){const f=[...new Set(fe.flatMap(e=>e.data.feel||[]))];out.push(`${fe.length} feeds`+(f.length?`, feeling ${list(f.map(lc))}`:''))}
+  const mo=of('mood');if(want('mood')&&mo.length){const c={};for(const e of mo)for(const w of e.data.words)c[w]=(c[w]||0)+1;const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>lc(x[0]));if(top.length)out.push(`words I chose for my mood: ${list(top)}`)}
+  return out.length?`Over the last week I logged ${list(out)}.`:'';
 }
-function renderScript(){const t=scriptText();$('script').textContent=t||'Fill in what\'s been happening and your words appear here.';$('script').style.opacity=t?1:.6}
+function scriptText(){return scriptParts().map(([l,t])=>Array.isArray(t)?l+':\n'+t.map(x=>'- '+x).join('\n'):t).join('\n\n')}
+function scriptParts(){
+  const p=S.prep,b=S.birth;if(!p.what&&!p.topics.length)return [];
+  const wk=b?Math.max(0,Math.floor((parse(ymd(new Date()))-parse(b))/(7*864e5))):null;
+  const when=p.when?(p.when=='Since the birth'?'It\'s been happening since the birth.':`It started ${lc(p.when.replace(/^since\s+/i,''))}.`):'';
+  const asks=[...p.asks,p.ask.trim()].filter(Boolean);
+  return [['About me',(b?`I gave birth on ${parse(b).toLocaleDateString(undefined,{day:'numeric',month:'long'})}${wk!=null?`, ${wk==0?'less than a week':wk==1?'1 week':wk+' weeks'} ago`:''}.`:'I recently gave birth.')],['What\'s happening',[p.topics.length?`I'd like to talk about ${list(p.topics.map(lc))}.`:'',p.what.trim()?`I've had ${p.what.trim().replace(/[.\s]+$/,'')}.`:'',when,p.change?`It's ${lc(p.change)}.`:''].filter(Boolean).join(' ')],
+    ['From my diary',p.logs?diaryFacts():''],['My questions',asks.length?asks:'']].filter(x=>x[1]&&x[1].length);
+}
+const scriptHTML=()=>scriptParts().map(([l,t])=>`<div class="sp"><small>${esc(l)}</small>${Array.isArray(t)?`<ul>${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(t)}</p>`}</div>`).join('');
+function renderScript(){if($('pscript'))$('pscript').innerHTML=scriptHTML()}
+function apptLabel(){const p=S.prep;if(!p.date&&!p.who)return '';const d=p.date?new Date(p.date):null;
+  return [d?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+(p.date.includes('T')?', '+hm(d):''):'',p.who].filter(Boolean).join(' · ')}
+function renderPrep(){
+  const P=S.prep,box=$('prep');if(!box)return;
+  const chip=(attr,v,on)=>`<button type="button" class="chip" ${attr}="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`;
+  const dots=pstep<PSTEPS?`<div class="pdots" aria-label="Step ${pstep+1} of ${PSTEPS}">${[0,1,2,3].map(i=>`<i class="${i<=pstep?'on':''}"></i>`).join('')}<span>Step ${pstep+1} of ${PSTEPS}</span></div>`:'';
+  const nav=(next='Next')=>`<div class="pnav">${pstep?'<button class="btn ghost" id="pback">Back</button>':''}<button class="btn" id="pnext">${next}</button></div>`;
+  let h='';
+  if(pstep==0)h=`<h2>Who's it with, and when?</h2><p class="muted">Optional. It helps you find this again.</p>
+    <div class="chips">${WHO.map(w=>chip('data-pw',w,P.who==w)).join('')}</div>
+    <label class="l" for="p-date">Date and time</label><input type="datetime-local" id="p-date" data-p="date" value="${esc(P.date)}">`+nav();
+  if(pstep==1)h=`<h2>What's been happening?</h2><p class="muted">Tap what it's about, then say it your way.</p>
+    <div class="tiles">${PTOP.map(([t,k])=>tile(t,ICON[k]||k,'#6B4451').replace('aria-pressed="false"',`aria-pressed="${P.topics.includes(t)}" data-pt="${esc(t)}"`)).join('')}</div>
+    <label class="l" for="p-what">In your own words</label><textarea id="p-what" data-p="what" placeholder="e.g. a sharp pain near my stitches when I stand up">${esc(P.what)}</textarea>`+nav();
+  if(pstep==2)h=`<h2>When did it start?</h2><div class="chips">${PWHEN.map(w=>chip('data-pwhen',w,P.when==w)).join('')}</div>
+    <input type="text" id="p-when" data-p="when" placeholder="Or type it, e.g. last Tuesday" value="${esc(PWHEN.includes(P.when)?'':P.when)}" style="margin-top:10px">
+    <label class="l">Is it changing?</label><div class="chips">${CHANGE.map(c=>chip('data-ch',c,P.change==c)).join('')}</div>`+nav();
+  if(pstep==3)h=`<h2>What do you want to ask?</h2><p class="muted">Tap any that fit. Add your own too.</p>
+    <div class="chips">${PQS.map(q=>chip('data-pq',q,P.asks.includes(q))).join('')}</div>
+    <label class="l" for="p-ask">My own questions</label><textarea id="p-ask" data-p="ask">${esc(P.ask)}</textarea>`+nav('See what to say');
+  if(pstep==4){const t=scriptText(),al=apptLabel();
+    h=`<h2>What to say</h2>${al?`<p class="pappt">${esc(al)}</p>`:''}
+    ${t?`<div class="script" id="pscript">${scriptHTML()}</div>
+    <label class="ms plogs"><input type="checkbox" id="plogs" ${P.logs?'checked':''}><span>Add what I logged in my diary this week</span></label>
+    <div class="pact"><button class="btn pink" id="pfull">Show it big</button><button class="btn ghost" id="pcopy">Copy</button>${navigator.share?'<button class="btn ghost" id="pshare">Share</button>':''}</div><p class="msg" id="smsg" aria-live="polite"></p>`
+    :`<p class="muted">Add what's been happening first.</p>`}
+    <div class="pedit"><button class="linkb" data-pgo="0">Edit who and when</button><button class="linkb" data-pgo="1">Edit what's happening</button><button class="linkb" data-pgo="3">Edit questions</button><button class="linkb" id="pnew">Start a new one</button></div>`}
+  box.innerHTML=dots+h;
+}
 function renderRefl(){const d=S.days[ymd(new Date())]||{};for(const el of document.querySelectorAll('[data-r]'))if(document.activeElement!==el)el.value=d[el.dataset.r]||''}
 const MSSEC=[
  ['prep','Getting ready for an appointment','Turn what\'s happening into what to say','<path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5z"/><path d="M9 13h6M9 16h4"/>'],
@@ -448,7 +505,7 @@ const MSSEC=[
  ['ms','Milestones','Little firsts, in your own time','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>']];
 let msSec=null;
 function msStatus(k){
-  if(k=='prep')return S.prep.what?'Ready to show':'';
+  if(k=='prep')return apptLabel()||(scriptText()?'Ready to show':'');
   if(k=='people')return S.people.length?S.people.length+(S.people.length==1?' person':' people'):'';
   if(k=='birth')return Object.values(S.debrief).some(v=>v&&v.trim())?'Started':'';
   if(k=='ms'){const n=S.ms.filter(m=>m.d).length;return n?`${n} of ${S.ms.length} ticked`:''}
@@ -673,14 +730,29 @@ let rt;const flash=(id,t)=>{$(id).textContent=t;clearTimeout(rt);rt=setTimeout((
 document.addEventListener('input',ev=>{const el=ev.target;
   if(el.dataset.r){const d=ymd(new Date());S.days[d]={...(S.days[d]||{}),[el.dataset.r]:el.value};save();flash('rsaved','Saved')}
   if(el.dataset.b){S.debrief[el.dataset.b]=el.value;save();$('bsaved').textContent='Saved.'}
-  if(el.dataset.p){S.prep[el.dataset.p]=el.value;save();renderScript()}
+  if(el.dataset.p){S.prep[el.dataset.p]=el.value;save();if(el.dataset.p=='when')for(const c of $('prep').querySelectorAll('[data-pwhen]'))c.setAttribute('aria-pressed','false')}
 });
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.r||el.dataset.b)renderDiary();
   if(el.dataset.pk!=null){S.people[el.dataset.pk].knows=el.checked;save()}});
-$('p-change').addEventListener('click',ev=>{const c=ev.target.closest('[data-ch]');if(!c)return;S.prep.change=S.prep.change==c.dataset.ch?'':c.dataset.ch;save();renderSpace()});
+$('prep').addEventListener('click',ev=>{const t=ev.target,P=S.prep,g=a=>t.closest(`[${a}]`)?.getAttribute(a);let v;
+  if(v=g('data-pw'))P.who=P.who==v?'':v;
+  else if(v=g('data-pt'))P.topics=P.topics.includes(v)?P.topics.filter(x=>x!=v):[...P.topics,v];
+  else if(v=g('data-pwhen'))P.when=P.when==v?'':v;
+  else if(v=g('data-ch'))P.change=P.change==v?'':v;
+  else if(v=g('data-pq'))P.asks=P.asks.includes(v)?P.asks.filter(x=>x!=v):[...P.asks,v];
+  else if((v=g('data-pgo'))!=null)pstep=+v;
+  else if(t.closest('#pnext'))pstep=Math.min(PSTEPS,pstep+1);
+  else if(t.closest('#pback'))pstep=Math.max(0,pstep-1);
+  else if(t.closest('#pcopy')){copy(scriptText(),$('smsg'),'Copied.');return}
+  else if(t.closest('#pshare')){navigator.share({text:scriptText()}).catch(()=>{});return}
+  else if(t.closest('#pfull')){const o=document.createElement('div');o.className='fullscript';o.setAttribute('role','dialog');o.setAttribute('aria-label','What to say');o.innerHTML=`<button class="btn ghost" data-fclose>Close</button>${apptLabel()?`<small>${esc(apptLabel())}</small>`:''}<div class="fs">${scriptHTML()}</div>`;o.onclick=e=>{if(e.target.closest('[data-fclose]'))o.remove()};document.body.appendChild(o);return}
+  else if(t.closest('#pnew')){if(!confirm('Clear this one and start again?'))return;S.prep=blank().prep;pstep=0}
+  else return;
+  save();renderPrep();if(t.closest('#pnext,#pback,[data-pgo]'))$('prep').scrollIntoView({block:'start'});
+});
+$('prep').addEventListener('change',ev=>{if(ev.target.id=='plogs'){S.prep.logs=ev.target.checked;save();renderScript()}});
 $('padd').addEventListener('submit',ev=>{ev.preventDefault();const n=$('pname').value.trim();if(!n)return;S.people.push({n,knows:false});$('pname').value='';save();renderSpace()});
 $('people').addEventListener('click',ev=>{const i=ev.target.dataset.xp;if(i==null)return;S.people.splice(i,1);save();renderSpace()});
-$('copyscript').onclick=()=>{const t=scriptText();if(!t){$('smsg').textContent='Fill in what\'s been happening first.';return}copy(t,$('smsg'),'Copied.')};
 $('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim();if(!t){$('nmsg').textContent='Write what you need first.';setTimeout(()=>$('nmsg').textContent='',2500);return}
   const msg='Something that would really help me right now: '+t;
   if(navigator.share){try{await navigator.share({text:msg});return}catch(e){if(e.name=='AbortError')return}}
@@ -721,7 +793,7 @@ if('serviceWorker' in navigator&&location.protocol!='file:'&&!framed){
 }
 
 /* ---------- routing and start ---------- */
-function route(){let h=location.hash.slice(1);msSec=null;if(/^ms-(prep|people|birth|ms)$/.test(h)){msSec=h.slice(3);h='ms'}view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(view=='ms'&&S)renderHub();if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
+function route(){let h=location.hash.slice(1);msSec=null;if(/^ms-(prep|people|birth|ms)$/.test(h)){msSec=h.slice(3);h='ms';if(msSec=='prep'&&S){pstep=scriptText()?4:0;renderPrep()}}view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(view=='ms'&&S)renderHub();if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
 addEventListener('hashchange',route);
 function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
 function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist()}
