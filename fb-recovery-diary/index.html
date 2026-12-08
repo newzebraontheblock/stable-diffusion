@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery Diary Prototype</title>
+<meta name="claude:search" content="A phone-sized prototype of a private postpartum recovery diary. After a consent screen, she logs sleep, feeds, bleeding, pain, mood in her own words, notes and milestones, reads them back in a diary and weekly table, and can copy them for an appointment. A help screen with support routes is always one tap away. Plum, blush and cream boutique styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender and plain; it records, it never judges or advises
+   IDEA a pocket diary from the recovery kit: cream pages, plum cover, a ribbon of quick-log buttons
+   PICTURE the day's timeline of her own entries, under big one-tap log buttons
+   COLOUR plum cover and tab bar, cream page, blush and sand accents, one fixed palette
+   TYPE Alice display + Albert Sans text
+   LAYOUT one phone column: plum header, scrolling page, bottom tab bar; centred on wider screens */
+:root{color-scheme:light;--plum:#3A262D;--raised:#4A323A;--mid:#6B4451;--pink:#D69FB0;--blush:#D9AFAE;--sand:#DDC8BD;--cream:#F4EEE6;--paper:#FBF8F4;--line:#E3D7CC;--ink:#3A262D;--soft:#7A5F68;--sage:#E8E8D8;--warn:#A3283A}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--plum);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alice,Georgia,serif;font-weight:400;line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:30px}h2{font-size:22px;margin-bottom:10px}h3{font-size:18px}
+p{margin:6px 0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--pink);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100%;background:var(--cream);display:flex;flex-direction:column;position:relative}
+.top{background:var(--plum);color:var(--sage);padding:14px 18px 18px;position:sticky;top:0;z-index:5}
+.top .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.word{font-family:Alice,serif;font-size:19px;color:var(--pink)}
+.helpbtn{background:var(--pink);color:var(--plum);border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px;cursor:pointer}
+.top h1{color:var(--sage);margin-top:12px}
+.top .sub{color:var(--sand);font-size:14px}
+.proto{background:var(--raised);color:var(--sand);font-size:13px;text-align:center;padding:6px 12px}
+main{flex:1;padding:18px 16px 110px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.muted{color:var(--soft);font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:96px;font-weight:600;font-size:15px}
+.q:active{transform:scale(.97)}
+.q svg{width:30px;height:30px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:3.3em minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}
+.tl li:last-child{border-bottom:0}
+.tl time{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;padding-top:2px;white-space:nowrap}
+.tl b{font-weight:600}
+.tl .d{font-size:15px}
+.tl .w{font-size:14px;color:var(--soft);font-style:italic}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.x{background:none;border:0;color:var(--soft);font-size:20px;cursor:pointer;min-width:36px;min-height:36px;border-radius:8px}
+.banner{background:var(--plum);color:var(--sage);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.banner b{color:var(--pink);font-family:Alice,serif;font-weight:400;font-size:18px;display:block}
+.banner button{margin-top:8px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--plum);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+.tabs a{color:var(--sand);text-decoration:none;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:10px;min-height:48px}
+.tabs a svg{width:22px;height:22px}
+.tabs a[aria-current=page]{color:var(--plum);background:var(--pink)}
+.btn{background:var(--plum);color:var(--sage);border:0;border-radius:10px;padding:12px 18px;font-weight:600;min-height:46px;cursor:pointer}
+.btn.pink{background:var(--pink);color:var(--plum)}
+.btn.ghost{background:transparent;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--mid)}
+.btn.danger{background:transparent;color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--warn)}
+.btn.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--sage)}
+.chip.care{border-color:var(--mid)}
+label.l{display:block;font-weight:600;margin-top:16px;font-size:15px}
+input[type=text],input[type=time],input[type=date],input[type=number],textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+.step{display:flex;align-items:center;gap:12px;margin-top:8px}
+.step button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--mid);background:var(--paper);font-size:22px;cursor:pointer}
+.step b{font-family:Alice,serif;font-size:30px;min-width:3.2em;text-align:center;font-weight:400;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.scrim{position:absolute;inset:0;background:rgba(34,22,27,.55)}
+.pane{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:var(--cream);border-radius:20px 20px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.pane .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.support{background:var(--plum);color:var(--sage)}
+.support h2{color:var(--pink)}
+.support .x{color:var(--sand)}
+.route{background:var(--raised);border-radius:12px;padding:12px 14px;margin-top:10px}
+.route b{display:block;color:var(--pink);font-weight:600}
+.route a{color:var(--sage);font-family:Alice,serif;font-size:22px;text-decoration:none;white-space:nowrap}
+.route small{display:block;color:var(--sand);font-size:14px}
+.route.light{background:var(--paper);border:1px solid var(--line)}
+.route.light b{color:var(--mid)}.route.light a{color:var(--plum)}.route.light small{color:var(--soft)}
+.ms{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ms:last-child{border-bottom:0}
+.ms input{width:24px;height:24px;accent-color:var(--mid);flex:none}
+.ms span{flex:1}
+.ms small{color:var(--soft);white-space:nowrap}
+.wk{width:100%;border-collapse:collapse;font-size:14px}
+.wk th{text-align:left;color:var(--soft);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.wk td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.wk .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.filters .chip{flex:none}
+.dayh{font-family:Alice,serif;font-size:18px;margin:18px 0 4px}
+.consent{background:var(--plum);color:var(--sage);min-height:100%;padding:28px 20px 40px}
+.consent h1{color:var(--sage);font-size:32px;margin:18px 0 10px}
+.consent .box{background:var(--raised);border-radius:14px;padding:16px;margin-top:16px}
+.consent ul{margin:8px 0 0;padding-left:20px}.consent li{margin:5px 0}
+.consent .tick{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:15px}
+.consent .tick input{width:24px;height:24px;accent-color:var(--pink);flex:none;margin-top:2px}
+.consent a{color:var(--pink)}
+.msg{color:var(--mid);font-weight:600;font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--plum);color:var(--sage);padding:10px 18px;border-radius:999px;font-size:14px;z-index:30}
+@media(prefers-reduced-motion:no-preference){.pane{animation:up .22s ease-out}@keyframes up{from{transform:translate(-50%,30px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div id="consent" class="consent" hidden>
+    <div class="word">fourth &amp; beyond</div>
+    <h1>Your recovery diary</h1>
+    <p>A private place to note how you're doing in the weeks after birth: sleep, feeds, bleeding, pain, mood in your own words, and the small milestones.</p>
+    <div class="box"><h3 style="color:var(--pink)">What it is, and isn't</h3>
+      <ul><li>It records what you tell it. It doesn't score you, diagnose anything or give medical advice.</li><li>Your midwife, GP and health visitor are still the people to ask.</li><li>Help routes are always one tap away, top right.</li></ul></div>
+    <div class="box"><h3 style="color:var(--pink)">Your data</h3>
+      <ul><li>We only ask for what you log. No name, no email.</li><li>Your baby's birthday is optional. It just numbers the days.</li><li>In this prototype everything stays on this device.</li><li>You can copy it out or delete it all, any time, in Help.</li></ul>
+      <p style="margin-top:10px"><a href="#" id="pp">Read the privacy notice</a></p></div>
+    <label class="tick"><input type="checkbox" id="agree"><span>I understand this diary holds health information about me, and I agree to it being stored as described.</span></label>
+    <div class="row" style="margin-top:20px"><button class="btn pink wide" id="start" disabled>Start my diary</button></div>
+  </div>
+
+  <div id="main" hidden style="display:flex;flex-direction:column;min-height:100%">
+    <div class="proto">Prototype · saved on this device only</div>
+    <header class="top">
+      <div class="r"><span class="word">fourth &amp; beyond</span><button class="helpbtn" id="helpnow">Need help now</button></div>
+      <h1 id="hello">Today</h1><div class="sub" id="dayline"></div>
+    </header>
+    <main>
+      <section class="view" id="v-today">
+        <div id="lowban"></div>
+        <div class="quick" id="quick"></div>
+        <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Today so far</h2><span class="muted" id="tcount"></span></div><ul class="tl" id="todaylist"></ul></div>
+        <div class="card" id="examples" hidden><h3>Want to see it in use?</h3><p class="muted">Add a few example entries from the last week. You can delete them all in Help.</p><div class="row"><button class="btn ghost" id="addex">Add example entries</button></div></div>
+      </section>
+      <section class="view" id="v-diary">
+        <div class="card"><h2>This week</h2><p class="muted">What you logged, day by day.</p><div class="scroll"><table class="wk"><thead><tr><th>Day</th><th class="n">Feeds</th><th class="n">Sleep</th><th class="n">Pain</th><th>Bleeding</th><th>Mood</th></tr></thead><tbody id="week"></tbody></table></div>
+          <div class="row"><button class="btn ghost" id="copy">Copy for my appointment</button><span class="msg" id="cmsg" aria-live="polite"></span></div></div>
+        <div class="filters" id="filters"></div>
+        <div id="diary"></div>
+      </section>
+      <section class="view" id="v-ms">
+        <div class="card"><h2>Milestones</h2><p class="muted">Tick them off in your own time. There's no right order.</p><div id="mslist"></div>
+          <form class="row" id="msadd"><input type="text" id="msnew" placeholder="Add your own" aria-label="New milestone" style="flex:1"><button class="btn">Add</button></form></div>
+      </section>
+      <section class="view" id="v-help">
+        <div class="card" style="background:var(--plum);color:var(--sage);border:0"><h2 style="color:var(--pink)">Urgent help</h2><div id="routesHelp"></div></div>
+        <div class="card"><h2>My contacts</h2><p class="muted">Add your own numbers so they're here when you need them.</p>
+          <label class="l" for="c-mw">Midwife</label><input type="text" id="c-mw" inputmode="tel">
+          <label class="l" for="c-hv">Health visitor</label><input type="text" id="c-hv" inputmode="tel">
+          <label class="l" for="c-gp">GP surgery</label><input type="text" id="c-gp" inputmode="tel">
+          <div class="row"><button class="btn" id="csave">Save contacts</button><span class="msg" id="csmsg"></span></div></div>
+        <div class="card"><h2>General NHS guidance</h2><p class="muted">The same for everyone. Call 999 or go to A&amp;E for:</p>
+          <ul style="padding-left:20px;margin:6px 0"><li>bleeding that soaks a pad in an hour, or large clots</li><li>chest pain or trouble breathing</li><li>a severe headache with changes in your vision</li><li>thoughts of ending your life, or of harming your baby, that you can't keep safe from</li></ul>
+          <p class="muted">For a high temperature, a painful swollen leg, a wound that's hot or smells, or anything worrying you: call your midwife, GP or NHS 111.</p></div>
+        <div class="card"><h2>Your data</h2>
+          <label class="l" for="birth">Baby's birthday (optional)</label><input type="date" id="birth">
+          <div class="row"><button class="btn ghost" id="bsave">Save</button><button class="btn ghost" id="export">Copy all my data</button><span class="msg" id="dmsg"></span></div>
+          <p class="muted" style="margin-top:14px">Consent given <span id="cdate"></span>. <a href="#" id="pp2" style="color:var(--mid)">Privacy notice</a></p>
+          <div class="row"><button class="btn danger" id="wipe">Delete everything and withdraw consent</button></div></div>
+      </section>
+    </main>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="scrim" data-close></div><div class="pane" id="pane"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dayName=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const ICON={
+ sleep:'<path d="M20 15.5A8 8 0 0 1 8.5 4 8 8 0 1 0 20 15.5z"/>',
+ feed:'<path d="M9 3h6M10 3v3l-2 3v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M8 13h8"/>',
+ bleed:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+ pain:'<circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/>',
+ mood:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ note:'<path d="M5 4h10l4 4v12H5z"/><path d="M8 12h8M8 16h5"/>',
+ today:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+ diary:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/>',
+ ms:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ help:'<circle cx="12" cy="12" r="8"/><path d="M12 8v.01M11 11h1v5h1"/>'};
+const ic=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c||'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const TYPES={sleep:['Sleep','#6B4451'],feed:['Feed','#C08497'],bleed:['Bleeding','#A3283A'],pain:['Pain','#B07A55'],mood:['Mood','#8A6A9B'],note:['Note','#7A5F68']};
+const BLEED=['None','Spotting','Light','Moderate','Heavy'];
+const PAINAT=['Stitches or perineum','Caesarean wound','Afterpains','Breasts or nipples','Back','Head','Somewhere else'];
+const MOODS=['Calm','Happy','Hopeful','Tired','Tearful','Anxious','Irritable','Overwhelmed','Numb','Lonely','Low','Very low'];
+const FEEDS=['Breast, left','Breast, right','Bottle, formula','Bottle, expressed','Expressing'];
+const DEF_MS=['First shower at home','First walk outside','First full night\'s sleep in a row','First outing with baby','First outing on my own','First time out for a meal or coffee','Baby\'s first bath at home','Felt like myself for a while'];
+/* Fixed list, shown the same way to everyone. Match it to the printed support card. */
+const ROUTES=[
+ ['If you are in danger now','999','Or go to your nearest A&E. If you can\'t keep yourself or your baby safe.'],
+ ['NHS 111, choose option 2','111','Urgent mental health help in England, 24 hours a day.'],
+ ['Samaritans','116 123','Free, any time, day or night. Or email jo@samaritans.org.'],
+ ['Your midwife, GP or health visitor','','Tell them how you\'ve been feeling. Your numbers are below.']];
+const LS='fb-diary-proto-v1';
+let S=null,view='today',filter='all';
+function blank(){return{consent:null,birth:'',entries:[],ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent)return Object.assign(blank(),r)}catch(e){}return null}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2200)}
+
+/* ---------- describe an entry in her terms ---------- */
+function describe(e){
+  const d=e.data;
+  if(e.type=='sleep')return[`${d.hours} hours`,d.note];
+  if(e.type=='feed')return[d.kind+(d.mins?`, ${d.mins} min`:'')+(d.ml?`, ${d.ml} ml`:''),d.note];
+  if(e.type=='bleed')return[BLEED[d.level],d.note];
+  if(e.type=='pain')return[(d.where.join(', ')||'Pain')+` · ${d.level} out of 10`,d.note];
+  if(e.type=='mood')return[d.words.join(', ')||'Mood',d.own];
+  return[d.note,''];
+}
+const isLow=e=>e.type=='mood'&&(e.data.words.includes('Very low')||e.data.struggle||e.data.harm);
+
+/* ---------- views ---------- */
+function renderHead(){
+  const b=S.birth,n=b?Math.round((parse(ymd(new Date()))-parse(b))/864e5)+1:null;
+  const h=new Date().getHours();
+  $('hello').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  $('dayline').textContent=(n&&n>0?`Day ${n} since birth · `:'')+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+}
+function renderTabs(){
+  $('tabs').innerHTML=[['today','Today'],['diary','Diary'],['ms','Milestones'],['help','Help']].map(([k,l])=>`<a href="#${k}" ${view==k?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('');
+  for(const k of['today','diary','ms','help'])$('v-'+k).classList.toggle('on',k==view);
+}
+function renderToday(){
+  $('quick').innerHTML=Object.entries(TYPES).map(([k,[l,c]])=>`<button class="q" data-log="${k}">${ic(k,c)}${l}</button>`).join('');
+  const t=ymd(new Date()),es=S.entries.filter(e=>ymd(new Date(e.at))==t).sort((a,b)=>a.at<b.at?1:-1);
+  $('tcount').textContent=es.length?es.length+(es.length==1?' entry':' entries'):'';
+  $('todaylist').innerHTML=es.map(row).join('')||'<li style="display:block;border:0" class="muted">Nothing yet. Tap a button above to log something. One thing is plenty.</li>';
+  $('examples').hidden=S.entries.length>0;
+  $('lowban').innerHTML=es.some(isLow)?'<div class="banner"><b>You don\'t have to manage this alone.</b>Support is here whenever you want it.<br><button class="btn pink" data-support>See support</button></div>':'';
+}
+function row(e){
+  const [a,b]=describe(e),[l,c]=TYPES[e.type];
+  return `<li><time>${hm(new Date(e.at))}</time><div><b><span class="dot" style="background:${c}"></span>${l}</b><div class="d">${esc(a)}</div>${b?`<div class="w">“${esc(b)}”</div>`:''}</div><button class="x" data-del="${e.id}" aria-label="Delete entry">×</button></li>`;
+}
+function renderDiary(){
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return ymd(d)});
+  $('week').innerHTML=days.map(d=>{
+    const es=S.entries.filter(e=>ymd(new Date(e.at))==d),by=t=>es.filter(e=>e.type==t);
+    const sl=by('sleep').reduce((s,e)=>s+(+e.data.hours||0),0),pn=by('pain').map(e=>e.data.level),bl=by('bleed').sort((a,b)=>a.at<b.at?1:-1)[0],md=[...new Set(by('mood').flatMap(e=>e.data.words))];
+    return `<tr><td style="white-space:nowrap">${esc(dayName(d))}</td><td class="n">${by('feed').length||'–'}</td><td class="n">${sl?sl+' h':'–'}</td><td class="n">${pn.length?esc(pn.join(', ')):'–'}</td><td>${bl?esc(BLEED[bl.data.level]):'–'}</td><td>${esc(md.join(', '))||'–'}</td></tr>`}).join('');
+  $('filters').innerHTML=[['all','Everything'],...Object.entries(TYPES).map(([k,[l]])=>[k,l])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter==k}">${l}</button>`).join('');
+  const es=S.entries.filter(e=>filter=='all'||e.type==filter).sort((a,b)=>a.at<b.at?1:-1),g={};
+  for(const e of es)(g[ymd(new Date(e.at))]??=[]).push(e);
+  $('diary').innerHTML=Object.keys(g).map(d=>`<div class="dayh">${esc(dayName(d))}</div><div class="card" style="padding:4px 14px"><ul class="tl">${g[d].map(row).join('')}</ul></div>`).join('')||'<p class="muted">Nothing logged yet.</p>';
+}
+function renderMs(){
+  $('mslist').innerHTML=S.ms.map((m,i)=>`<label class="ms"><input type="checkbox" data-mi="${i}" ${m.d?'checked':''}><span>${esc(m.t)}</span><small>${m.d?esc(dayName(m.d)):''}</small></label>`).join('');
+}
+const routesHTML=light=>ROUTES.map(([t,n,s])=>`<div class="route${light?' light':''}"><b>${esc(t)}</b>${n?`<a href="tel:${n.replace(/\s/g,'')}">${esc(n)}</a>`:''}<small>${esc(s)}</small></div>`).join('')+(['mw','hv','gp'].some(k=>S.contacts[k])?`<div class="route${light?' light':''}"><b>My contacts</b>${[['mw','Midwife'],['hv','Health visitor'],['gp','GP']].filter(([k])=>S.contacts[k]).map(([k,l])=>`<small>${l}: <span style="white-space:nowrap">${esc(S.contacts[k])}</span></small>`).join('')}</div>`:'');
+function renderHelp(){
+  $('routesHelp').innerHTML=routesHTML();
+  for(const k of['mw','hv','gp'])$('c-'+k).value=S.contacts[k];
+  $('birth').value=S.birth;$('cdate').textContent=new Date(S.consent).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+}
+function render(){renderHead();renderTabs();renderToday();renderDiary();renderMs();renderHelp()}
+
+/* ---------- sheets ---------- */
+function open(html,cls){$('pane').className='pane'+(cls?' '+cls:'');$('pane').innerHTML=html;$('sheet').classList.add('on');$('pane').querySelector('button,input,textarea')?.focus()}
+function close(){$('sheet').classList.remove('on')}
+function support(){
+  open(`<div class="hd"><h2>You don't have to manage this alone</h2><button class="x" data-close aria-label="Close">×</button></div><p>Thank you for being honest about how you're feeling. If it would help to talk to someone, these are here for you, any time.</p>${routesHTML()}<div class="row"><button class="btn pink wide" data-close>Back to my diary</button></div>`,'support');
+}
+let draft=null;
+function logSheet(type){
+  const now=new Date();draft={type,timeEdited:false,data:{}};
+  const head=`<div class="hd"><h2>${TYPES[type][0]}</h2><button class="x" data-close aria-label="Close">×</button></div>`;
+  const time=`<label class="l" for="lt">Time</label><input type="time" id="lt" value="${hm(now)}">`;
+  const note=(lab,id='ln')=>`<label class="l" for="${id}">${lab}</label><textarea id="${id}" placeholder="Optional"></textarea>`;
+  let body='';
+  if(type=='sleep')body=`<label class="l">How long did you sleep?</label><div class="step"><button type="button" data-st="-0.5" aria-label="Less">−</button><b id="sv">4 h</b><button type="button" data-st="0.5" aria-label="More">+</button></div><p class="muted">Add it up across naps if that's easier, or log each stretch.</p>${note('Anything to remember')}`;
+  if(type=='feed')body=`<label class="l">Type</label><div class="chips" data-one="kind">${FEEDS.map((f,i)=>`<button type="button" class="chip" data-v="${esc(f)}" aria-pressed="${i==0}">${esc(f)}</button>`).join('')}</div><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="l" for="fm">Minutes</label><input type="number" id="fm" inputmode="numeric" min="0" placeholder="Optional"></div><div style="flex:1"><label class="l" for="fml">Millilitres</label><input type="number" id="fml" inputmode="numeric" min="0" placeholder="Optional"></div></div>${note('Notes')}`;
+  if(type=='bleed')body=`<label class="l">How would you describe it?</label><div class="chips" data-one="level">${BLEED.map((b,i)=>`<button type="button" class="chip" data-v="${i}" aria-pressed="${i==2}">${b}</button>`).join('')}</div>${note('In your own words')}`;
+  if(type=='pain')body=`<label class="l">Where?</label><div class="chips" data-many="where">${PAINAT.map(p=>`<button type="button" class="chip" data-v="${esc(p)}" aria-pressed="false">${esc(p)}</button>`).join('')}</div><label class="l" for="pl">How much, out of 10 <span id="plv" style="float:right;font-family:Alice,serif;font-size:20px">4</span></label><input type="range" id="pl" min="0" max="10" value="4"><div class="scale"><span>0 none</span><span>10 the worst you can imagine</span></div>${note('What helps, or what makes it worse')}`;
+  if(type=='mood')body=`<label class="l">Which words fit right now?</label><p class="muted" style="margin:0">Pick as many as you like.</p><div class="chips" data-many="words">${MOODS.map(m=>`<button type="button" class="chip" data-v="${m}" aria-pressed="false">${m}</button>`).join('')}</div>${note('In your own words','lown')}
+  <label class="l">If it's like this, tick it</label><div class="chips"><button type="button" class="chip care" data-flag="struggle" aria-pressed="false">I'm finding it really hard to cope</button><button type="button" class="chip care" data-flag="harm" aria-pressed="false">I've had thoughts of harming myself or my baby</button></div><div id="inl" aria-live="polite"></div>`;
+  if(type=='note')body=`<label class="l" for="ln">Note</label><textarea id="ln" placeholder="A question for the midwife, something that happened, anything"></textarea>`;
+  open(head+body+time+`<div class="row"><button class="btn wide" id="lsave">Save</button></div>`);
+  if(type=='sleep')draft.data.hours=4;
+}
+$('pane').addEventListener('click',ev=>{
+  const t=ev.target;
+  if(t.closest('[data-close]')){close();return}
+  const st=t.closest('[data-st]');if(st){draft.data.hours=Math.max(0,Math.min(24,draft.data.hours+ +st.dataset.st));$('sv').textContent=draft.data.hours+' h';return}
+  const c=t.closest('.chip');
+  if(c){const one=c.parentElement.dataset.one;
+    if(one){for(const o of c.parentElement.children)o.setAttribute('aria-pressed',o==c)}
+    else c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!='true');
+    if(draft.type=='mood'){const low=[...$('pane').querySelectorAll('[data-flag][aria-pressed=true],[data-v="Very low"][aria-pressed=true]')].length;
+      $('inl').innerHTML=low?'<div class="card" style="background:var(--plum);color:var(--sage);border:0;margin-top:14px"><h3 style="color:var(--pink)">You don\'t have to manage this alone</h3><p>If it would help to talk to someone, these are here for you right now.</p>'+routesHTML()+'</div>':''}
+    return}
+  if(t.id=='lsave')saveLog(false);
+});
+$('pane').addEventListener('input',ev=>{if(ev.target.id=='lt')draft.timeEdited=true;if(ev.target.id=='pl')$('plv').textContent=ev.target.value});
+const picked=key=>[...$('pane').querySelectorAll(`[data-many="${key}"] [aria-pressed=true],[data-one="${key}"] [aria-pressed=true]`)].map(b=>b.dataset.v);
+function saveLog(){
+  const {type}=draft,d=draft.data,v=id=>$(id)?.value.trim()||'';
+  let at=new Date();
+  if(draft.timeEdited&&v('lt')){const [h,m]=v('lt').split(':').map(Number);at.setHours(h,m,0,0)}
+  if(type=='sleep')Object.assign(d,{note:v('ln')});
+  if(type=='feed')Object.assign(d,{kind:picked('kind')[0]||FEEDS[0],mins:v('fm'),ml:v('fml'),note:v('ln')});
+  if(type=='bleed')Object.assign(d,{level:+(picked('level')[0]??2),note:v('ln')});
+  if(type=='pain')Object.assign(d,{where:picked('where'),level:+$('pl').value,note:v('ln')});
+  if(type=='mood'){const f=k=>$('pane').querySelector(`[data-flag="${k}"]`).getAttribute('aria-pressed')=='true';Object.assign(d,{words:picked('words'),own:v('lown'),struggle:f('struggle'),harm:f('harm')})}
+  if(type=='note'){d.note=v('ln');if(!d.note){toast('Write something first');return}}
+  const e={id:uid(),type,at:at.toISOString(),data:{...d}};
+  S.entries.push(e);save();render();
+  if(isLow(e)){support();return}
+  close();toast(TYPES[type][0]+' saved');
+}
+
+/* ---------- other events ---------- */
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  const q=t.closest('[data-log]');if(q){logSheet(q.dataset.log);return}
+  if(t.closest('[data-support]')||t.closest('#helpnow')){support();return}
+  const del=t.closest('[data-del]');if(del){const i=S.entries.findIndex(e=>e.id==del.dataset.del);if(i>-1){S.entries.splice(i,1);save();render();toast('Entry deleted')}return}
+  const f=t.closest('[data-f]');if(f){filter=f.dataset.f;renderDiary();return}
+  if(t.closest('#pp')||t.closest('#pp2')){ev.preventDefault();open(`<div class="hd"><h2>Privacy notice</h2><button class="x" data-close aria-label="Close">×</button></div><p><b>Prototype placeholder.</b> The real notice will set out: who we are and our ICO registration; that diary entries are health data (special category data); our lawful basis, which is your explicit consent; what we store and where; how long we keep it; who can see it (nobody but you); and your rights to access, copy, correct and delete it, and to withdraw consent.</p><div class="row"><button class="btn wide" data-close>Close</button></div>`)}
+});
+$('sheet').addEventListener('click',ev=>{if(ev.target.matches('.scrim'))close()});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape')close()});
+$('mslist').addEventListener('change',ev=>{const i=ev.target.dataset.mi;if(i==null)return;S.ms[i].d=ev.target.checked?ymd(new Date()):'';save();renderMs();if(ev.target.checked)toast('Well done. That counts.')});
+$('msadd').addEventListener('submit',ev=>{ev.preventDefault();const t=$('msnew').value.trim();if(!t)return;S.ms.push({t,d:''});$('msnew').value='';save();renderMs()});
+$('csave').onclick=()=>{for(const k of['mw','hv','gp'])S.contacts[k]=$('c-'+k).value.trim();save();renderHelp();$('csmsg').textContent='Saved.';setTimeout(()=>$('csmsg').textContent='',2000)};
+$('bsave').onclick=()=>{S.birth=$('birth').value;save();renderHead();$('dmsg').textContent='Saved.';setTimeout(()=>$('dmsg').textContent='',2000)};
+async function copy(txt,el,ok){try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(e){el.textContent='Your browser blocked copying.'}setTimeout(()=>el.textContent='',2500)}
+$('copy').onclick=()=>{const since=Date.now()-7*864e5,es=S.entries.filter(e=>new Date(e.at)>=since).sort((a,b)=>a.at<b.at?-1:1);
+  copy(['My recovery diary, last 7 days (my own notes, not a medical record)',...es.map(e=>{const [a,b]=describe(e);return `${dayName(ymd(new Date(e.at)))} ${hm(new Date(e.at))} · ${TYPES[e.type][0]}: ${a}${b?' ("'+b+'")':''}`})].join('\n'),$('cmsg'),'Copied. Paste it anywhere.')};
+$('export').onclick=()=>copy(JSON.stringify(S,null,2),$('dmsg'),'All your data is copied.');
+let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Tap again to delete everything';setTimeout(()=>{arm=0;$('wipe').textContent='Delete everything and withdraw consent'},5000);return}
+  try{localStorage.removeItem(LS)}catch(e){}S=null;$('agree').checked=false;$('start').disabled=true;showConsent()};
+$('addex').onclick=()=>{
+  const mk=(dd,h,m,type,data)=>{const d=new Date();d.setDate(d.getDate()-dd);d.setHours(h,m,0,0);return{id:uid(),type,at:d.toISOString(),data}};
+  for(let i=6;i>=1;i--){S.entries.push(mk(i,3,10,'feed',{kind:FEEDS[i%2],mins:String(15+i),ml:'',note:''}),mk(i,7,30,'sleep',{hours:3+(6-i)*.5,note:''}),mk(i,9,0,'bleed',{level:i>3?2:1,note:''}),mk(i,11,15,'feed',{kind:'Bottle, expressed',mins:'',ml:String(60+i*5),note:''}),mk(i,14,0,'pain',{where:i>2?['Stitches or perineum']:['Afterpains'],level:Math.max(1,i-1),note:i==5?'Better after the ice pack':''}),mk(i,20,0,'mood',{words:i==4?['Tearful','Tired']:i<3?['Calm','Hopeful']:['Tired'],own:i==4?'Cried in the shower. Felt better after talking to Mum.':'',struggle:false,harm:false}))}
+  S.entries.push(mk(2,16,0,'note',{note:'Ask the health visitor about the rash on her cheek.'}));
+  S.ms[0].d=ymd(new Date(Date.now()-5*864e5));S.ms[1].d=ymd(new Date(Date.now()-2*864e5));
+  save();render();toast('Example entries added');
+};
+
+/* ---------- routing and start ---------- */
+function route(){const h=location.hash.slice(1);view=['today','diary','ms','help'].includes(h)?h:'today';if(S){renderTabs();scrollTo(0,0)}}
+addEventListener('hashchange',route);
+function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
+function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render()}
+$('agree').onchange=()=>{$('start').disabled=!$('agree').checked};
+$('start').onclick=()=>{S=blank();S.consent=new Date().toISOString();save();showMain()};
+S=load();S?showMain():showConsent();
+}
+</script>
+</body>
+</html>
