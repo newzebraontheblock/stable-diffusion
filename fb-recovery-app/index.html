@@ -52,6 +52,35 @@ button,input,textarea,select{font:inherit;color:inherit}
 .person small{grid-column:1/-1;color:var(--soft)}
 .script{background:#fff;border:1px dashed var(--mid);border-radius:12px;padding:14px;font-family:Alice,serif;font-size:18px;line-height:1.45;margin-top:14px}
 .saved{font-size:13px;color:var(--soft);margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:transparent;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--plum);color:var(--sage)}
+.fact{font-size:14px;color:var(--soft);margin:2px 0 12px}
+.vb{display:grid;gap:3px;height:120px;align-items:end;margin-top:4px}
+.vb span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums}
+.vb i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:var(--c,var(--mid))}
+.vb i.z{height:2px!important;background:var(--line);border-radius:2px}
+.xl{display:grid;gap:3px;font-size:11px;color:var(--soft);margin-top:4px;text-align:center;white-space:nowrap}
+.clock{position:relative;margin-top:6px}
+.crow{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:center;height:18px}
+.crow small{font-size:12px;color:var(--soft);white-space:nowrap}
+.ctrack{position:relative;height:12px;border-radius:6px;background:var(--cream)}
+.ctrack b{position:absolute;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--c,var(--mid))}
+.caxis{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;font-size:11px;color:var(--soft);margin-top:4px}
+.caxis div{display:flex;justify-content:space-between}
+.dotp{display:grid;gap:3px;height:120px;margin-top:4px;border-bottom:1px solid var(--line);position:relative}
+.dotp span{position:relative}
+.dotp b{position:absolute;left:50%;width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-radius:50%;background:var(--c,var(--mid));opacity:.85}
+.yl{display:flex;justify-content:space-between;font-size:11px;color:var(--soft)}
+.strip{display:grid;gap:3px;margin-top:6px}
+.strip i{height:28px;border-radius:5px;background:var(--cream);border:1px solid var(--line)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--soft);margin-top:8px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.hb{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hb .t{height:12px;border-radius:6px;background:var(--cream);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--c,var(--mid));border-radius:6px}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.quote{border-left:3px solid var(--pink);padding:4px 0 4px 12px;margin:8px 0;font-size:15px}
+.quote small{display:block;color:var(--soft);font-size:12px}
 .switch{display:flex;gap:12px;align-items:center;margin-top:14px;font-weight:600}
 .switch input{width:24px;height:24px;accent-color:var(--mid);flex:none}
 main{flex:1;padding:18px 16px 110px}
@@ -74,7 +103,7 @@ main{flex:1;padding:18px 16px 110px}
 .banner{background:var(--plum);color:var(--sage);border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .banner b{color:var(--pink);font-family:Alice,serif;font-weight:400;font-size:18px;display:block}
 .banner button{margin-top:8px}
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--plum);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--plum);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
 .tabs a{color:var(--sand);text-decoration:none;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:10px;min-height:48px}
 .tabs a svg{width:22px;height:22px}
 .tabs a[aria-current=page]{color:var(--plum);background:var(--pink)}
@@ -175,6 +204,11 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
         <div class="filters" id="filters"></div>
         <div id="diary"></div>
       </section>
+      <section class="view" id="v-pat">
+        <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Patterns</h2><div class="seg" id="prange" role="group" aria-label="Range"><button type="button" data-pr="7">7 days</button><button type="button" data-pr="14">14</button><button type="button" data-pr="30">30</button></div></div>
+          <p class="muted" style="margin-top:10px">What you've logged, laid out over time so you can see it at a glance. It doesn't judge or interpret anything. If something here worries you, talk to your midwife, GP or health visitor.</p></div>
+        <div id="pats"></div>
+      </section>
       <section class="view" id="v-ms">
         <div class="card"><h2>Getting ready for an appointment</h2><p class="muted">Fill this in and it turns into what to say. Show it on your phone, or copy it.</p>
           <label class="l" for="p-what">What's been happening?</label><textarea id="p-what" data-p="what" placeholder="e.g. headaches every afternoon"></textarea>
@@ -239,6 +273,7 @@ const ICON={
  note:'<path d="M5 4h10l4 4v12H5z"/><path d="M8 12h8M8 16h5"/>',
  today:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
  diary:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/>',
+ pat:'<path d="M4 19h16"/><path d="M7 16v-4M11 16V8M15 16v-6M19 16V5"/>',
  ms:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
  scar:'<path d="M4 14c3-3 5 3 8 0s5 3 8 0"/><path d="M7 11v6M11 12v6M15 11v6"/>',
  help:'<circle cx="12" cy="12" r="8"/><path d="M12 8v.01M11 11h1v5h1"/>'};
@@ -285,8 +320,8 @@ function renderHead(){
   $('dayline').textContent=(n&&n>0?`Day ${n} since birth · `:'')+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 }
 function renderTabs(){
-  $('tabs').innerHTML=[['today','Today'],['diary','Diary'],['ms','My space'],['help','Help']].map(([k,l])=>`<a href="#${k}" ${view==k?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('');
-  for(const k of['today','diary','ms','help'])$('v-'+k).classList.toggle('on',k==view);
+  $('tabs').innerHTML=[['today','Today'],['diary','Diary'],['pat','Patterns'],['ms','My space'],['help','Help']].map(([k,l])=>`<a href="#${k}" ${view==k?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('');
+  for(const k of['today','diary','pat','ms','help'])$('v-'+k).classList.toggle('on',k==view);
 }
 function renderToday(){
   $('quick').innerHTML=Object.entries(TYPES).filter(([k])=>k!='scar'||S.csec).map(([k,[l,c]])=>`<button class="q${k=='scar'?' wide':''}" data-log="${k}">${ic(k,c)}${k=='scar'?'Caesarean scar':l}</button>`).join('');
@@ -339,7 +374,7 @@ function renderHelp(){
   for(const k of['mw','hv','gp'])$('c-'+k).value=S.contacts[k];
   $('birth').value=S.birth;$('csec').checked=!!S.csec;$('cdate').textContent=new Date(S.consent).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
 }
-function render(){renderHead();renderTabs();renderToday();renderRefl();renderDiary();renderMs();renderSpace();renderHelp()}
+function render(){renderHead();renderTabs();renderToday();renderRefl();renderDiary();renderPat();renderMs();renderSpace();renderHelp()}
 
 /* ---------- sheets ---------- */
 function open(html,cls){$('pane').className='pane'+(cls?' '+cls:'');$('pane').innerHTML=html;$('sheet').classList.add('on');$('pane').querySelector('button,input,textarea')?.focus()}
@@ -429,6 +464,69 @@ $('addex').onclick=()=>{
   save();render();toast('Example entries added');
 };
 
+/* ---------- patterns: her data laid out, never interpreted ---------- */
+let prange=14;
+const short=d=>parse(d).toLocaleDateString(undefined,{day:'numeric',month:'numeric'});
+function renderPat(){
+  for(const b of $('prange').children)b.setAttribute('aria-pressed',+b.dataset.pr==prange);
+  const days=[...Array(prange)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(prange-1-i));return ymd(d)});
+  const inR=S.entries.filter(e=>days.includes(ymd(new Date(e.at))));
+  const by=(t,d)=>inR.filter(e=>e.type==t&&(!d||ymd(new Date(e.at))==d));
+  const cols=`grid-template-columns:repeat(${prange},minmax(0,1fr))`;
+  const step=prange<=7?1:prange<=14?2:5;
+  const xl=`<div class="xl" style="${cols}">${days.map((d,i)=>`<span>${(prange-1-i)%step==0?esc(prange<=7?parse(d).toLocaleDateString(undefined,{weekday:'short'}):short(d)):''}</span>`).join('')}</div>`;
+  const loggedOn=t=>days.filter(d=>by(t,d).length).length;
+  const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
+  const r1=v=>String(Math.round(v*10)/10);
+  const bars=(vals,max,c,lab)=>`<div class="vb" style="${cols}">${vals.map(v=>`<span title="${esc(lab(v))}">${v&&prange<=14?esc(lab(v)):''}<i class="${v?'':'z'}" style="height:${v?Math.max(4,v/max*88):0}%;--c:${c}"></i></span>`).join('')}</div>`+xl;
+  const out=[];
+  const card=(t,body,fact)=>out.push(`<div class="card"><h3>${t}</h3>${fact?`<p class="fact">${esc(fact)}</p>`:''}${body}</div>`);
+  const none='<p class="muted">Nothing logged in this range.</p>';
+
+  /* sleep */
+  const sl=days.map(d=>by('sleep',d).reduce((s,e)=>s+(+e.data.hours||0),0));
+  const sld=sl.filter(Boolean);
+  card('Sleep',sld.length?bars(sl,Math.max(10,...sl),'#6B4451',v=>v+'h'):none,sld.length?`Logged on ${sld.length} of ${prange} days · ${r1(avg(sld))} hours on average on those days`:'');
+
+  /* feeds */
+  const fc=days.map(d=>by('feed',d).length),fe=by('feed');
+  let clock='';
+  if(fe.length){const rows=days.slice(-Math.min(prange,14));
+    clock=`<p class="muted" style="margin:14px 0 0">When feeds happened${prange>14?' (last 14 days)':''}</p><div class="clock">${rows.map(d=>`<div class="crow"><small>${esc(parse(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric'}))}</small><div class="ctrack">${by('feed',d).map(e=>{const t=new Date(e.at);return `<b style="left:${((t.getHours()*60+t.getMinutes())/1440*100).toFixed(1)}%;--c:#C08497" title="${hm(t)}"></b>`}).join('')}</div></div>`).join('')}</div><div class="caxis"><span></span><div><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>`}
+  const kinds={};for(const e of fe)kinds[e.data.kind]=(kinds[e.data.kind]||0)+1;
+  card('Feeds',fe.length?bars(fc,Math.max(...fc),'#C08497',v=>String(v))+clock:none,fe.length?`${fe.length} feeds logged · ${Object.entries(kinds).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k.toLowerCase()+' '+v).join(', ')}`:'');
+
+  /* pain */
+  const pe=by('pain');
+  if(pe.length){
+    const dp=`<div class="yl"><span>10</span><span>your rating</span></div><div class="dotp" style="${cols}">${days.map(d=>`<span>${by('pain',d).map(e=>`<b style="bottom:${e.data.level*10}%;--c:#B07A55" title="${esc(e.data.level+' at '+hm(new Date(e.at)))}"></b>`).join('')}</span>`).join('')}</div><div class="yl"><span>0</span><span></span></div>`+xl;
+    const wh={};for(const e of pe)for(const w of e.data.where)wh[w]=(wh[w]||0)+1;
+    const wm=Math.max(1,...Object.values(wh));
+    const where=Object.keys(wh).length?`<p class="muted" style="margin:14px 0 4px">Where you noted it</p>`+Object.entries(wh).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/wm*100}%;--c:#B07A55"></i></span><span class="v">${v}</span></div>`).join(''):'';
+    card('Pain',dp+where,`${pe.length} entries on ${loggedOn('pain')} days · each dot is one rating you gave`);
+  }else card('Pain',none,'');
+
+  /* bleeding */
+  const be=by('bleed');
+  const shade=['#DCDCC8','#EBD9DF','#D9AFAE','#B77F8E','#6B4451'];
+  card('Bleeding',be.length?`<div class="strip" style="${cols}">${days.map(d=>{const l=by('bleed',d).sort((a,b)=>a.at<b.at?1:-1)[0];return `<i title="${esc(short(d)+': '+(l?BLEED[l.data.level]:'not logged'))}" style="${l?`background:${shade[l.data.level]};border-color:transparent`:''}"></i>`}).join('')}</div>${xl}<div class="lg">${BLEED.map((b,i)=>`<span><i style="background:${shade[i]}"></i>${b}</span>`).join('')}<span><i></i>Not logged</span></div>`:none,be.length?'Your latest description each day':'');
+
+  /* mood words */
+  const me=by('mood'),mw={};for(const e of me)for(const w of e.data.words)mw[w]=(mw[w]||0)+1;
+  const mm=Math.max(1,...Object.values(mw));
+  const helped=Object.keys(S.days).filter(d=>days.includes(d)&&S.days[d].helped).sort().reverse().slice(0,4);
+  card('Mood, in your words',(me.length?Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/mm*100}%;--c:#8A6A9B"></i></span><span class="v">${v}</span></div>`).join(''):none)+
+    (helped.length?`<p class="muted" style="margin:16px 0 0">What you said helped</p>${helped.map(d=>`<div class="quote">${esc(S.days[d].helped)}<small>${esc(dayName(d))}</small></div>`).join('')}`:''),
+    me.length?`How often you chose each word, across ${me.length} mood entries`:'');
+
+  /* scar */
+  if(S.csec){const se=by('scar'),sm=days.map(d=>by('scar',d).reduce((s,e)=>s+(+e.data.mins||0),0)),sf={};for(const e of se)for(const f of e.data.feels)sf[f]=(sf[f]||0)+1;const sx=Math.max(1,...Object.values(sf));
+    card('Caesarean scar',se.length?bars(sm,Math.max(10,...sm),'#9C6B7E',v=>v+'m')+(Object.keys(sf).length?`<p class="muted" style="margin:14px 0 4px">How it felt</p>`+Object.entries(sf).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/sx*100}%;--c:#9C6B7E"></i></span><span class="v">${v}</span></div>`).join(''):''):none,se.length?'Massage minutes each day, and the words you chose':'');}
+
+  $('pats').innerHTML=out.join('');
+}
+$('prange').addEventListener('click',ev=>{const b=ev.target.closest('[data-pr]');if(b){prange=+b.dataset.pr;renderPat()}});
+
 /* ---------- my words, people, appointment prep ---------- */
 let rt;const flash=(id,t)=>{$(id).textContent=t;clearTimeout(rt);rt=setTimeout(()=>$(id).textContent='',1800)};
 document.addEventListener('input',ev=>{const el=ev.target;
@@ -482,7 +580,7 @@ if('serviceWorker' in navigator&&location.protocol!='file:'&&!framed){
 }
 
 /* ---------- routing and start ---------- */
-function route(){const h=location.hash.slice(1);view=['today','diary','ms','help'].includes(h)?h:'today';if(S){renderTabs();scrollTo(0,0)}}
+function route(){const h=location.hash.slice(1);view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
 addEventListener('hashchange',route);
 function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
 function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist()}
