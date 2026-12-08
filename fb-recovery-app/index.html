@@ -151,6 +151,8 @@ main{flex:1;padding:18px 16px 110px}
 .pdots{display:flex;align-items:center;gap:6px;margin:0 0 12px}.pdots i{width:28px;height:5px;border-radius:3px;background:var(--line)}.pdots i.on{background:var(--mid)}.pdots span{margin-left:8px;font-size:13px;color:var(--soft)}
 #prep h2{margin:0 0 4px}
 #prep .tiles{margin-top:14px}
+.sixc{background:var(--cream);border-radius:14px;padding:12px 14px;margin-top:14px}.sixc summary{cursor:pointer;font-weight:600;color:var(--mid)}.sixc ul{margin:10px 0 6px;padding-left:20px}.sixc li{margin:3px 0}.src{font-size:12px;color:var(--soft);margin:6px 0 0}
+#prep .grp{margin-top:20px}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
 .pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .plogs{border:0;padding:12px 0 0}
@@ -373,9 +375,9 @@ const ROUTES=[
  ['Your midwife, GP or health visitor','','Tell them how you\'ve been feeling. Your numbers are below.']];
 const LS='fb-diary-proto-v1';
 let S=null,view='today',filter='all';
-function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],prep:{who:'',date:'',topics:[],what:'',when:'',change:'',asks:[],ask:'',logs:true},ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
+function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],prep:{kind:'',tell:[],who:'',date:'',topics:[],what:'',when:'',change:'',asks:[],ask:'',logs:true},ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.prep={...blank().prep,...(r.prep||{})};if(!Array.isArray(o.prep.topics))o.prep.topics=[];if(!Array.isArray(o.prep.asks))o.prep.asks=[];return o}}catch(e){}return null}
+function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.prep={...blank().prep,...(r.prep||{})};if(!Array.isArray(o.prep.topics))o.prep.topics=[];if(!Array.isArray(o.prep.asks))o.prep.asks=[];if(!Array.isArray(o.prep.tell))o.prep.tell=[];return o}}catch(e){}return null}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2200)}
 
@@ -442,7 +444,13 @@ const WHO=['Midwife','Health visitor','GP','Physio','Someone else'];
 const PTOP=[['Bleeding','bleed'],['Pain','pain'],['Stitches or wound','scar'],['Feeding','feed'],['Sleep','sleep'],['How I feel','mood'],['Peeing or pooing','<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9 14h6"/>'],['Something else','note']];
 const PWHEN=['Today','Yesterday','A few days ago','About a week ago','Since the birth'];
 const PQS=['Does this need checking?','Is this usual at this stage?','What would mean I should call back sooner?','Who do I call out of hours?','Is there anything I can do at home?','When should I see you again?'];
-let pstep=0;const PSTEPS=4;
+const KINDS=['6-week postnatal check','Something specific'];
+const SIXWK='6-week postnatal check';
+/* summarised in our own words from NHS guidance on the postnatal check */
+const SIXCOVER=['How you\'re feeling, and your mental wellbeing','Any discharge, and whether your period has come back','Your blood pressure, if you had problems in pregnancy or just after','How your stitches or caesarean wound have healed','Contraception','How feeding is going, and any support you need','Vitamin D, if you\'re breastfeeding','Rebooking cervical screening, if it was due while you were pregnant'];
+const SIXTELL=['I\'ve been feeling sad or anxious','I leak pee','It\'s hard to hold in wind or poo','Sex is painful, or I\'m worried it will be','Pain between my vagina and bottom','I\'m not sure my vaccines are up to date, like MMR'];
+const SIXQS=['Can my check be at the same time as my baby\'s 6 to 8 week check?','What contraception would suit me now?','Should I take vitamin D?','When should I book my cervical screening?','Can you check my stitches or scar?','How do I strengthen my pelvic floor?'];
+let pstep=0,sixOpen=false;const PSTEPS=4;
 const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 /* facts from her own diary, last 7 days: counts and her own words only */
@@ -450,34 +458,36 @@ function diaryFacts(){
   const P=S.prep,since=Date.now()-7*864e5,E=S.entries.filter(e=>+new Date(e.at)>=since);
   const want=k=>!P.topics.length||P.topics.some(t=>(PTOP.find(x=>x[0]==t)||[])[1]==k||(k=='pain'&&t=='Stitches or wound'));
   const out=[],of=t=>E.filter(e=>e.type==t);
-  const pn=of('pain');if(want('pain')&&pn.length){const w=[...new Set(pn.flatMap(e=>e.data.where||[]))];out.push(`pain ${pn.length} ${pn.length==1?'time':'times'}, up to ${Math.max(...pn.map(e=>+e.data.level||0))} out of 10`+(w.length?` (${list(w.map(lc))})`:''))}
-  const bl=of('bleed');if(want('bleed')&&bl.length){const w=[...new Set(bl.map(e=>BLEED[e.data.level]))];out.push(`bleeding I described as ${list(w.map(lc))}`)}
-  const sl=of('sleep');if(want('sleep')&&sl.length){const byd={};for(const e of sl){const d=ymd(new Date(e.at));byd[d]=(byd[d]||0)+(+e.data.hours||0)}const v=Object.values(byd);out.push(`about ${fmtH(v.reduce((a,b)=>a+b,0)/v.length)} of sleep a day`)}
-  const fe=of('feed');if(want('feed')&&fe.length){const f=[...new Set(fe.flatMap(e=>e.data.feel||[]))];out.push(`${fe.length} feeds`+(f.length?`, feeling ${list(f.map(lc))}`:''))}
-  const mo=of('mood');if(want('mood')&&mo.length){const c={};for(const e of mo)for(const w of e.data.words)c[w]=(c[w]||0)+1;const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>lc(x[0]));if(top.length)out.push(`words I chose for my mood: ${list(top)}`)}
-  return out.length?`Over the last week I logged ${list(out)}.`:'';
+  const pn=of('pain');if(want('pain')&&pn.length){const w=[...new Set(pn.flatMap(e=>e.data.where||[]))];out.push(`Pain logged ${pn.length} ${pn.length==1?'time':'times'}, up to ${Math.max(...pn.map(e=>+e.data.level||0))} out of 10`+(w.length?` (${list(w.map(lc))})`:''))}
+  const bl=of('bleed');if(want('bleed')&&bl.length){const w=[...new Set(bl.map(e=>BLEED[e.data.level]))];out.push(`Bleeding I described as ${list(w.map(lc))}`)}
+  const sl=of('sleep');if(want('sleep')&&sl.length){const byd={};for(const e of sl){const d=ymd(new Date(e.at));byd[d]=(byd[d]||0)+(+e.data.hours||0)}const v=Object.values(byd);out.push(`About ${fmtH(v.reduce((a,b)=>a+b,0)/v.length)} of sleep a day`)}
+  const fe=of('feed');if(want('feed')&&fe.length){const f=[...new Set(fe.flatMap(e=>e.data.feel||[]))];out.push(`${fe.length} feeds`+(f.length?`. Feeding felt ${list(f.map(lc))}`:''))}
+  const mo=of('mood');if(want('mood')&&mo.length){const c={};for(const e of mo)for(const w of e.data.words)c[w]=(c[w]||0)+1;const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>lc(x[0]));if(top.length)out.push(`Mood words I chose most: ${list(top)}`)}
+  return out;
 }
 function scriptText(){return scriptParts().map(([l,t])=>Array.isArray(t)?l+':\n'+t.map(x=>'- '+x).join('\n'):t).join('\n\n')}
 function scriptParts(){
-  const p=S.prep,b=S.birth;if(!p.what&&!p.topics.length)return [];
+  const p=S.prep,b=S.birth,six=p.kind==SIXWK;if(!p.what&&!p.topics.length&&!six&&!p.tell.length)return [];
   const wk=b?Math.max(0,Math.floor((parse(ymd(new Date()))-parse(b))/(7*864e5))):null;
   const when=p.when?(p.when=='Since the birth'?'It\'s been happening since the birth.':`It started ${lc(p.when.replace(/^since\s+/i,''))}.`):'';
   const asks=[...p.asks,p.ask.trim()].filter(Boolean);
-  return [['About me',(b?`I gave birth on ${parse(b).toLocaleDateString(undefined,{day:'numeric',month:'long'})}${wk!=null?`, ${wk==0?'less than a week':wk==1?'1 week':wk+' weeks'} ago`:''}.`:'I recently gave birth.')],['What\'s happening',[p.topics.length?`I'd like to talk about ${list(p.topics.map(lc))}.`:'',p.what.trim()?`I've had ${p.what.trim().replace(/[.\s]+$/,'')}.`:'',when,p.change?`It's ${lc(p.change)}.`:''].filter(Boolean).join(' ')],
-    ['From my diary',p.logs?diaryFacts():''],['My questions',asks.length?asks:'']].filter(x=>x[1]&&x[1].length);
+  return [['About me',(b?`I gave birth on ${parse(b).toLocaleDateString(undefined,{day:'numeric',month:'long'})}${wk!=null?`, ${wk==0?'less than a week':wk==1?'1 week':wk+' weeks'} ago`:''}.`:'I recently gave birth.')+(six?' This is my 6-week postnatal check.':'')],['What\'s happening',[p.topics.length?`I'd like to talk about ${list(p.topics.map(lc))}.`:'',p.what.trim()?`I've had ${p.what.trim().replace(/[.\s]+$/,'')}.`:'',when,p.change?`It's ${lc(p.change)}.`:''].filter(Boolean).join(' ')],
+    ['Also worth mentioning',p.tell.length?p.tell:''],['From my diary, last 7 days',p.logs?diaryFacts():''],['My questions',asks.length?asks:'']].filter(x=>x[1]&&x[1].length);
 }
 const scriptHTML=()=>scriptParts().map(([l,t])=>`<div class="sp"><small>${esc(l)}</small>${Array.isArray(t)?`<ul>${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(t)}</p>`}</div>`).join('');
 function renderScript(){if($('pscript'))$('pscript').innerHTML=scriptHTML()}
-function apptLabel(){const p=S.prep;if(!p.date&&!p.who)return '';const d=p.date?new Date(p.date):null;
-  return [d?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+(p.date.includes('T')?', '+hm(d):''):'',p.who].filter(Boolean).join(' · ')}
+const P_kind=()=>S.prep.kind==SIXWK?'6-week check':'';
+function apptLabel(){const p=S.prep;if(!p.date&&!p.who&&!p.kind)return '';const d=p.date?new Date(p.date):null;
+  return [P_kind(),d?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+(p.date.includes('T')?', '+hm(d):''):'',p.who].filter(Boolean).join(' · ')}
 function renderPrep(){
   const P=S.prep,box=$('prep');if(!box)return;
   const chip=(attr,v,on)=>`<button type="button" class="chip" ${attr}="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`;
   const dots=pstep<PSTEPS?`<div class="pdots" aria-label="Step ${pstep+1} of ${PSTEPS}">${[0,1,2,3].map(i=>`<i class="${i<=pstep?'on':''}"></i>`).join('')}<span>Step ${pstep+1} of ${PSTEPS}</span></div>`:'';
   const nav=(next='Next')=>`<div class="pnav">${pstep?'<button class="btn ghost" id="pback">Back</button>':''}<button class="btn" id="pnext">${next}</button></div>`;
   let h='';
-  if(pstep==0)h=`<h2>Who's it with, and when?</h2><p class="muted">Optional. It helps you find this again.</p>
-    <div class="chips">${WHO.map(w=>chip('data-pw',w,P.who==w)).join('')}</div>
+  if(pstep==0)h=`<h2>What's the appointment?</h2><p class="muted">Optional. It helps you find this again.</p>
+    <div class="chips">${KINDS.map(k=>chip('data-pk2',k,P.kind==k)).join('')}</div>
+    <label class="l">Who's it with?</label><div class="chips">${WHO.map(w=>chip('data-pw',w,P.who==w)).join('')}</div>
     <label class="l" for="p-date">Date and time</label><input type="datetime-local" id="p-date" data-p="date" value="${esc(P.date)}">`+nav();
   if(pstep==1)h=`<h2>What's been happening?</h2><p class="muted">Tap what it's about, then say it your way.</p>
     <div class="tiles">${PTOP.map(([t,k])=>tile(t,ICON[k]||k,'#6B4451').replace('aria-pressed="false"',`aria-pressed="${P.topics.includes(t)}" data-pt="${esc(t)}"`)).join('')}</div>
@@ -485,15 +495,19 @@ function renderPrep(){
   if(pstep==2)h=`<h2>When did it start?</h2><div class="chips">${PWHEN.map(w=>chip('data-pwhen',w,P.when==w)).join('')}</div>
     <input type="text" id="p-when" data-p="when" placeholder="Or type it, e.g. last Tuesday" value="${esc(PWHEN.includes(P.when)?'':P.when)}" style="margin-top:10px">
     <label class="l">Is it changing?</label><div class="chips">${CHANGE.map(c=>chip('data-ch',c,P.change==c)).join('')}</div>`+nav();
-  if(pstep==3)h=`<h2>What do you want to ask?</h2><p class="muted">Tap any that fit. Add your own too.</p>
-    <div class="chips">${PQS.map(q=>chip('data-pq',q,P.asks.includes(q))).join('')}</div>
-    <label class="l" for="p-ask">My own questions</label><textarea id="p-ask" data-p="ask">${esc(P.ask)}</textarea>`+nav('See what to say');
+  if(pstep==3){const six=P.kind==SIXWK;h=`<h2>What do you want to ask?</h2><p class="muted">Tap any that fit. Add your own too.</p>`+
+    (six?`<details class="sixc" ${sixOpen?'open':''} ontoggle="sixOpen=this.open"><summary>What the 6-week check usually covers</summary><ul>${SIXCOVER.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="muted">It can be just before or after your baby's 6 to 8 week check, or at a separate time if you'd prefer. You should still be offered it if your baby isn't with you, or if your baby has died. Your own health still matters. What's offered can vary by area.</p><p class="src">Based on NHS guidance</p></details>
+    <p class="grp">Worth telling them</p><p class="muted" style="margin:2px 0 0">It's common, and they can help. Tap any that apply.</p><div class="chips">${SIXTELL.map(t=>chip('data-ptell',t,P.tell.includes(t))).join('')}</div>
+    <p class="grp">Questions for your check</p><div class="chips">${SIXQS.map(q=>chip('data-pq',q,P.asks.includes(q))).join('')}</div>
+    <p class="grp">Any appointment</p>`:'')+
+    `<div class="chips">${PQS.map(q=>chip('data-pq',q,P.asks.includes(q))).join('')}</div>
+    <label class="l" for="p-ask">My own questions</label><textarea id="p-ask" data-p="ask">${esc(P.ask)}</textarea>`+nav('See what to say')}
   if(pstep==4){const t=scriptText(),al=apptLabel();
     h=`<h2>What to say</h2>${al?`<p class="pappt">${esc(al)}</p>`:''}
     ${t?`<div class="script" id="pscript">${scriptHTML()}</div>
     <label class="ms plogs"><input type="checkbox" id="plogs" ${P.logs?'checked':''}><span>Add what I logged in my diary this week</span></label>
     <div class="pact"><button class="btn pink" id="pfull">Show it big</button><button class="btn ghost" id="pcopy">Copy</button>${navigator.share?'<button class="btn ghost" id="pshare">Share</button>':''}</div><p class="msg" id="smsg" aria-live="polite"></p>`
-    :`<p class="muted">Add what's been happening first.</p>`}
+    :`<p class="muted">Add what's been happening, or something to tell them, first.</p>`}
     <div class="pedit"><button class="linkb" data-pgo="0">Edit who and when</button><button class="linkb" data-pgo="1">Edit what's happening</button><button class="linkb" data-pgo="3">Edit questions</button><button class="linkb" id="pnew">Start a new one</button></div>`}
   box.innerHTML=dots+h;
 }
@@ -739,6 +753,8 @@ $('prep').addEventListener('click',ev=>{const t=ev.target,P=S.prep,g=a=>t.closes
   else if(v=g('data-pt'))P.topics=P.topics.includes(v)?P.topics.filter(x=>x!=v):[...P.topics,v];
   else if(v=g('data-pwhen'))P.when=P.when==v?'':v;
   else if(v=g('data-ch'))P.change=P.change==v?'':v;
+  else if(v=g('data-pk2'))P.kind=P.kind==v?'':v;
+  else if(v=g('data-ptell'))P.tell=P.tell.includes(v)?P.tell.filter(x=>x!=v):[...P.tell,v];
   else if(v=g('data-pq'))P.asks=P.asks.includes(v)?P.asks.filter(x=>x!=v):[...P.asks,v];
   else if((v=g('data-pgo'))!=null)pstep=+v;
   else if(t.closest('#pnext'))pstep=Math.min(PSTEPS,pstep+1);
