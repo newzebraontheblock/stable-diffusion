@@ -135,6 +135,17 @@ main{flex:1;padding:18px 16px 110px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:15px}
 .chip[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--sage)}
+.mcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 14px 12px;margin-top:12px}
+.mcard h3{margin:0 0 2px;font:400 20px Alice,serif}
+.grp{margin:14px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;margin-top:10px}
+.chip.tile{border:0;background:none;border-radius:16px;padding:4px 0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
+.tile .ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,#fff);transition:box-shadow .15s,transform .15s}
+.tile .ring svg{width:28px;height:28px}
+.tile .tl{line-height:1.2;text-align:center}
+.chip.tile[aria-pressed=true]{background:none;color:var(--ink)}
+.chip.tile[aria-pressed=true] .ring{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--c);transform:scale(1.04)}
+.chip.tile[aria-pressed=true] .tl{font-weight:600}
 .chip.care{border-color:var(--mid)}
 label.l{display:block;font-weight:600;margin-top:16px;font-size:15px}
 input[type=text],input[type=time],input[type=date],input[type=number],textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px}
@@ -152,7 +163,9 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 .support{background:var(--plum);color:var(--sage)}
 .support h2{color:var(--pink)}
 .support .x{color:var(--sand)}
-.route{background:var(--raised);border-radius:12px;padding:12px 14px;margin-top:10px}
+.route{background:var(--raised);border-radius:14px;padding:12px 14px 12px 66px;margin-top:10px;position:relative;min-height:64px}
+.route .ri{position:absolute;left:12px;top:12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--pink)}.route .ri svg{width:22px;height:22px}
+.route.light .ri{background:var(--cream);color:var(--mid)}
 .route b{display:block;color:var(--pink);font-weight:600}
 .route a{color:var(--sage);font-family:Alice,serif;font-size:22px;text-decoration:none;white-space:nowrap}
 .route small{display:block;color:var(--sand);font-size:14px}
@@ -309,6 +322,24 @@ const MLP=[30,60,90,120,150];
 const fmtH=h=>{const m=Math.round(h*60);return (m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':'')||'0 min'};
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'just now':m<60?m+' min ago':m>=2880?Math.floor(m/1440)+' days ago':m>=1440?'yesterday':Math.floor(m/60)+' h '+(m%60?m%60+' min ':'')+'ago'};
 const isBreast=k=>/^Breast/.test(k),isBottle=k=>/^Bottle/.test(k);
+/* line icons for each mood word: symbols, not faces or emojis */
+const MOODI={Calm:'<path d="M3 10c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>',
+ Happy:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+ Hopeful:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
+ Tired:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5z"/><path d="M15 4h3l-3 3h3"/>',
+ Tearful:'<path d="M9 4s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM17 11s2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-2 2.5-5 2.5-5z"/>',
+ Anxious:'<path d="M3 12c1.5-4 3-4 4 0s2.5 4 4 0 2.5-4 4 0 2.5 4 4 0 1.5-2 2-2"/>',
+ Irritable:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+ Overwhelmed:'<path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 15z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/>',
+ Numb:'<circle cx="12" cy="12" r="8" stroke-dasharray="2.5 3"/>',
+ Lonely:'<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>',
+ Low:'<path d="M7 17a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 17z"/>',
+ 'Very low':'<path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 14z"/><path d="M8 17v3M12 17v4M16 17v3"/>'};
+/* what was part of it: neutral context, never called triggers */
+const ABOUT=[['In me',[['Sleep','<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5z"/>'],['Feeding','<path d="M9 3h6M10 3v3l-2 3v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M8 13h8"/>'],['My body','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],['My thoughts','<path d="M5 11a6 6 0 0 1 6-6h2a6 6 0 0 1 0 12h-4l-4 3v-4.5A6 6 0 0 1 5 11z"/>']]],
+ ['Around me',[['Baby','<circle cx="12" cy="12" r="8"/><path d="M9 11h.01M15 11h.01M10 15c1 .8 3 .8 4 0M12 4c0 2 1 3 2 3"/>'],['Home','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Money','<circle cx="12" cy="12" r="8"/><path d="M14.5 8.8a2.5 2.5 0 0 0-4.5 1.4V16M8.5 12.5h4M8.5 16h6.5"/>'],['Weather','<circle cx="9" cy="9" r="3"/><path d="M9 3v1M3 9h1M4.8 4.8l.7.7M10 19h8a3 3 0 0 0 0-6 4.5 4.5 0 0 0-8.6 1.2A2.5 2.5 0 0 0 10 19z"/>']]],
+ ['People',[['Partner','<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'],['Family','<circle cx="7" cy="8" r="2.2"/><circle cx="17" cy="8" r="2.2"/><circle cx="12" cy="12" r="2"/><path d="M3 19c0-3 1.8-5 4-5s4 2 4 5M13 19c0-3 1.8-5 4-5s4 2 4 5"/>'],['Friends','<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14c3 0 6 2 6 5"/>'],['Time alone','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>']]]];
+const tile=(v,svg,c)=>`<button type="button" class="chip tile" data-v="${esc(v)}" aria-pressed="false" style="--c:${c}"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></span><span class="tl">${esc(v)}</span></button>`;
 /* one fixed colour per word, mixed so colour never hints at good or bad */
 const MOODC={Calm:'#7FA3A8',Happy:'#C9A27E',Hopeful:'#A9B59B',Tired:'#6B4451',Tearful:'#D69FB0',Anxious:'#BFA65A',Irritable:'#B07A55',Overwhelmed:'#8A6A9B',Numb:'#9C8AB8',Lonely:'#5E7D6B',Low:'#C08497','Very low':'#4A6B8A'};
 const SCARF=['Numb','Tingling','Itchy','Tender','Pulling','Sore','Raised','Feels softer','Less sensitive'];
@@ -334,7 +365,7 @@ function describe(e){
   if(e.type=='feed')return[d.kind+(d.mins?`, ${d.mins} min`:'')+(d.ml?`, ${d.ml} ml`:'')+(d.feel?.length?' · '+d.feel.join(', '):''),d.note];
   if(e.type=='bleed')return[BLEED[d.level],d.note];
   if(e.type=='pain')return[(d.where.join(', ')||'Pain')+` · ${d.level} out of 10`,d.note];
-  if(e.type=='mood')return[d.words.join(', ')||'Mood',d.own];
+  if(e.type=='mood')return[(d.words.join(', ')||'Mood')+(d.about?.length?' · about '+d.about.join(', ').toLowerCase():''),d.own];
   if(e.type=='scar')return[[d.mins?`Massage ${d.mins} min`:'',d.feels.join(', ')].filter(Boolean).join(' · ')||'Scar note',d.note];
   return[d.note,''];
 }
@@ -399,7 +430,8 @@ function renderRefl(){const d=S.days[ymd(new Date())]||{};for(const el of docume
 function renderMs(){
   $('mslist').innerHTML=S.ms.map((m,i)=>`<label class="ms"><input type="checkbox" data-mi="${i}" ${m.d?'checked':''}><span>${esc(m.t)}</span><small>${m.d?esc(dayName(m.d)):''}</small></label>`).join('');
 }
-const routesHTML=light=>ROUTES.map(([t,n,s])=>`<div class="route${light?' light':''}"><b>${esc(t)}</b>${n?`<a href="tel:${n.replace(/\s/g,'')}">${esc(n)}</a>`:''}<small>${esc(s)}</small></div>`).join('')+(['mw','hv','gp'].some(k=>S.contacts[k])?`<div class="route${light?' light':''}"><b>My contacts</b>${[['mw','Midwife'],['hv','Health visitor'],['gp','GP']].filter(([k])=>S.contacts[k]).map(([k,l])=>`<small>${l}: <span style="white-space:nowrap">${esc(S.contacts[k])}</span></small>`).join('')}</div>`:'');
+const RICON=['<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>','<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>','<path d="M4 6h16v10H9l-5 4z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'];
+const routesHTML=light=>ROUTES.map(([t,n,s],i)=>`<div class="route${light?' light':''}"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RICON[i]||RICON[3]}</svg></span><b>${esc(t)}</b>${n?`<a href="tel:${n.replace(/\s/g,'')}">${esc(n)}</a>`:''}<small>${esc(s)}</small></div>`).join('')+(['mw','hv','gp'].some(k=>S.contacts[k])?`<div class="route${light?' light':''}"><b>My contacts</b>${[['mw','Midwife'],['hv','Health visitor'],['gp','GP']].filter(([k])=>S.contacts[k]).map(([k,l])=>`<small>${l}: <span style="white-space:nowrap">${esc(S.contacts[k])}</span></small>`).join('')}</div>`:'');
 function renderHelp(){
   $('routesHelp').innerHTML=routesHTML();
   for(const k of['mw','hv','gp'])$('c-'+k).value=S.contacts[k];
@@ -427,7 +459,8 @@ function logSheet(type){
   <label class="l">How did it feel for you?</label><div class="chips" data-many="ffeel">${FFEEL.map(f=>`<button type="button" class="chip" data-v="${f}" aria-pressed="false">${f}</button>`).join('')}</div>${note('Notes')}`}
   if(type=='bleed')body=`<label class="l">How would you describe it?</label><div class="chips" data-one="level">${BLEED.map((b,i)=>`<button type="button" class="chip" data-v="${i}" aria-pressed="${i==2}">${b}</button>`).join('')}</div>${note('In your own words')}`;
   if(type=='pain')body=`<label class="l">Where?</label><div class="chips" data-many="where">${PAINAT.map(p=>`<button type="button" class="chip" data-v="${esc(p)}" aria-pressed="false">${esc(p)}</button>`).join('')}</div><label class="l" for="pl">How much, out of 10 <span id="plv" style="float:right;font-family:Alice,serif;font-size:20px">4</span></label><input type="range" id="pl" min="0" max="10" value="4"><div class="scale"><span>0 none</span><span>10 the worst you can imagine</span></div>${note('What helps, or what makes it worse')}`;
-  if(type=='mood')body=`<label class="l">Which words fit right now?</label><p class="muted" style="margin:0">Pick as many as you like.</p><div class="chips" data-many="words">${MOODS.map(m=>`<button type="button" class="chip" data-v="${m}" aria-pressed="false">${m}</button>`).join('')}</div>${note('In your own words','lown')}
+  if(type=='mood')body=`<div class="mcard"><h3>Which words fit right now?</h3><p class="muted" style="margin:0">Pick as many as you like.</p><div class="tiles" data-many="words">${MOODS.map(m=>tile(m,MOODI[m],MOODC[m])).join('')}</div></div>
+  <div class="mcard"><h3>What's been part of it?</h3><p class="muted" style="margin:0">Optional. Anything on your mind today.</p>${ABOUT.map(([g,items])=>`<p class="grp">${g}</p><div class="tiles" data-many="about">${items.map(([v,svg])=>tile(v,svg,'#6B4451')).join('')}</div>`).join('')}</div>${note('In your own words','lown')}
   <label class="l">If it's like this, tick it</label><div class="chips"><button type="button" class="chip care" data-flag="struggle" aria-pressed="false">I'm finding it really hard to cope</button><button type="button" class="chip care" data-flag="harm" aria-pressed="false">I've had thoughts of harming myself or my baby</button></div><div id="inl" aria-live="polite"></div>`;
   if(type=='scar')body=`<label class="l">Scar massage today</label><div class="step"><button type="button" data-sm="-1" aria-label="Less">−</button><b id="smv">0 min</b><button type="button" data-sm="1" aria-label="More">+</button></div><p class="muted">Leave at 0 if you didn't. Your midwife or physio can tell you when it's right to start.</p><label class="l">How does it feel?</label><div class="chips" data-many="feels">${SCARF.map(f=>`<button type="button" class="chip" data-v="${f}" aria-pressed="false">${f}</button>`).join('')}</div>${note('In your own words')}`;
   if(type=='note')body=`<label class="l" for="ln">Note</label><textarea id="ln" placeholder="A question for the midwife, something that happened, anything"></textarea>`;
@@ -467,7 +500,7 @@ function saveLog(){
   if(type=='feed'){const k=picked('kind')[0]||FEEDS[0];Object.assign(d,{kind:k,mins:isBottle(k)?'':v('fm'),ml:isBreast(k)?'':v('fml'),feel:picked('ffeel'),note:v('ln')})}
   if(type=='bleed')Object.assign(d,{level:+(picked('level')[0]??2),note:v('ln')});
   if(type=='pain')Object.assign(d,{where:picked('where'),level:+$('pl').value,note:v('ln')});
-  if(type=='mood'){const f=k=>$('pane').querySelector(`[data-flag="${k}"]`).getAttribute('aria-pressed')=='true';Object.assign(d,{words:picked('words'),own:v('lown'),struggle:f('struggle'),harm:f('harm')})}
+  if(type=='mood'){const f=k=>$('pane').querySelector(`[data-flag="${k}"]`).getAttribute('aria-pressed')=='true';Object.assign(d,{words:picked('words'),about:picked('about'),own:v('lown'),struggle:f('struggle'),harm:f('harm')})}
   if(type=='scar')Object.assign(d,{feels:picked('feels'),note:v('ln')});
   if(type=='note'){d.note=v('ln');if(!d.note){toast('Write something first');return}}
   const e={id:uid(),type,at:at.toISOString(),data:{...d}};
@@ -517,7 +550,7 @@ let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Tap again
   try{localStorage.removeItem(LS)}catch(e){}S=null;$('agree').checked=false;$('start').disabled=true;showConsent()};
 $('addex').onclick=()=>{
   const mk=(dd,h,m,type,data)=>{const d=new Date();d.setDate(d.getDate()-dd);d.setHours(h,m,0,0);return{id:uid(),type,at:d.toISOString(),data}};
-  for(let i=6;i>=1;i--){S.entries.push(mk(i,3,10,'feed',{kind:FEEDS[i%2],mins:String(15+i),ml:'',note:''}),mk(i,7,30,'sleep',{hours:3+(6-i)*.5,note:''}),mk(i,9,0,'bleed',{level:i>3?2:1,note:''}),mk(i,11,15,'feed',{kind:'Bottle, expressed',mins:'',ml:String(60+i*5),note:''}),mk(i,14,0,'pain',{where:i>2?['Stitches or perineum']:['Afterpains'],level:Math.max(1,i-1),note:i==5?'Better after the ice pack':''}),mk(i,20,0,'mood',{words:i==4?['Tearful','Tired']:i<3?['Calm','Hopeful']:['Tired'],own:i==4?'Cried in the shower. Felt better after talking to Mum.':'',struggle:false,harm:false}))}
+  for(let i=6;i>=1;i--){S.entries.push(mk(i,3,10,'feed',{kind:FEEDS[i%2],mins:String(15+i),ml:'',note:''}),mk(i,7,30,'sleep',{hours:3+(6-i)*.5,note:''}),mk(i,9,0,'bleed',{level:i>3?2:1,note:''}),mk(i,11,15,'feed',{kind:'Bottle, expressed',mins:'',ml:String(60+i*5),note:''}),mk(i,14,0,'pain',{where:i>2?['Stitches or perineum']:['Afterpains'],level:Math.max(1,i-1),note:i==5?'Better after the ice pack':''}),mk(i,20,0,'mood',{words:i==4?['Tearful','Tired']:i<3?['Calm','Hopeful']:['Tired'],about:i==4?['Sleep','Feeding','My body']:i<3?['Partner','Time alone']:['Sleep','Baby'],own:i==4?'Cried in the shower. Felt better after talking to Mum.':'',struggle:false,harm:false}))}
   for(const e of S.entries)if(e.type=='sleep'&&!e.data.from){const to=new Date(e.at);e.data.from=new Date(to-e.data.hours*36e5).toISOString();e.data.to=to.toISOString();e.data.quality=e.data.hours>=4.5?['Deep']:['Broken']}
   for(let i=6;i>=1;i--){const n=mk(i,15,30,'sleep',{hours:1,quality:['A nap'],note:''});n.data.to=n.at;n.data.from=new Date(new Date(n.at)-36e5).toISOString();S.entries.push(n)}
   for(const e of S.entries)if(e.type=='feed'&&!e.data.feel)e.data.feel=/left|right/.test(e.data.kind)?(Math.random()<.5?['Sore']:['Comfortable']):[];
@@ -552,7 +585,9 @@ function renderPat(){
   const mtot=Object.values(mw).reduce((a,b)=>a+b,0);let acc=0;const C=2*Math.PI*42;
   const ring=Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const seg=`<circle cx="60" cy="60" r="42" fill="none" stroke="${MOODC[k]||'#7A5F68'}" stroke-width="20" stroke-dasharray="${Math.max(0,v/mtot*C-1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc/mtot*C).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(k)}: ${v}</title></circle>`;acc+=v;return seg}).join('');
   const donut=me.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Mood words chosen"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--cream)" stroke-width="20"/>${ring}<text x="60" y="58" text-anchor="middle" style="font:24px Alice,serif;fill:var(--ink)">${me.length}</text><text x="60" y="76" text-anchor="middle" style="font:11px 'Albert Sans',sans-serif;fill:var(--soft)">${me.length==1?'entry':'entries'}</text></svg><ul>${Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><i style="background:${MOODC[k]||'#7A5F68'}"></i>${esc(k)} <b>${v}</b></li>`).join('')}</ul></div>`:none;
-  card('Mood, in your words',donut+
+  const ab={};for(const e of me)for(const a of e.data.about||[])ab[a]=(ab[a]||0)+1;const abm=Math.max(1,...Object.values(ab));
+  const abh=Object.keys(ab).length?`<p class="muted" style="margin:16px 0 4px">What you said was part of it</p>`+Object.entries(ab).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/abm*100}%;--c:#8A6A9B"></i></span><span class="v">${v}</span></div>`).join(''):'';
+  card('Mood, in your words',donut+abh+
     (helped.length?`<p class="muted" style="margin:16px 0 0">What you said helped</p>${helped.map(d=>`<div class="quote">${esc(S.days[d].helped)}<small>${esc(dayName(d))}</small></div>`).join('')}`:''),
     me.length?`How often you chose each word`:'');
 
