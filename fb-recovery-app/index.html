@@ -79,6 +79,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hb{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
 .hb .t{height:12px;border-radius:6px;background:var(--cream);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--c,var(--mid));border-radius:6px}
 .hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.donut svg{width:150px;height:150px;flex:none}
+.donut ul{list-style:none;margin:0;padding:0;font-size:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:6px 14px;flex:1;min-width:10em}
+.donut li{white-space:nowrap}
+.donut li i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.donut li b{color:var(--soft);font-weight:600;margin-left:2px}
 .quote{border-left:3px solid var(--pink);padding:4px 0 4px 12px;margin:8px 0;font-size:15px}
 .quote small{display:block;color:var(--soft);font-size:12px}
 .switch{display:flex;gap:12px;align-items:center;margin-top:14px;font-weight:600}
@@ -283,6 +289,8 @@ const BLEED=['None','Spotting','Light','Moderate','Heavy'];
 const PAINAT=['Stitches or perineum','Caesarean wound','Afterpains','Breasts or nipples','Back','Head','Somewhere else'];
 const MOODS=['Calm','Happy','Hopeful','Tired','Tearful','Anxious','Irritable','Overwhelmed','Numb','Lonely','Low','Very low'];
 const FEEDS=['Breast, left','Breast, right','Bottle, formula','Bottle, expressed','Expressing'];
+/* one fixed colour per word, mixed so colour never hints at good or bad */
+const MOODC={Calm:'#7FA3A8',Happy:'#C9A27E',Hopeful:'#A9B59B',Tired:'#6B4451',Tearful:'#D69FB0',Anxious:'#BFA65A',Irritable:'#B07A55',Overwhelmed:'#8A6A9B',Numb:'#9C8AB8',Lonely:'#5E7D6B',Low:'#C08497','Very low':'#4A6B8A'};
 const SCARF=['Numb','Tingling','Itchy','Tender','Pulling','Sore','Raised','Feels softer','Less sensitive'];
 const DEF_MS=['First shower at home','First walk outside','First full night\'s sleep in a row','First outing with baby','First outing on my own','First time out for a meal or coffee','Baby\'s first bath at home','Felt like myself for a while'];
 /* Fixed list, shown the same way to everyone. Match it to the printed support card. */
@@ -515,9 +523,12 @@ function renderPat(){
   const me=by('mood'),mw={};for(const e of me)for(const w of e.data.words)mw[w]=(mw[w]||0)+1;
   const mm=Math.max(1,...Object.values(mw));
   const helped=Object.keys(S.days).filter(d=>days.includes(d)&&S.days[d].helped).sort().reverse().slice(0,4);
-  card('Mood, in your words',(me.length?Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/mm*100}%;--c:#8A6A9B"></i></span><span class="v">${v}</span></div>`).join(''):none)+
+  const mtot=Object.values(mw).reduce((a,b)=>a+b,0);let acc=0;const C=2*Math.PI*42;
+  const ring=Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const seg=`<circle cx="60" cy="60" r="42" fill="none" stroke="${MOODC[k]||'#7A5F68'}" stroke-width="20" stroke-dasharray="${Math.max(0,v/mtot*C-1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc/mtot*C).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(k)}: ${v}</title></circle>`;acc+=v;return seg}).join('');
+  const donut=me.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Mood words chosen"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--cream)" stroke-width="20"/>${ring}<text x="60" y="58" text-anchor="middle" style="font:24px Alice,serif;fill:var(--ink)">${me.length}</text><text x="60" y="76" text-anchor="middle" style="font:11px 'Albert Sans',sans-serif;fill:var(--soft)">${me.length==1?'entry':'entries'}</text></svg><ul>${Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><i style="background:${MOODC[k]||'#7A5F68'}"></i>${esc(k)} <b>${v}</b></li>`).join('')}</ul></div>`:none;
+  card('Mood, in your words',donut+
     (helped.length?`<p class="muted" style="margin:16px 0 0">What you said helped</p>${helped.map(d=>`<div class="quote">${esc(S.days[d].helped)}<small>${esc(dayName(d))}</small></div>`).join('')}`:''),
-    me.length?`How often you chose each word, across ${me.length} mood entries`:'');
+    me.length?`How often you chose each word`:'');
 
   /* scar */
   if(S.csec){const se=by('scar'),sm=days.map(d=>by('scar',d).reduce((s,e)=>s+(+e.data.mins||0),0)),sf={};for(const e of se)for(const f of e.data.feels)sf[f]=(sf[f]||0)+1;const sx=Math.max(1,...Object.values(sf));
