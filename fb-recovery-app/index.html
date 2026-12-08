@@ -260,6 +260,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
     <main>
       <section class="view" id="v-today">
         <div id="lowban"></div>
+        <div class="card install" id="bkup" hidden></div>
         <div class="card install" id="install" hidden></div>
         <div id="nextappt"></div>
         <div id="timerbox"></div>
@@ -384,6 +385,7 @@ const ROUTES=[
  ['If you are in danger now','999','Or go to your nearest A&E. If you can\'t keep yourself or your baby safe.'],
  ['NHS 111, choose option 2','111','Urgent mental health help in England, 24 hours a day.'],
  ['Samaritans','116 123','Free, any time, day or night. Or email jo@samaritans.org.'],
+ ['PANDAS Foundation','0808 1961 776','Free peer support for parents\' mental health. Usually open 11am to 10pm every day; holiday hours can be shorter. If it\'s busy, leave a message and they\'ll call back.'],
  ['Your midwife, GP or health visitor','','Tell them how you\'ve been feeling. Your numbers are below.']];
 const LS='fb-diary-proto-v1';
 let S=null,view='today',filter='all';
@@ -426,7 +428,7 @@ function renderToday(){
   $('quick').innerHTML=order.map(k=>{const [l,c]=TYPES[k];
     if(k=='mood')return `<button class="q moodq" data-log="mood">${ic('mood','#3A262D')}<span><b>How are you feeling?</b><small>Log your mood in your own words</small></span></button>`;
     return `<button class="q${k=='scar'?' wide':''}${k=='note'?' note':''}" data-log="${k}">${ic(k,c)}${k=='scar'?'Caesarean scar':l}</button>`}).join('');
-  renderInstall();renderTimer();
+  renderInstall();renderBackup();renderTimer();
   const t=ymd(new Date()),es=S.entries.filter(e=>ymd(new Date(e.at))==t).sort((a,b)=>a.at<b.at?1:-1);
   $('tcount').textContent=es.length?es.length+(es.length==1?' entry':' entries'):'';
   $('todaylist').innerHTML=es.map(row).join('')||'<li style="display:block;border:0" class="muted">Nothing yet. Tap a button above to log something. One thing is plenty.</li>';
@@ -573,7 +575,7 @@ function renderMs(){
   renderHub();
   $('mslist').innerHTML=S.ms.map((m,i)=>`<label class="ms"><input type="checkbox" data-mi="${i}" ${m.d?'checked':''}><span>${esc(m.t)}</span><small>${m.d?esc(dayName(m.d)):''}</small></label>`).join('');
 }
-const RICON=['<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>','<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>','<path d="M4 6h16v10H9l-5 4z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'];
+const RICON=['<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>','<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>','<path d="M4 6h16v10H9l-5 4z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'];
 const routesHTML=light=>ROUTES.map(([t,n,s],i)=>`<div class="route${light?' light':''}"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RICON[i]||RICON[3]}</svg></span><b>${esc(t)}</b>${n?`<a href="tel:${n.replace(/\s/g,'')}">${esc(n)}</a>`:''}<small>${esc(s)}</small></div>`).join('')+(['mw','hv','gp'].some(k=>S.contacts[k])?`<div class="route${light?' light':''}"><b>My contacts</b>${[['mw','Midwife'],['hv','Health visitor'],['gp','GP']].filter(([k])=>S.contacts[k]).map(([k,l])=>`<small>${l}: <span style="white-space:nowrap">${esc(S.contacts[k])}</span></small>`).join('')}</div>`:'');
 function renderHelp(){
   $('routesHelp').innerHTML=routesHTML();
@@ -831,6 +833,16 @@ let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(S)renderInstall()});
 addEventListener('appinstalled',()=>{deferred=null;if(S)renderInstall()});
 const framed=(()=>{try{return window.top!==window}catch(e){return true}})();
+function renderBackup(){
+  const el=$('bkup');if(!el)return;const last=S.lastBackup?+new Date(S.lastBackup):0,snooze=S.backupSnooze?+new Date(S.backupSnooze):0;
+  const due=S.entries.length>0&&Date.now()-last>7*864e5&&Date.now()>snooze;
+  el.hidden=!due;if(!due)return;
+  el.innerHTML=`<h3>Save a backup</h3><p class="muted">Your diary lives only on this phone. If you clear your browser or lose your phone, it can't be got back. A backup file keeps it safe.${last?` Your last backup was ${esc(ago(S.lastBackup))}.`:''}</p><div class="row"><button class="btn" id="dobk">Save a backup</button><button class="btn ghost" id="nobk">Later</button></div>`;
+}
+document.addEventListener('click',ev=>{
+  if(ev.target.closest('#dobk')){$('backup').click();renderBackup()}
+  if(ev.target.closest('#nobk')){S.backupSnooze=new Date(Date.now()+3*864e5).toISOString();save();renderBackup()}
+});
 function renderInstall(){
   const el=$('install');if(framed){el.hidden=true;return}let dismissed=false;try{dismissed=localStorage.getItem('fb-install-dismissed')=='1'}catch(e){}
   if(standalone()||dismissed){el.hidden=true;return}
