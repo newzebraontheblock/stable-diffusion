@@ -462,14 +462,19 @@ const WHO=['Midwife','Health visitor','GP','Physio','Someone else'];
 const PTOP=[['Bleeding','bleed'],['Pain','pain'],['Stitches or wound','scar'],['Feeding','feed'],['Sleep','sleep'],['How I feel','mood'],['Peeing or pooing','<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9 14h6"/>'],['Something else','note']];
 const PWHEN=['Today','Yesterday','A few days ago','About a week ago','Since the birth'];
 const PQS=['Does this need checking?','Is this usual at this stage?','What would mean I should call back sooner?','Who do I call out of hours?','Is there anything I can do at home?','When should I see you again?'];
-const KINDS=['6-week postnatal check','Something specific'];
+const PHYSIO='Postnatal physio assessment';
+const KINDS=['6-week postnatal check',PHYSIO,'Something specific'];
 const SIXWK='6-week postnatal check';
 /* summarised in our own words from NHS guidance on the postnatal check */
 const SIXCOVER=['How you\'re feeling, and your mental wellbeing','Any discharge, and whether your period has come back','Your blood pressure, if you had problems in pregnancy or just after','How your stitches or caesarean wound have healed','Contraception','How feeding is going, and any support you need','Vitamin D, if you\'re breastfeeding','Rebooking cervical screening, if it was due while you were pregnant'];
 const SIXTELL=['I\'ve been feeling sad or anxious','I leak pee','It\'s hard to hold in wind or poo','Sex is painful, or I\'m worried it will be','Pain between my vagina and bottom','I\'m not sure my vaccines are up to date, like MMR'];
 const SIXQS=['Can my check be at the same time as my baby\'s 6 to 8 week check?','What contraception would suit me now?','Should I take vitamin D?','When should I book my cervical screening?','Can you check my stitches or scar?','How do I strengthen my pelvic floor?'];
+const PHYCOVER=['Your pelvic floor: how strong it is and how well it works','Your tummy muscles, including any gap down the middle','Your posture, and how your body has changed','A plan of exercises that are right for you now'];
+const PHYTELL=['I leak pee','It\'s hard to hold in wind or poo','A heavy or dragging feeling down below','My tummy domes or bulges when I sit up','Back or pelvic pain','Sex is painful, or I\'m worried it will be'];
+const PHYQS=['Which exercises are safe for me now?','When can I run, lift or go back to the gym?','How do I check my tummy gap myself?','How often should I do pelvic floor exercises?','What should I stop doing for now?','Do I need to come back, and when?'];
 let apId=null;const AP=()=>S.appts.find(a=>a.id==apId)||APF();
-const hasPrep=a=>!!(a.what||a.topics.length||a.kind==SIXWK||a.tell.length);
+const hasPrep=a=>!!(a.what||a.topics.length||KI(a.kind)||a.tell.length);
+const KI=k=>({[SIXWK]:{short:'6-week check',title:'What the 6-week check usually covers',cover:SIXCOVER,tell:SIXTELL,qs:SIXQS,extra:`<p class="muted">It can be just before or after your baby's 6 to 8 week check, or at a separate time if you'd prefer. You should still be offered it if your baby isn't with you, or if your baby has died. Your own health still matters. What's offered can vary by area.</p><p class="src">Based on NHS guidance</p>`},[PHYSIO]:{short:'Physio assessment',title:'What a physio assessment usually covers',cover:PHYCOVER,tell:PHYTELL,qs:PHYQS,extra:`<p class="muted">It's usually with a women's health physiotherapist, from around 6 weeks after the birth. It's different from your GP check, and they work well together. Ask your GP or midwife about NHS referral, or book privately.</p>`}})[k]||null;
 const pastA=a=>!!a.date&&(a.date.includes('T')?+new Date(a.date)<Date.now()-2*36e5:a.date<ymd(new Date()));
 const upcoming=()=>S.appts.filter(a=>!pastA(a)).sort((x,y)=>(x.date||'9')<(y.date||'9')?-1:1);
 const previous=()=>S.appts.filter(pastA).sort((x,y)=>x.date<y.date?1:-1);
@@ -490,20 +495,20 @@ function diaryFacts(){
 }
 function scriptText(){return scriptParts().map(([l,t])=>Array.isArray(t)?l+':\n'+t.map(x=>'- '+x).join('\n'):t).join('\n\n')}
 function scriptParts(a){
-  const p=a||AP(),b=S.birth,six=p.kind==SIXWK;if(!p.what&&!p.topics.length&&!six&&!p.tell.length)return [];
+  const p=a||AP(),b=S.birth,six=KI(p.kind);if(!p.what&&!p.topics.length&&!six&&!p.tell.length)return [];
   const wk=b?Math.max(0,Math.floor((parse(ymd(new Date()))-parse(b))/(7*864e5))):null;
   const when=p.when?(p.when=='Since the birth'?'It\'s been happening since the birth.':`It started ${lc(p.when.replace(/^since\s+/i,''))}.`):'';
   const asks=[...p.asks,p.ask.trim()].filter(Boolean);
-  return [['About me',(b?`I gave birth on ${parse(b).toLocaleDateString(undefined,{day:'numeric',month:'long'})}${wk!=null?`, ${wk==0?'less than a week':wk==1?'1 week':wk+' weeks'} ago`:''}.`:'I recently gave birth.')+(six?' This is my 6-week postnatal check.':'')],['What\'s happening',[p.topics.length?`I'd like to talk about ${list(p.topics.map(lc))}.`:'',p.what.trim()?`I've had ${p.what.trim().replace(/[.\s]+$/,'')}.`:'',when,p.change?`It's ${lc(p.change)}.`:''].filter(Boolean).join(' ')],
+  return [['About me',(b?`I gave birth on ${parse(b).toLocaleDateString(undefined,{day:'numeric',month:'long'})}${wk!=null?`, ${wk==0?'less than a week':wk==1?'1 week':wk+' weeks'} ago`:''}.`:'I recently gave birth.')+(six?` This is my ${lc(p.kind)}.`:'')],['What\'s happening',[p.topics.length?`I'd like to talk about ${list(p.topics.map(lc))}.`:'',p.what.trim()?`I've had ${p.what.trim().replace(/[.\s]+$/,'')}.`:'',when,p.change?`It's ${lc(p.change)}.`:''].filter(Boolean).join(' ')],
     ['Also worth mentioning',p.tell.length?p.tell:''],['From my diary, last 7 days',p.logs?diaryFacts():''],['My questions',asks.length?asks:'']].filter(x=>x[1]&&x[1].length);
 }
 const scriptHTML=()=>scriptParts().map(([l,t])=>`<div class="sp"><small>${esc(l)}</small>${Array.isArray(t)?`<ul>${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(t)}</p>`}</div>`).join('');
 function renderScript(){if($('pscript'))$('pscript').innerHTML=scriptHTML()}
-const P_kind=p=>p.kind==SIXWK?'6-week check':'';
+const P_kind=p=>KI(p.kind)?.short||'';
 function apptLabel(a){const p=a||AP();if(!p.date&&!p.who&&!p.kind)return '';const d=p.date?new Date(p.date):null;
   return [P_kind(p),d?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+(p.date.includes('T')?', '+hm(d):''):'',p.who].filter(Boolean).join(' · ')}
 function apCard(a){const d=a.date?(a.date.includes('T')?new Date(a.date):parse(a.date)):null,past=pastA(a);
-  const title=a.kind==SIXWK?'6-week postnatal check':a.who||'Appointment',sub=[a.kind==SIXWK?a.who:'',d&&a.date.includes('T')?hm(d):''].filter(Boolean).join(' · ');
+  const title=KI(a.kind)?a.kind:a.who||'Appointment',sub=[KI(a.kind)?a.who:'',d&&a.date.includes('T')?hm(d):''].filter(Boolean).join(' · ');
   const st=past?(a.notes||a.next?esc((a.notes||a.next).slice(0,70))+((a.notes||a.next).length>70?'…':''):'<em>Add notes</em>'):(hasPrep(a)?'<em>Ready to show</em>':'<em class="soft">Not prepared yet</em>');
   return `<a class="apcard${past?' past':''}" href="#ms-prep-${a.id}"><span class="apd">${d?`<b>${d.getDate()}</b><small>${d.toLocaleDateString(undefined,{month:'short'})}</small>`:'<small class="nod">No<br>date</small>'}</span><span class="apt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}<span class="aps">${st}</span></span></a>`}
 function renderPrep(){
@@ -530,10 +535,10 @@ function renderPrep(){
   if(pstep==2)h=`<h2>When did it start?</h2><div class="chips">${PWHEN.map(w=>chip('data-pwhen',w,P.when==w)).join('')}</div>
     <input type="text" id="p-when" data-p="when" placeholder="Or type it, e.g. last Tuesday" value="${esc(PWHEN.includes(P.when)?'':P.when)}" style="margin-top:10px">
     <label class="l">Is it changing?</label><div class="chips">${CHANGE.map(c=>chip('data-ch',c,P.change==c)).join('')}</div>`+nav();
-  if(pstep==3){const six=P.kind==SIXWK;h=`<h2>What do you want to ask?</h2><p class="muted">Tap any that fit. Add your own too.</p>`+
-    (six?`<details class="sixc" ${sixOpen?'open':''} ontoggle="sixOpen=this.open"><summary>What the 6-week check usually covers</summary><ul>${SIXCOVER.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="muted">It can be just before or after your baby's 6 to 8 week check, or at a separate time if you'd prefer. You should still be offered it if your baby isn't with you, or if your baby has died. Your own health still matters. What's offered can vary by area.</p><p class="src">Based on NHS guidance</p></details>
-    <p class="grp">Worth telling them</p><p class="muted" style="margin:2px 0 0">It's common, and they can help. Tap any that apply.</p><div class="chips">${SIXTELL.map(t=>chip('data-ptell',t,P.tell.includes(t))).join('')}</div>
-    <p class="grp">Questions for your check</p><div class="chips">${SIXQS.map(q=>chip('data-pq',q,P.asks.includes(q))).join('')}</div>
+  if(pstep==3){const six=KI(P.kind);h=`<h2>What do you want to ask?</h2><p class="muted">Tap any that fit. Add your own too.</p>`+
+    (six?`<details class="sixc" ${sixOpen?'open':''} ontoggle="sixOpen=this.open"><summary>${six.title}</summary><ul>${six.cover.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${six.extra}</details>
+    <p class="grp">Worth telling them</p><p class="muted" style="margin:2px 0 0">It's common, and they can help. Tap any that apply.</p><div class="chips">${six.tell.map(t=>chip('data-ptell',t,P.tell.includes(t))).join('')}</div>
+    <p class="grp">Questions for this appointment</p><div class="chips">${six.qs.map(q=>chip('data-pq',q,P.asks.includes(q))).join('')}</div>
     <p class="grp">Any appointment</p>`:'')+
     `<div class="chips">${PQS.map(q=>chip('data-pq',q,P.asks.includes(q))).join('')}</div>
     <label class="l" for="p-ask">My own questions</label><textarea id="p-ask" data-p="ask">${esc(P.ask)}</textarea>`+nav('See what to say')}
@@ -546,7 +551,7 @@ function renderPrep(){
     <div class="pedit"><button class="linkb" data-pgo="0">Edit who and when</button><button class="linkb" data-pgo="1">Edit what's happening</button><button class="linkb" data-pgo="3">Edit questions</button><button class="linkb" data-pgo="5">Add notes after the appointment</button><button class="linkb" id="pdel">Delete this appointment</button></div>`}
   if(pstep==5){const al=apptLabel();
     h=`<h2>Notes from the appointment</h2>${al?`<p class="pappt">${esc(al)}</p>`:''}
-    <label class="l" for="an-notes">What they said or checked</label><textarea id="an-notes" data-an="notes" placeholder="e.g. Stitches checked, healing. Keep using the peri bottle.">${esc(P.notes)}</textarea>
+    <label class="l" for="an-notes">What they said or checked</label><textarea id="an-notes" data-an="notes" placeholder="${P.kind==PHYSIO?'e.g. My exercises: 10 slow squeezes, 3 times a day. Tummy gap two fingers.':'e.g. Stitches checked, healing. Keep using the peri bottle.'}">${esc(P.notes)}</textarea>
     <label class="l" for="an-next">What happens next</label><textarea id="an-next" data-an="next" placeholder="e.g. Call back if it gets hotter or smells. Physio referral.">${esc(P.next)}</textarea>
     <p class="muted" id="ansaved" style="margin-top:8px">Saves as you type.</p>
     ${hasPrep(P)?`<details class="sixc"><summary>What I planned to say</summary><div class="script" style="margin-top:10px">${scriptHTML()}</div></details>`:''}
