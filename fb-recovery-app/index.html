@@ -379,7 +379,7 @@ const tile=(v,svg,c)=>`<button type="button" class="chip tile" data-v="${esc(v)}
 /* one fixed colour per word, mixed so colour never hints at good or bad */
 const MOODC={Calm:'#7FA3A8',Happy:'#C9A27E',Hopeful:'#A9B59B',Tired:'#6B4451',Tearful:'#D69FB0',Anxious:'#BFA65A',Irritable:'#B07A55',Overwhelmed:'#8A6A9B',Numb:'#9C8AB8',Lonely:'#5E7D6B',Low:'#C08497','Very low':'#4A6B8A'};
 const SCARF=['Numb','Tingling','Itchy','Tender','Pulling','Sore','Raised','Feels softer','Less sensitive'];
-const DEF_MS=['First shower at home','First walk outside','First full night\'s sleep in a row','First outing with baby','First outing on my own','First time out for a meal or coffee','Baby\'s first bath at home','Felt like myself for a while'];
+const DEF_MS=['First shower at home','First time sitting down comfortably','First poo without dreading it','Peed without worrying about leaking','First walk outside','First full night\'s sleep in a row','First outing with baby','First outing on my own','First time out for a meal or coffee','Baby\'s first bath at home','Trusted my own instinct about something','Felt like I was coping, even for a day','Felt like myself for a while'];
 /* Fixed list, shown the same way to everyone. Match it to the printed support card. */
 const ROUTES=[
  ['If you are in danger now','999','Or go to your nearest A&E. If you can\'t keep yourself or your baby safe.'],
@@ -393,7 +393,7 @@ const APF=()=>({kind:'',tell:[],who:'',date:'',topics:[],what:'',when:'',change:
 function fixAppt(a){const b={...APF(),...a,id:a.id||uid()};for(const k of['tell','topics','asks'])if(!Array.isArray(b[k]))b[k]=[];return b}
 function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],appts:[],ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.appts=(Array.isArray(r.appts)?r.appts:[]).map(fixAppt);if(r.prep&&(r.prep.what||r.prep.date||r.prep.kind||(r.prep.topics||[]).length))o.appts.push(fixAppt(r.prep));delete o.prep;return o}}catch(e){}return null}
+function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.appts=(Array.isArray(r.appts)?r.appts:[]).map(fixAppt);if(r.prep&&(r.prep.what||r.prep.date||r.prep.kind||(r.prep.topics||[]).length))o.appts.push(fixAppt(r.prep));delete o.prep;for(const t of DEF_MS)if(!o.ms.some(m=>m.t==t))o.ms.push({t,d:''});return o}}catch(e){}return null}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2200)}
 
