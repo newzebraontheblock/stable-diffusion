@@ -153,6 +153,17 @@ main{flex:1;padding:18px 16px 110px}
 #prep .tiles{margin-top:14px}
 .sixc{background:var(--cream);border-radius:14px;padding:12px 14px;margin-top:14px}.sixc summary{cursor:pointer;font-weight:600;color:var(--mid)}.sixc ul{margin:10px 0 6px;padding-left:20px}.sixc li{margin:3px 0}.src{font-size:12px;color:var(--soft);margin:6px 0 0}
 #prep .grp{margin-top:20px}
+.apcard{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;color:inherit;text-decoration:none}
+.apcard.past{background:var(--paper)}
+.apd{flex:none;width:54px;height:58px;border-radius:12px;background:var(--plum);color:var(--sage);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.apcard.past .apd{background:var(--cream);color:var(--mid)}
+.apd .nod{text-align:center;line-height:1.2}
+.apd b{font:400 24px/1 Alice,serif}.apd small{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.apt{flex:1;min-width:0}.apt b{display:block;font:400 18px/1.25 Alice,serif;color:var(--ink)}.apt small{display:block;color:var(--soft);font-size:14px}
+.aps{display:block;font-size:14px;color:var(--soft);margin-top:4px;overflow:hidden;text-overflow:ellipsis}
+.aps em{font-style:normal;font-size:12px;font-weight:600;color:var(--mid);background:var(--cream);border-radius:999px;padding:3px 10px;display:inline-block}.aps em.soft{color:var(--soft);background:none;padding:0}
+.nextap{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:14px;padding:10px 14px;margin-bottom:12px;color:inherit;text-decoration:none}
+.nextap span{font-size:13px;color:var(--soft)}.nextap b{font:400 18px Alice,serif;color:var(--ink)}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
 .pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .plogs{border:0;padding:12px 0 0}
@@ -250,6 +261,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
       <section class="view" id="v-today">
         <div id="lowban"></div>
         <div class="card install" id="install" hidden></div>
+        <div id="nextappt"></div>
         <div id="timerbox"></div>
         <div class="quick" id="quick"></div>
         <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Today so far</h2><span class="muted" id="tcount"></span></div><ul class="tl" id="todaylist"></ul></div>
@@ -273,7 +285,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
       </section>
       <section class="view" id="v-ms">
         <div id="mshub"></div>
-        <div class="card mssec" data-sec="prep"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><div id="prep"></div></div>
+        <div class="card mssec" data-sec="prep"><div id="prep"></div></div>
         <div class="card mssec" data-sec="people"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My people</h2><p class="muted">Who can you reach out to without explaining everything? Kept on this phone only.</p><div id="people"></div>
           <form class="row" id="padd"><input type="text" id="pname" placeholder="Name" aria-label="Name" style="flex:1"><button class="btn">Add</button></form></div>
         <div class="card mssec" data-sec="birth"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My birth, in my words</h2><p class="muted">Only if it feels useful, and at your own pace. Many NHS maternity units offer a birth reflections appointment, where you can go through your notes with a midwife. You can ask for one.</p>
@@ -375,9 +387,11 @@ const ROUTES=[
  ['Your midwife, GP or health visitor','','Tell them how you\'ve been feeling. Your numbers are below.']];
 const LS='fb-diary-proto-v1';
 let S=null,view='today',filter='all';
-function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],prep:{kind:'',tell:[],who:'',date:'',topics:[],what:'',when:'',change:'',asks:[],ask:'',logs:true},ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
+const APF=()=>({kind:'',tell:[],who:'',date:'',topics:[],what:'',when:'',change:'',asks:[],ask:'',logs:true,notes:'',next:''});
+function fixAppt(a){const b={...APF(),...a,id:a.id||uid()};for(const k of['tell','topics','asks'])if(!Array.isArray(b[k]))b[k]=[];return b}
+function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],appts:[],ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.prep={...blank().prep,...(r.prep||{})};if(!Array.isArray(o.prep.topics))o.prep.topics=[];if(!Array.isArray(o.prep.asks))o.prep.asks=[];if(!Array.isArray(o.prep.tell))o.prep.tell=[];return o}}catch(e){}return null}
+function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.appts=(Array.isArray(r.appts)?r.appts:[]).map(fixAppt);if(r.prep&&(r.prep.what||r.prep.date||r.prep.kind||(r.prep.topics||[]).length))o.appts.push(fixAppt(r.prep));delete o.prep;return o}}catch(e){}return null}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2200)}
 
@@ -406,6 +420,8 @@ function renderTabs(){
   for(const k of['today','diary','pat','ms','help'])$('v-'+k).classList.toggle('on',k==view);
 }
 function renderToday(){
+  const na=upcoming().find(a=>a.date&&(a.date.includes('T')?new Date(a.date):parse(a.date))-Date.now()<14*864e5);
+  $('nextappt').innerHTML=na?`<a class="nextap" href="#ms-prep-${na.id}"><span>Next appointment</span><b>${esc(apptLabel(na))}</b></a>`:'';
   const order=['mood','sleep','feed','bleed','pain','note','scar'].filter(k=>k!='scar'||S.csec);
   $('quick').innerHTML=order.map(k=>{const [l,c]=TYPES[k];
     if(k=='mood')return `<button class="q moodq" data-log="mood">${ic('mood','#3A262D')}<span><b>How are you feeling?</b><small>Log your mood in your own words</small></span></button>`;
@@ -450,12 +466,17 @@ const SIXWK='6-week postnatal check';
 const SIXCOVER=['How you\'re feeling, and your mental wellbeing','Any discharge, and whether your period has come back','Your blood pressure, if you had problems in pregnancy or just after','How your stitches or caesarean wound have healed','Contraception','How feeding is going, and any support you need','Vitamin D, if you\'re breastfeeding','Rebooking cervical screening, if it was due while you were pregnant'];
 const SIXTELL=['I\'ve been feeling sad or anxious','I leak pee','It\'s hard to hold in wind or poo','Sex is painful, or I\'m worried it will be','Pain between my vagina and bottom','I\'m not sure my vaccines are up to date, like MMR'];
 const SIXQS=['Can my check be at the same time as my baby\'s 6 to 8 week check?','What contraception would suit me now?','Should I take vitamin D?','When should I book my cervical screening?','Can you check my stitches or scar?','How do I strengthen my pelvic floor?'];
+let apId=null;const AP=()=>S.appts.find(a=>a.id==apId)||APF();
+const hasPrep=a=>!!(a.what||a.topics.length||a.kind==SIXWK||a.tell.length);
+const pastA=a=>!!a.date&&(a.date.includes('T')?+new Date(a.date)<Date.now()-2*36e5:a.date<ymd(new Date()));
+const upcoming=()=>S.appts.filter(a=>!pastA(a)).sort((x,y)=>(x.date||'9')<(y.date||'9')?-1:1);
+const previous=()=>S.appts.filter(pastA).sort((x,y)=>x.date<y.date?1:-1);
 let pstep=0,sixOpen=false;const PSTEPS=4;
 const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 /* facts from her own diary, last 7 days: counts and her own words only */
 function diaryFacts(){
-  const P=S.prep,since=Date.now()-7*864e5,E=S.entries.filter(e=>+new Date(e.at)>=since);
+  const P=AP(),since=Date.now()-7*864e5,E=S.entries.filter(e=>+new Date(e.at)>=since);
   const want=k=>!P.topics.length||P.topics.some(t=>(PTOP.find(x=>x[0]==t)||[])[1]==k||(k=='pain'&&t=='Stitches or wound'));
   const out=[],of=t=>E.filter(e=>e.type==t);
   const pn=of('pain');if(want('pain')&&pn.length){const w=[...new Set(pn.flatMap(e=>e.data.where||[]))];out.push(`Pain logged ${pn.length} ${pn.length==1?'time':'times'}, up to ${Math.max(...pn.map(e=>+e.data.level||0))} out of 10`+(w.length?` (${list(w.map(lc))})`:''))}
@@ -466,8 +487,8 @@ function diaryFacts(){
   return out;
 }
 function scriptText(){return scriptParts().map(([l,t])=>Array.isArray(t)?l+':\n'+t.map(x=>'- '+x).join('\n'):t).join('\n\n')}
-function scriptParts(){
-  const p=S.prep,b=S.birth,six=p.kind==SIXWK;if(!p.what&&!p.topics.length&&!six&&!p.tell.length)return [];
+function scriptParts(a){
+  const p=a||AP(),b=S.birth,six=p.kind==SIXWK;if(!p.what&&!p.topics.length&&!six&&!p.tell.length)return [];
   const wk=b?Math.max(0,Math.floor((parse(ymd(new Date()))-parse(b))/(7*864e5))):null;
   const when=p.when?(p.when=='Since the birth'?'It\'s been happening since the birth.':`It started ${lc(p.when.replace(/^since\s+/i,''))}.`):'';
   const asks=[...p.asks,p.ask.trim()].filter(Boolean);
@@ -476,11 +497,23 @@ function scriptParts(){
 }
 const scriptHTML=()=>scriptParts().map(([l,t])=>`<div class="sp"><small>${esc(l)}</small>${Array.isArray(t)?`<ul>${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(t)}</p>`}</div>`).join('');
 function renderScript(){if($('pscript'))$('pscript').innerHTML=scriptHTML()}
-const P_kind=()=>S.prep.kind==SIXWK?'6-week check':'';
-function apptLabel(){const p=S.prep;if(!p.date&&!p.who&&!p.kind)return '';const d=p.date?new Date(p.date):null;
-  return [P_kind(),d?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+(p.date.includes('T')?', '+hm(d):''):'',p.who].filter(Boolean).join(' · ')}
+const P_kind=p=>p.kind==SIXWK?'6-week check':'';
+function apptLabel(a){const p=a||AP();if(!p.date&&!p.who&&!p.kind)return '';const d=p.date?new Date(p.date):null;
+  return [P_kind(p),d?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+(p.date.includes('T')?', '+hm(d):''):'',p.who].filter(Boolean).join(' · ')}
+function apCard(a){const d=a.date?(a.date.includes('T')?new Date(a.date):parse(a.date)):null,past=pastA(a);
+  const title=a.kind==SIXWK?'6-week postnatal check':a.who||'Appointment',sub=[a.kind==SIXWK?a.who:'',d&&a.date.includes('T')?hm(d):''].filter(Boolean).join(' · ');
+  const st=past?(a.notes||a.next?esc((a.notes||a.next).slice(0,70))+((a.notes||a.next).length>70?'…':''):'<em>Add notes</em>'):(hasPrep(a)?'<em>Ready to show</em>':'<em class="soft">Not prepared yet</em>');
+  return `<a class="apcard${past?' past':''}" href="#ms-prep-${a.id}"><span class="apd">${d?`<b>${d.getDate()}</b><small>${d.toLocaleDateString(undefined,{month:'short'})}</small>`:'<small class="nod">No<br>date</small>'}</span><span class="apt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}<span class="aps">${st}</span></span></a>`}
 function renderPrep(){
-  const P=S.prep,box=$('prep');if(!box)return;
+  const box=$('prep');if(!box)return;
+  if(!apId){const before=S.appts.length;S.appts=S.appts.filter(a=>a.who||a.date||a.kind||hasPrep(a)||a.notes||a.next);if(S.appts.length!=before)save();const up=upcoming(),pr=previous();
+    box.innerHTML=`<a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a>
+    <h2>Appointments</h2><p class="muted">Get ready for the next one, and keep notes from the last.</p>
+    <button class="btn wide" id="apnew" style="margin-top:12px">+ Add an appointment</button>
+    <p class="grp">Upcoming</p>${up.length?up.map(apCard).join(''):'<p class="muted">Nothing coming up.</p>'}
+    <p class="grp">Previous</p>${pr.length?pr.map(apCard).join(''):'<p class="muted">Appointments move here once the date has passed.</p>'}`;return}
+  const P=AP();
+  const top=`<a class="msback" href="#ms-prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Appointments</span></a>`;
   const chip=(attr,v,on)=>`<button type="button" class="chip" ${attr}="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`;
   const dots=pstep<PSTEPS?`<div class="pdots" aria-label="Step ${pstep+1} of ${PSTEPS}">${[0,1,2,3].map(i=>`<i class="${i<=pstep?'on':''}"></i>`).join('')}<span>Step ${pstep+1} of ${PSTEPS}</span></div>`:'';
   const nav=(next='Next')=>`<div class="pnav">${pstep?'<button class="btn ghost" id="pback">Back</button>':''}<button class="btn" id="pnext">${next}</button></div>`;
@@ -508,18 +541,25 @@ function renderPrep(){
     <label class="ms plogs"><input type="checkbox" id="plogs" ${P.logs?'checked':''}><span>Add what I logged in my diary this week</span></label>
     <div class="pact"><button class="btn pink" id="pfull">Show it big</button><button class="btn ghost" id="pcopy">Copy</button>${navigator.share?'<button class="btn ghost" id="pshare">Share</button>':''}</div><p class="msg" id="smsg" aria-live="polite"></p>`
     :`<p class="muted">Add what's been happening, or something to tell them, first.</p>`}
-    <div class="pedit"><button class="linkb" data-pgo="0">Edit who and when</button><button class="linkb" data-pgo="1">Edit what's happening</button><button class="linkb" data-pgo="3">Edit questions</button><button class="linkb" id="pnew">Start a new one</button></div>`}
-  box.innerHTML=dots+h;
+    <div class="pedit"><button class="linkb" data-pgo="0">Edit who and when</button><button class="linkb" data-pgo="1">Edit what's happening</button><button class="linkb" data-pgo="3">Edit questions</button><button class="linkb" data-pgo="5">Add notes after the appointment</button><button class="linkb" id="pdel">Delete this appointment</button></div>`}
+  if(pstep==5){const al=apptLabel();
+    h=`<h2>Notes from the appointment</h2>${al?`<p class="pappt">${esc(al)}</p>`:''}
+    <label class="l" for="an-notes">What they said or checked</label><textarea id="an-notes" data-an="notes" placeholder="e.g. Stitches checked, healing. Keep using the peri bottle.">${esc(P.notes)}</textarea>
+    <label class="l" for="an-next">What happens next</label><textarea id="an-next" data-an="next" placeholder="e.g. Call back if it gets hotter or smells. Physio referral.">${esc(P.next)}</textarea>
+    <p class="muted" id="ansaved" style="margin-top:8px">Saves as you type.</p>
+    ${hasPrep(P)?`<details class="sixc"><summary>What I planned to say</summary><div class="script" style="margin-top:10px">${scriptHTML()}</div></details>`:''}
+    <div class="pedit"><button class="linkb" data-pgo="0">Edit date and who</button>${pastA(P)?'':'<button class="linkb" data-pgo="4">Back to what to say</button>'}<button class="linkb" id="pdel">Delete this appointment</button></div>`}
+  box.innerHTML=top+dots+h;
 }
 function renderRefl(){const d=S.days[ymd(new Date())]||{};for(const el of document.querySelectorAll('[data-r]'))if(document.activeElement!==el)el.value=d[el.dataset.r]||''}
 const MSSEC=[
- ['prep','Getting ready for an appointment','Turn what\'s happening into what to say','<path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5z"/><path d="M9 13h6M9 16h4"/>'],
+ ['prep','Appointments','Get ready, then keep notes','<path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5z"/><path d="M9 13h6M9 16h4"/>'],
  ['people','My people','Who you can reach out to','<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14c3 0 6 2 6 5"/>'],
  ['birth','My birth, in my words','Only if and when it feels useful','<path d="M5 4h10l4 4v12H5z"/><path d="M8 12h8M8 16h5"/>'],
  ['ms','Milestones','Little firsts, in your own time','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>']];
 let msSec=null;
 function msStatus(k){
-  if(k=='prep')return apptLabel()||(scriptText()?'Ready to show':'');
+  if(k=='prep'){const u=upcoming().filter(a=>a.date);return u.length?'Next: '+apptLabel(u[0]):S.appts.length?S.appts.length+(S.appts.length==1?' appointment':' appointments'):''}
   if(k=='people')return S.people.length?S.people.length+(S.people.length==1?' person':' people'):'';
   if(k=='birth')return Object.values(S.debrief).some(v=>v&&v.trim())?'Started':'';
   if(k=='ms'){const n=S.ms.filter(m=>m.d).length;return n?`${n} of ${S.ms.length} ticked`:''}
@@ -657,6 +697,9 @@ $('addex').onclick=()=>{
   for(const e of S.entries)if(e.type=='sleep'&&!e.data.from){const to=new Date(e.at);e.data.from=new Date(to-e.data.hours*36e5).toISOString();e.data.to=to.toISOString();e.data.quality=e.data.hours>=4.5?['Deep']:['Broken']}
   for(let i=6;i>=1;i--){const n=mk(i,15,30,'sleep',{hours:1,quality:['A nap'],note:''});n.data.to=n.at;n.data.from=new Date(new Date(n.at)-36e5).toISOString();S.entries.push(n)}
   for(const e of S.entries)if(e.type=='feed'&&!e.data.feel)e.data.feel=/left|right/.test(e.data.kind)?(Math.random()<.5?['Sore']:['Comfortable']):[];
+  {const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x};
+   S.appts.push(fixAppt({who:'Midwife',kind:'Something specific',date:ymd(d(-9)),topics:['Stitches or wound'],what:'stinging near my stitches',notes:'Midwife looked at my stitches. Said they\'re healing. Keep using the peri bottle.',next:'Call back if it gets hotter, redder or smells.'}),
+     fixAppt({who:'GP',kind:SIXWK,date:ymd(d(5))+'T10:30',tell:['I leak pee'],asks:['Should I take vitamin D?']}))}
   S.entries.push(mk(2,16,0,'note',{note:'Ask the health visitor about the rash on her cheek.'}));
   S.ms[0].d=ymd(new Date(Date.now()-5*864e5));S.ms[1].d=ymd(new Date(Date.now()-2*864e5));
   save();render();toast('Example entries added');
@@ -743,12 +786,13 @@ $('prange').addEventListener('click',ev=>{const b=ev.target.closest('[data-pr]')
 let rt;const flash=(id,t)=>{$(id).textContent=t;clearTimeout(rt);rt=setTimeout(()=>$(id).textContent='',1800)};
 document.addEventListener('input',ev=>{const el=ev.target;
   if(el.dataset.r){const d=ymd(new Date());S.days[d]={...(S.days[d]||{}),[el.dataset.r]:el.value};save();flash('rsaved','Saved')}
+  if(el.dataset.an){AP()[el.dataset.an]=el.value;save();$('ansaved').textContent='Saved.'}
   if(el.dataset.b){S.debrief[el.dataset.b]=el.value;save();$('bsaved').textContent='Saved.'}
-  if(el.dataset.p){S.prep[el.dataset.p]=el.value;save();if(el.dataset.p=='when')for(const c of $('prep').querySelectorAll('[data-pwhen]'))c.setAttribute('aria-pressed','false')}
+  if(el.dataset.p){AP()[el.dataset.p]=el.value;save();if(el.dataset.p=='when')for(const c of $('prep').querySelectorAll('[data-pwhen]'))c.setAttribute('aria-pressed','false')}
 });
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.r||el.dataset.b)renderDiary();
   if(el.dataset.pk!=null){S.people[el.dataset.pk].knows=el.checked;save()}});
-$('prep').addEventListener('click',ev=>{const t=ev.target,P=S.prep,g=a=>t.closest(`[${a}]`)?.getAttribute(a);let v;
+$('prep').addEventListener('click',ev=>{const t=ev.target,P=AP(),g=a=>t.closest(`[${a}]`)?.getAttribute(a);let v;
   if(v=g('data-pw'))P.who=P.who==v?'':v;
   else if(v=g('data-pt'))P.topics=P.topics.includes(v)?P.topics.filter(x=>x!=v):[...P.topics,v];
   else if(v=g('data-pwhen'))P.when=P.when==v?'':v;
@@ -757,16 +801,17 @@ $('prep').addEventListener('click',ev=>{const t=ev.target,P=S.prep,g=a=>t.closes
   else if(v=g('data-ptell'))P.tell=P.tell.includes(v)?P.tell.filter(x=>x!=v):[...P.tell,v];
   else if(v=g('data-pq'))P.asks=P.asks.includes(v)?P.asks.filter(x=>x!=v):[...P.asks,v];
   else if((v=g('data-pgo'))!=null)pstep=+v;
-  else if(t.closest('#pnext'))pstep=Math.min(PSTEPS,pstep+1);
+  else if(t.closest('#pnext'))pstep=pstep==3&&pastA(AP())?5:Math.min(PSTEPS,pstep+1);
   else if(t.closest('#pback'))pstep=Math.max(0,pstep-1);
   else if(t.closest('#pcopy')){copy(scriptText(),$('smsg'),'Copied.');return}
   else if(t.closest('#pshare')){navigator.share({text:scriptText()}).catch(()=>{});return}
   else if(t.closest('#pfull')){const o=document.createElement('div');o.className='fullscript';o.setAttribute('role','dialog');o.setAttribute('aria-label','What to say');o.innerHTML=`<button class="btn ghost" data-fclose>Close</button>${apptLabel()?`<small>${esc(apptLabel())}</small>`:''}<div class="fs">${scriptHTML()}</div>`;o.onclick=e=>{if(e.target.closest('[data-fclose]'))o.remove()};document.body.appendChild(o);return}
-  else if(t.closest('#pnew')){if(!confirm('Clear this one and start again?'))return;S.prep=blank().prep;pstep=0}
+  else if(t.closest('#pdel')){if(!confirm('Delete this appointment and its notes?'))return;S.appts=S.appts.filter(a=>a.id!=apId);save();location.hash='ms-prep';return}
+  else if(t.closest('#apnew')){const a=fixAppt({});S.appts.push(a);save();location.hash='ms-prep-'+a.id;return}
   else return;
   save();renderPrep();if(t.closest('#pnext,#pback,[data-pgo]'))$('prep').scrollIntoView({block:'start'});
 });
-$('prep').addEventListener('change',ev=>{if(ev.target.id=='plogs'){S.prep.logs=ev.target.checked;save();renderScript()}});
+$('prep').addEventListener('change',ev=>{if(ev.target.id=='plogs'){AP().logs=ev.target.checked;save();renderScript()}});
 $('padd').addEventListener('submit',ev=>{ev.preventDefault();const n=$('pname').value.trim();if(!n)return;S.people.push({n,knows:false});$('pname').value='';save();renderSpace()});
 $('people').addEventListener('click',ev=>{const i=ev.target.dataset.xp;if(i==null)return;S.people.splice(i,1);save();renderSpace()});
 $('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim();if(!t){$('nmsg').textContent='Write what you need first.';setTimeout(()=>$('nmsg').textContent='',2500);return}
@@ -778,7 +823,7 @@ $('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim
 $('backup').onclick=()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-recovery-diary-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);S.lastBackup=new Date().toISOString();save();$('dmsg').textContent='Backup saved to your downloads.';setTimeout(()=>$('dmsg').textContent='',3000)};
 $('restore').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!Array.isArray(r.entries)||!r.consent)throw 0;
   const ids=new Set(S.entries.map(e=>e.id));let n=0;for(const e of r.entries)if(e&&e.id&&TYPES[e.type]&&!ids.has(e.id)){S.entries.push(e);n++}
-  if(!S.birth&&r.birth)S.birth=r.birth;for(const d in r.days||{})if(!S.days[d])S.days[d]={...r.days[d]};for(const k in S.debrief)if(!S.debrief[k]&&r.debrief?.[k])S.debrief[k]=String(r.debrief[k]);for(const p of r.people||[])if(p&&p.n&&!S.people.some(x=>x.n==p.n))S.people.push({n:String(p.n),knows:!!p.knows});if(r.csec)S.csec=true;for(const m of r.ms||[])if(m&&m.t&&!S.ms.some(x=>x.t==m.t))S.ms.push({t:String(m.t),d:m.d||''});else if(m&&m.d){const x=S.ms.find(x=>x.t==m.t);if(x&&!x.d)x.d=m.d}
+  if(!S.birth&&r.birth)S.birth=r.birth;for(const d in r.days||{})if(!S.days[d])S.days[d]={...r.days[d]};for(const k in S.debrief)if(!S.debrief[k]&&r.debrief?.[k])S.debrief[k]=String(r.debrief[k]);for(const p of r.people||[])if(p&&p.n&&!S.people.some(x=>x.n==p.n))S.people.push({n:String(p.n),knows:!!p.knows});if(r.csec)S.csec=true;for(const a of r.appts||[])if(a&&a.id&&!S.appts.some(x=>x.id==a.id))S.appts.push(fixAppt(a));for(const m of r.ms||[])if(m&&m.t&&!S.ms.some(x=>x.t==m.t))S.ms.push({t:String(m.t),d:m.d||''});else if(m&&m.d){const x=S.ms.find(x=>x.t==m.t);if(x&&!x.d)x.d=m.d}
   save();render();$('dmsg').textContent=n+' entries restored.'}catch(e){$('dmsg').textContent='That file isn\'t a diary backup.'}ev.target.value=''};
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
@@ -809,7 +854,7 @@ if('serviceWorker' in navigator&&location.protocol!='file:'&&!framed){
 }
 
 /* ---------- routing and start ---------- */
-function route(){let h=location.hash.slice(1);msSec=null;if(/^ms-(prep|people|birth|ms)$/.test(h)){msSec=h.slice(3);h='ms';if(msSec=='prep'&&S){pstep=scriptText()?4:0;renderPrep()}}view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(view=='ms'&&S)renderHub();if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
+function route(){let h=location.hash.slice(1);msSec=null;const mm=h.match(/^ms-(prep|people|birth|ms)(?:-(\w+))?$/);if(mm){msSec=mm[1];h='ms';apId=mm[1]=='prep'&&S&&S.appts.some(a=>a.id==mm[2])?mm[2]:null;if(msSec=='prep'&&S){pstep=!apId?0:pastA(AP())?5:hasPrep(AP())?4:0;renderPrep()}}view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(view=='ms'&&S)renderHub();if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
 addEventListener('hashchange',route);
 function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
 function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist()}
