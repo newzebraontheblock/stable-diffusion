@@ -45,6 +45,13 @@ button,input,textarea,select{font:inherit;color:inherit}
 .update{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--pink);color:var(--plum);border-radius:999px;padding:8px 8px 8px 16px;z-index:40;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .update button{background:var(--plum);color:var(--sage);border:0;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
 .consent{padding-top:calc(28px + env(safe-area-inset-top,0px))}
+.refl textarea{min-height:64px}
+.sub3{font-size:13px;color:var(--soft);font-weight:400}
+.person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:0}
+.person small{grid-column:1/-1;color:var(--soft)}
+.script{background:#fff;border:1px dashed var(--mid);border-radius:12px;padding:14px;font-family:Alice,serif;font-size:18px;line-height:1.45;margin-top:14px}
+.saved{font-size:13px;color:var(--soft);margin-left:auto}
 .switch{display:flex;gap:12px;align-items:center;margin-top:14px;font-weight:600}
 .switch input{width:24px;height:24px;accent-color:var(--mid);flex:none}
 main{flex:1;padding:18px 16px 110px}
@@ -155,6 +162,11 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
         <div class="card install" id="install" hidden></div>
         <div class="quick" id="quick"></div>
         <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Today so far</h2><span class="muted" id="tcount"></span></div><ul class="tl" id="todaylist"></ul></div>
+        <div class="card refl"><div class="row" style="margin:0"><h2 style="margin:0">Today, in a few words</h2><span class="saved" id="rsaved"></span></div><p class="muted">All optional. Fill in whatever helps.</p>
+          <label class="l" for="r-hard">What felt hardest today?</label><textarea id="r-hard" data-r="hard"></textarea>
+          <label class="l" for="r-help">What helped, even a little?</label><textarea id="r-help" data-r="helped"></textarea>
+          <label class="l" for="r-need">One thing I need that I haven't asked for yet</label><textarea id="r-need" data-r="need" placeholder="e.g. an hour to sleep, someone to sort dinner"></textarea>
+          <div class="row"><button class="btn ghost" id="sendneed">Send this to my person</button><span class="msg" id="nmsg" aria-live="polite"></span></div></div>
         <div class="card" id="examples" hidden><h3>Want to see it in use?</h3><p class="muted">Add a few example entries from the last week. You can delete them all in Help.</p><div class="row"><button class="btn ghost" id="addex">Add example entries</button></div></div>
       </section>
       <section class="view" id="v-diary">
@@ -164,6 +176,21 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
         <div id="diary"></div>
       </section>
       <section class="view" id="v-ms">
+        <div class="card"><h2>Getting ready for an appointment</h2><p class="muted">Fill this in and it turns into what to say. Show it on your phone, or copy it.</p>
+          <label class="l" for="p-what">What's been happening?</label><textarea id="p-what" data-p="what" placeholder="e.g. headaches every afternoon"></textarea>
+          <label class="l" for="p-when">When did it start?</label><input type="text" id="p-when" data-p="when" placeholder="e.g. last Tuesday">
+          <label class="l">Is it changing?</label><div class="chips" id="p-change"></div>
+          <label class="l" for="p-ask">What do I want to ask?</label><textarea id="p-ask" data-p="ask"></textarea>
+          <div class="script" id="script"></div>
+          <p class="muted" style="margin-top:12px">Questions you can always ask: Does this need checking? What would mean I should call back sooner? Who do I call out of hours?</p>
+          <div class="row"><button class="btn ghost" id="copyscript">Copy what to say</button><span class="msg" id="smsg" aria-live="polite"></span></div></div>
+        <div class="card"><h2>My people</h2><p class="muted">Who can you reach out to without explaining everything? Kept on this phone only.</p><div id="people"></div>
+          <form class="row" id="padd"><input type="text" id="pname" placeholder="Name" aria-label="Name" style="flex:1"><button class="btn">Add</button></form></div>
+        <div class="card"><h2>My birth, in my words</h2><p class="muted">Only if it feels useful, and at your own pace. Many NHS maternity units offer a birth reflections appointment, where you can go through your notes with a midwife. You can ask for one.</p>
+          <label class="l" for="b-stand">What stands out to me about the birth</label><textarea id="b-stand" data-b="stand"></textarea>
+          <label class="l" for="b-conf">Moments that felt confusing, rushed or unclear</label><textarea id="b-conf" data-b="unclear"></textarea>
+          <label class="l" for="b-q">Questions I still have</label><textarea id="b-q" data-b="questions"></textarea>
+          <p class="muted" style="margin-top:10px" id="bsaved">Saves as you type.</p></div>
         <div class="card"><h2>Milestones</h2><p class="muted">Tick them off in your own time. There's no right order.</p><div id="mslist"></div>
           <form class="row" id="msadd"><input type="text" id="msnew" placeholder="Add your own" aria-label="New milestone" style="flex:1"><button class="btn">Add</button></form></div>
       </section>
@@ -231,9 +258,9 @@ const ROUTES=[
  ['Your midwife, GP or health visitor','','Tell them how you\'ve been feeling. Your numbers are below.']];
 const LS='fb-diary-proto-v1';
 let S=null,view='today',filter='all';
-function blank(){return{consent:null,birth:'',csec:false,entries:[],ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
+function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],prep:{what:'',when:'',change:'',ask:''},ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent)return Object.assign(blank(),r)}catch(e){}return null}
+function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.prep={...blank().prep,...(r.prep||{})};return o}}catch(e){}return null}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2200)}
 
@@ -258,7 +285,7 @@ function renderHead(){
   $('dayline').textContent=(n&&n>0?`Day ${n} since birth · `:'')+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 }
 function renderTabs(){
-  $('tabs').innerHTML=[['today','Today'],['diary','Diary'],['ms','Milestones'],['help','Help']].map(([k,l])=>`<a href="#${k}" ${view==k?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('');
+  $('tabs').innerHTML=[['today','Today'],['diary','Diary'],['ms','My space'],['help','Help']].map(([k,l])=>`<a href="#${k}" ${view==k?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('');
   for(const k of['today','diary','ms','help'])$('v-'+k).classList.toggle('on',k==view);
 }
 function renderToday(){
@@ -283,8 +310,26 @@ function renderDiary(){
   $('filters').innerHTML=[['all','Everything'],...Object.entries(TYPES).filter(([k])=>k!='scar'||S.csec).map(([k,[l]])=>[k,l])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter==k}">${l}</button>`).join('');
   const es=S.entries.filter(e=>filter=='all'||e.type==filter).sort((a,b)=>a.at<b.at?1:-1),g={};
   for(const e of es)(g[ymd(new Date(e.at))]??=[]).push(e);
-  $('diary').innerHTML=Object.keys(g).map(d=>`<div class="dayh">${esc(dayName(d))}</div><div class="card" style="padding:4px 14px"><ul class="tl">${g[d].map(row).join('')}</ul></div>`).join('')||'<p class="muted">Nothing logged yet.</p>';
+  if(filter=='all')for(const d in S.days){const r=S.days[d];if(r.hard||r.helped||r.need)g[d]??=[]}
+  const reflHTML=d=>{const r=S.days[d];if(filter!='all'||!r||!(r.hard||r.helped||r.need))return '';return `<li style="display:block"><b><span class="dot" style="background:var(--pink)"></span>In my words</b>${r.hard?`<div class="d">Hardest: ${esc(r.hard)}</div>`:''}${r.helped?`<div class="d">Helped: ${esc(r.helped)}</div>`:''}${r.need?`<div class="d">I need: ${esc(r.need)}</div>`:''}</li>`};
+  $('diary').innerHTML=Object.keys(g).sort().reverse().map(d=>`<div class="dayh">${esc(dayName(d))}</div><div class="card" style="padding:4px 14px"><ul class="tl">${reflHTML(d)}${g[d].map(row).join('')}</ul></div>`).join('')||'<p class="muted">Nothing logged yet.</p>';
 }
+const CHANGE=['Getting better','About the same','Getting worse','Comes and goes'];
+function renderSpace(){
+  for(const el of document.querySelectorAll('[data-p]'))if(document.activeElement!==el)el.value=S.prep[el.dataset.p]||'';
+  $('p-change').innerHTML=CHANGE.map(c=>`<button type="button" class="chip" data-ch="${c}" aria-pressed="${S.prep.change==c}">${c}</button>`).join('');
+  renderScript();
+  for(const el of document.querySelectorAll('[data-b]'))if(document.activeElement!==el)el.value=S.debrief[el.dataset.b]||'';
+  $('people').innerHTML=S.people.map((p,i)=>`<div class="person"><b>${esc(p.n)}</b><button class="x" data-xp="${i}" aria-label="Remove ${esc(p.n)}">×</button><label class="ms" style="padding:0;border:0;grid-column:1/-1"><input type="checkbox" data-pk="${i}" ${p.knows?'checked':''}><span class="sub3">Knows how I've actually been feeling</span></label></div>`).join('')||'<p class="muted">No one added yet.</p>';
+}
+function scriptText(){
+  const p=S.prep,b=S.birth;if(!p.what)return '';
+  const wk=b?Math.max(0,Math.floor((parse(ymd(new Date()))-parse(b))/(7*864e5))):null;
+  return (b?`I gave birth on ${parse(b).toLocaleDateString(undefined,{day:'numeric',month:'long'})}${wk!=null?`, ${wk==0?'less than a week':wk==1?'1 week':wk+' weeks'} ago`:''}. `:'I recently gave birth. ')+
+    `${p.when?'Since '+p.when.replace(/^since\s+/i,'')+', ':''}I've had ${p.what.replace(/[.\s]+$/,'')}.`+(p.change?` It's ${p.change.toLowerCase()}.`:'')+(p.ask?` I'd like to ask: ${p.ask.replace(/\s+$/,'')}`:'');
+}
+function renderScript(){const t=scriptText();$('script').textContent=t||'Fill in what\'s been happening and your words appear here.';$('script').style.opacity=t?1:.6}
+function renderRefl(){const d=S.days[ymd(new Date())]||{};for(const el of document.querySelectorAll('[data-r]'))if(document.activeElement!==el)el.value=d[el.dataset.r]||''}
 function renderMs(){
   $('mslist').innerHTML=S.ms.map((m,i)=>`<label class="ms"><input type="checkbox" data-mi="${i}" ${m.d?'checked':''}><span>${esc(m.t)}</span><small>${m.d?esc(dayName(m.d)):''}</small></label>`).join('');
 }
@@ -294,7 +339,7 @@ function renderHelp(){
   for(const k of['mw','hv','gp'])$('c-'+k).value=S.contacts[k];
   $('birth').value=S.birth;$('csec').checked=!!S.csec;$('cdate').textContent=new Date(S.consent).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
 }
-function render(){renderHead();renderTabs();renderToday();renderDiary();renderMs();renderHelp()}
+function render(){renderHead();renderTabs();renderToday();renderRefl();renderDiary();renderMs();renderSpace();renderHelp()}
 
 /* ---------- sheets ---------- */
 function open(html,cls){$('pane').className='pane'+(cls?' '+cls:'');$('pane').innerHTML=html;$('sheet').classList.add('on');$('pane').querySelector('button,input,textarea')?.focus()}
@@ -371,7 +416,8 @@ $('csave').onclick=()=>{for(const k of['mw','hv','gp'])S.contacts[k]=$('c-'+k).v
 $('bsave').onclick=()=>{S.birth=$('birth').value;S.csec=$('csec').checked;save();render();$('dmsg').textContent='Saved.';setTimeout(()=>$('dmsg').textContent='',2000)};
 async function copy(txt,el,ok){try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(e){el.textContent='Your browser blocked copying.'}setTimeout(()=>el.textContent='',2500)}
 $('copy').onclick=()=>{const since=Date.now()-7*864e5,es=S.entries.filter(e=>new Date(e.at)>=since).sort((a,b)=>a.at<b.at?-1:1);
-  copy(['My recovery diary, last 7 days (my own notes, not a medical record)',...es.map(e=>{const [a,b]=describe(e);return `${dayName(ymd(new Date(e.at)))} ${hm(new Date(e.at))} · ${TYPES[e.type][0]}: ${a}${b?' ("'+b+'")':''}`})].join('\n'),$('cmsg'),'Copied. Paste it anywhere.')};
+  const rf=Object.keys(S.days).filter(d=>parse(d)>=new Date(since-864e5)).sort().flatMap(d=>{const r=S.days[d];return [r.hard&&`${dayName(d)} · Hardest: ${r.hard}`,r.helped&&`${dayName(d)} · Helped: ${r.helped}`].filter(Boolean)});
+  copy(['My recovery diary, last 7 days (my own notes, not a medical record)',...es.map(e=>{const [a,b]=describe(e);return `${dayName(ymd(new Date(e.at)))} ${hm(new Date(e.at))} · ${TYPES[e.type][0]}: ${a}${b?' ("'+b+'")':''}`}),...(rf.length?['','In my words',...rf]:[]),...(scriptText()?['','What I want to raise',scriptText()]:[])].join('\n'),$('cmsg'),'Copied. Paste it anywhere.')};
 $('export').onclick=()=>copy(JSON.stringify(S,null,2),$('dmsg'),'All your data is copied.');
 let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Tap again to delete everything';setTimeout(()=>{arm=0;$('wipe').textContent='Delete everything and withdraw consent'},5000);return}
   try{localStorage.removeItem(LS)}catch(e){}S=null;$('agree').checked=false;$('start').disabled=true;showConsent()};
@@ -383,19 +429,38 @@ $('addex').onclick=()=>{
   save();render();toast('Example entries added');
 };
 
+/* ---------- my words, people, appointment prep ---------- */
+let rt;const flash=(id,t)=>{$(id).textContent=t;clearTimeout(rt);rt=setTimeout(()=>$(id).textContent='',1800)};
+document.addEventListener('input',ev=>{const el=ev.target;
+  if(el.dataset.r){const d=ymd(new Date());S.days[d]={...(S.days[d]||{}),[el.dataset.r]:el.value};save();flash('rsaved','Saved')}
+  if(el.dataset.b){S.debrief[el.dataset.b]=el.value;save();$('bsaved').textContent='Saved.'}
+  if(el.dataset.p){S.prep[el.dataset.p]=el.value;save();renderScript()}
+});
+document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.r||el.dataset.b)renderDiary();
+  if(el.dataset.pk!=null){S.people[el.dataset.pk].knows=el.checked;save()}});
+$('p-change').addEventListener('click',ev=>{const c=ev.target.closest('[data-ch]');if(!c)return;S.prep.change=S.prep.change==c.dataset.ch?'':c.dataset.ch;save();renderSpace()});
+$('padd').addEventListener('submit',ev=>{ev.preventDefault();const n=$('pname').value.trim();if(!n)return;S.people.push({n,knows:false});$('pname').value='';save();renderSpace()});
+$('people').addEventListener('click',ev=>{const i=ev.target.dataset.xp;if(i==null)return;S.people.splice(i,1);save();renderSpace()});
+$('copyscript').onclick=()=>{const t=scriptText();if(!t){$('smsg').textContent='Fill in what\'s been happening first.';return}copy(t,$('smsg'),'Copied.')};
+$('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim();if(!t){$('nmsg').textContent='Write what you need first.';setTimeout(()=>$('nmsg').textContent='',2500);return}
+  const msg='Something that would really help me right now: '+t;
+  if(navigator.share){try{await navigator.share({text:msg});return}catch(e){if(e.name=='AbortError')return}}
+  copy(msg,$('nmsg'),'Copied. Paste it in a message.')};
+
 /* ---------- backup, install, offline ---------- */
 $('backup').onclick=()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-recovery-diary-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);S.lastBackup=new Date().toISOString();save();$('dmsg').textContent='Backup saved to your downloads.';setTimeout(()=>$('dmsg').textContent='',3000)};
 $('restore').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!Array.isArray(r.entries)||!r.consent)throw 0;
   const ids=new Set(S.entries.map(e=>e.id));let n=0;for(const e of r.entries)if(e&&e.id&&TYPES[e.type]&&!ids.has(e.id)){S.entries.push(e);n++}
-  if(!S.birth&&r.birth)S.birth=r.birth;if(r.csec)S.csec=true;for(const m of r.ms||[])if(m&&m.t&&!S.ms.some(x=>x.t==m.t))S.ms.push({t:String(m.t),d:m.d||''});else if(m&&m.d){const x=S.ms.find(x=>x.t==m.t);if(x&&!x.d)x.d=m.d}
+  if(!S.birth&&r.birth)S.birth=r.birth;for(const d in r.days||{})if(!S.days[d])S.days[d]={...r.days[d]};for(const k in S.debrief)if(!S.debrief[k]&&r.debrief?.[k])S.debrief[k]=String(r.debrief[k]);for(const p of r.people||[])if(p&&p.n&&!S.people.some(x=>x.n==p.n))S.people.push({n:String(p.n),knows:!!p.knows});if(r.csec)S.csec=true;for(const m of r.ms||[])if(m&&m.t&&!S.ms.some(x=>x.t==m.t))S.ms.push({t:String(m.t),d:m.d||''});else if(m&&m.d){const x=S.ms.find(x=>x.t==m.t);if(x&&!x.d)x.d=m.d}
   save();render();$('dmsg').textContent=n+' entries restored.'}catch(e){$('dmsg').textContent='That file isn\'t a diary backup.'}ev.target.value=''};
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(S)renderInstall()});
 addEventListener('appinstalled',()=>{deferred=null;if(S)renderInstall()});
+const framed=(()=>{try{return window.top!==window}catch(e){return true}})();
 function renderInstall(){
-  const el=$('install');let dismissed=false;try{dismissed=localStorage.getItem('fb-install-dismissed')=='1'}catch(e){}
+  const el=$('install');if(framed){el.hidden=true;return}let dismissed=false;try{dismissed=localStorage.getItem('fb-install-dismissed')=='1'}catch(e){}
   if(standalone()||dismissed){el.hidden=true;return}
   el.hidden=false;
   el.innerHTML=`<h3>Put your diary on your home screen</h3>`+(deferred?`<p class="muted">It opens like an app and works without signal.</p><div class="row"><button class="btn" id="doinstall">Add to home screen</button><button class="btn ghost" id="noinstall">Not now</button></div>`:
@@ -407,7 +472,7 @@ document.addEventListener('click',async ev=>{
   if(ev.target.closest('#noinstall')){try{localStorage.setItem('fb-install-dismissed','1')}catch(e){}renderInstall()}
 });
 async function persist(){try{if(navigator.storage?.persist){const ok=await navigator.storage.persisted()||await navigator.storage.persist();$('persist').textContent=ok?'This phone has agreed to keep your diary safe from automatic clean-up.':'Tip: install the app to your home screen so your phone keeps your diary.'}}catch(e){}}
-if('serviceWorker' in navigator&&location.protocol!='file:'){
+if('serviceWorker' in navigator&&location.protocol!='file:'&&!framed){
   navigator.serviceWorker.register('sw.js').then(reg=>{
     const show=w=>{const b=document.createElement('div');b.className='update';b.innerHTML='A new version is ready <button>Update</button>';b.querySelector('button').onclick=()=>w.postMessage('update');document.body.appendChild(b)};
     if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
