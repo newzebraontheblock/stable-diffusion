@@ -39,6 +39,18 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top h1{color:var(--sage);margin-top:12px}
 .top .sub{color:var(--sand);font-size:14px}
 .proto{background:var(--raised);color:var(--sand);font-size:13px;text-align:center;padding:6px 12px}
+.timer{background:var(--plum);color:var(--sage);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.timer small{display:block;color:var(--sand);font-size:13px}
+.timer b{display:block;font:400 40px/1.1 Alice,serif;color:var(--pink);font-variant-numeric:tabular-nums}
+.timer .tbtns{display:flex;gap:8px;flex-wrap:wrap}
+.timer .btn.ghost{color:var(--sage);box-shadow:inset 0 0 0 1.5px var(--sand)}
+.lastf{margin:0 0 12px;font-size:15px;color:var(--soft)}.lastf b{color:var(--ink)}
+.dur{font:400 26px Alice,serif;margin:10px 0 2px}
+.q.moodq{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:14px;background:var(--pink);border-color:var(--pink);color:var(--plum);padding:18px;min-height:84px;text-align:left}
+.q.moodq svg{width:38px;height:38px;flex:none}
+.q.moodq b{display:block;font:400 22px Alice,serif}
+.q.moodq small{display:block;font-weight:500;font-size:14px;opacity:.8}
+.q.note{grid-column:span 2;flex-direction:row;justify-content:center;gap:10px}
 .q.wide{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:60px;gap:10px}
 .install{background:var(--sand);border:0}
 .install ol{margin:6px 0 0;padding-left:20px}
@@ -65,6 +77,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .crow{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:center;height:18px}
 .crow small{font-size:12px;color:var(--soft);white-space:nowrap}
 .ctrack{position:relative;height:12px;border-radius:6px;background:var(--cream)}
+.ctrack em{position:absolute;top:1px;height:10px;border-radius:5px;background:#6B4451}
 .ctrack b{position:absolute;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--c,var(--mid))}
 .caxis{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;font-size:11px;color:var(--soft);margin-top:4px}
 .caxis div{display:flex;justify-content:space-between}
@@ -80,7 +93,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .hb .t{height:12px;border-radius:6px;background:var(--cream);overflow:hidden}.hb .t i{display:block;height:100%;background:var(--c,var(--mid));border-radius:6px}
 .hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
 .donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.donut svg{width:150px;height:150px;flex:none}
+.donut svg{width:190px;height:190px;flex:none;margin:0 auto}
 .donut ul{list-style:none;margin:0;padding:0;font-size:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:6px 14px;flex:1;min-width:10em}
 .donut li{white-space:nowrap}
 .donut li i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -195,6 +208,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
       <section class="view" id="v-today">
         <div id="lowban"></div>
         <div class="card install" id="install" hidden></div>
+        <div id="timerbox"></div>
         <div class="quick" id="quick"></div>
         <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Today so far</h2><span class="muted" id="tcount"></span></div><ul class="tl" id="todaylist"></ul></div>
         <div class="card refl"><div class="row" style="margin:0"><h2 style="margin:0">Today, in a few words</h2><span class="saved" id="rsaved"></span></div><p class="muted">All optional. Fill in whatever helps.</p>
@@ -289,6 +303,12 @@ const BLEED=['None','Spotting','Light','Moderate','Heavy'];
 const PAINAT=['Stitches or perineum','Caesarean wound','Afterpains','Breasts or nipples','Back','Head','Somewhere else'];
 const MOODS=['Calm','Happy','Hopeful','Tired','Tearful','Anxious','Irritable','Overwhelmed','Numb','Lonely','Low','Very low'];
 const FEEDS=['Breast, left','Breast, right','Bottle, formula','Bottle, expressed','Expressing'];
+const FFEEL=['Comfortable','Sore','Painful latch','Engorged','Leaking','Cracked nipples','Relaxed','Stressful'];
+const SLEEPQ=['Deep','Light','Broken','Restless','A nap','Couldn\'t sleep when I had the chance'];
+const MLP=[30,60,90,120,150];
+const fmtH=h=>{const m=Math.round(h*60);return (m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':'')||'0 min'};
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'just now':m<60?m+' min ago':m>=2880?Math.floor(m/1440)+' days ago':m>=1440?'yesterday':Math.floor(m/60)+' h '+(m%60?m%60+' min ':'')+'ago'};
+const isBreast=k=>/^Breast/.test(k),isBottle=k=>/^Bottle/.test(k);
 /* one fixed colour per word, mixed so colour never hints at good or bad */
 const MOODC={Calm:'#7FA3A8',Happy:'#C9A27E',Hopeful:'#A9B59B',Tired:'#6B4451',Tearful:'#D69FB0',Anxious:'#BFA65A',Irritable:'#B07A55',Overwhelmed:'#8A6A9B',Numb:'#9C8AB8',Lonely:'#5E7D6B',Low:'#C08497','Very low':'#4A6B8A'};
 const SCARF=['Numb','Tingling','Itchy','Tender','Pulling','Sore','Raised','Feels softer','Less sensitive'];
@@ -310,8 +330,8 @@ let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove(
 /* ---------- describe an entry in her terms ---------- */
 function describe(e){
   const d=e.data;
-  if(e.type=='sleep')return[`${d.hours} hours`,d.note];
-  if(e.type=='feed')return[d.kind+(d.mins?`, ${d.mins} min`:'')+(d.ml?`, ${d.ml} ml`:''),d.note];
+  if(e.type=='sleep')return[(d.from&&d.to?`${hm(new Date(d.from))}–${hm(new Date(d.to))} · `:'')+fmtH(+d.hours||0)+(d.quality?.length?' · '+d.quality.join(', '):''),d.note];
+  if(e.type=='feed')return[d.kind+(d.mins?`, ${d.mins} min`:'')+(d.ml?`, ${d.ml} ml`:'')+(d.feel?.length?' · '+d.feel.join(', '):''),d.note];
   if(e.type=='bleed')return[BLEED[d.level],d.note];
   if(e.type=='pain')return[(d.where.join(', ')||'Pain')+` · ${d.level} out of 10`,d.note];
   if(e.type=='mood')return[d.words.join(', ')||'Mood',d.own];
@@ -332,8 +352,11 @@ function renderTabs(){
   for(const k of['today','diary','pat','ms','help'])$('v-'+k).classList.toggle('on',k==view);
 }
 function renderToday(){
-  $('quick').innerHTML=Object.entries(TYPES).filter(([k])=>k!='scar'||S.csec).map(([k,[l,c]])=>`<button class="q${k=='scar'?' wide':''}" data-log="${k}">${ic(k,c)}${k=='scar'?'Caesarean scar':l}</button>`).join('');
-  renderInstall();
+  const order=['mood','sleep','feed','bleed','pain','note','scar'].filter(k=>k!='scar'||S.csec);
+  $('quick').innerHTML=order.map(k=>{const [l,c]=TYPES[k];
+    if(k=='mood')return `<button class="q moodq" data-log="mood">${ic('mood','#3A262D')}<span><b>How are you feeling?</b><small>Log your mood in your own words</small></span></button>`;
+    return `<button class="q${k=='scar'?' wide':''}${k=='note'?' note':''}" data-log="${k}">${ic(k,c)}${k=='scar'?'Caesarean scar':l}</button>`}).join('');
+  renderInstall();renderTimer();
   const t=ymd(new Date()),es=S.entries.filter(e=>ymd(new Date(e.at))==t).sort((a,b)=>a.at<b.at?1:-1);
   $('tcount').textContent=es.length?es.length+(es.length==1?' entry':' entries'):'';
   $('todaylist').innerHTML=es.map(row).join('')||'<li style="display:block;border:0" class="muted">Nothing yet. Tap a button above to log something. One thing is plenty.</li>';
@@ -397,40 +420,51 @@ function logSheet(type){
   const time=`<label class="l" for="lt">Time</label><input type="time" id="lt" value="${hm(now)}">`;
   const note=(lab,id='ln')=>`<label class="l" for="${id}">${lab}</label><textarea id="${id}" placeholder="Optional"></textarea>`;
   let body='';
-  if(type=='sleep')body=`<label class="l">How long did you sleep?</label><div class="step"><button type="button" data-st="-0.5" aria-label="Less">−</button><b id="sv">4 h</b><button type="button" data-st="0.5" aria-label="More">+</button></div><p class="muted">Add it up across naps if that's easier, or log each stretch.</p>${note('Anything to remember')}`;
-  if(type=='feed')body=`<label class="l">Type</label><div class="chips" data-one="kind">${FEEDS.map((f,i)=>`<button type="button" class="chip" data-v="${esc(f)}" aria-pressed="${i==0}">${esc(f)}</button>`).join('')}</div><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="l" for="fm">Minutes</label><input type="number" id="fm" inputmode="numeric" min="0" placeholder="Optional"></div><div style="flex:1"><label class="l" for="fml">Millilitres</label><input type="number" id="fml" inputmode="numeric" min="0" placeholder="Optional"></div></div>${note('Notes')}`;
+  if(type=='sleep'){const fr=new Date(now-3*36e5);body=`<label class="l">When did you sleep?</label><div class="row" style="flex-wrap:nowrap;margin-top:6px"><div style="flex:1"><label class="sub3" for="sf">From</label><input type="time" id="sf" value="${hm(fr)}"></div><div style="flex:1"><label class="sub3" for="stt">Until</label><input type="time" id="stt" value="${hm(now)}"></div></div><p class="dur" id="sdur"></p><p class="muted" style="margin:0">Log each stretch, naps too. They add up in Patterns.</p><label class="l">How was it?</label><div class="chips" data-many="sq">${SLEEPQ.map(q=>`<button type="button" class="chip" data-v="${esc(q)}" aria-pressed="false">${esc(q)}</button>`).join('')}</div>${note('Anything to remember')}`}
+  if(type=='feed'){const lf=lastFeed();body=(lf?`<p class="muted" style="margin:0 0 6px">Last feed: ${esc(lf.data.kind.toLowerCase())}, ${esc(ago(lf.at))}</p>`:'')+`<label class="l">Type</label><div class="chips" data-one="kind">${FEEDS.map((f,i)=>`<button type="button" class="chip" data-v="${esc(f)}" aria-pressed="${i==0}">${esc(f)}</button>`).join('')}</div>
+  <div id="f-time"><label class="l" for="fm">How long</label><div class="row" style="margin-top:6px;flex-wrap:nowrap"><button type="button" class="btn pink" id="ftimer" style="flex:none">Start a timer</button><input type="number" id="fm" inputmode="numeric" min="0" placeholder="or minutes" style="flex:1"></div></div>
+  <div id="f-ml" hidden><label class="l" for="fml">Amount (ml)</label><div class="chips" id="mlp">${MLP.map(m=>`<button type="button" class="chip" data-ml="${m}" aria-pressed="false">${m}</button>`).join('')}</div><input type="number" id="fml" inputmode="numeric" min="0" placeholder="Or type an amount" style="margin-top:8px"></div>
+  <label class="l">How did it feel for you?</label><div class="chips" data-many="ffeel">${FFEEL.map(f=>`<button type="button" class="chip" data-v="${f}" aria-pressed="false">${f}</button>`).join('')}</div>${note('Notes')}`}
   if(type=='bleed')body=`<label class="l">How would you describe it?</label><div class="chips" data-one="level">${BLEED.map((b,i)=>`<button type="button" class="chip" data-v="${i}" aria-pressed="${i==2}">${b}</button>`).join('')}</div>${note('In your own words')}`;
   if(type=='pain')body=`<label class="l">Where?</label><div class="chips" data-many="where">${PAINAT.map(p=>`<button type="button" class="chip" data-v="${esc(p)}" aria-pressed="false">${esc(p)}</button>`).join('')}</div><label class="l" for="pl">How much, out of 10 <span id="plv" style="float:right;font-family:Alice,serif;font-size:20px">4</span></label><input type="range" id="pl" min="0" max="10" value="4"><div class="scale"><span>0 none</span><span>10 the worst you can imagine</span></div>${note('What helps, or what makes it worse')}`;
   if(type=='mood')body=`<label class="l">Which words fit right now?</label><p class="muted" style="margin:0">Pick as many as you like.</p><div class="chips" data-many="words">${MOODS.map(m=>`<button type="button" class="chip" data-v="${m}" aria-pressed="false">${m}</button>`).join('')}</div>${note('In your own words','lown')}
   <label class="l">If it's like this, tick it</label><div class="chips"><button type="button" class="chip care" data-flag="struggle" aria-pressed="false">I'm finding it really hard to cope</button><button type="button" class="chip care" data-flag="harm" aria-pressed="false">I've had thoughts of harming myself or my baby</button></div><div id="inl" aria-live="polite"></div>`;
   if(type=='scar')body=`<label class="l">Scar massage today</label><div class="step"><button type="button" data-sm="-1" aria-label="Less">−</button><b id="smv">0 min</b><button type="button" data-sm="1" aria-label="More">+</button></div><p class="muted">Leave at 0 if you didn't. Your midwife or physio can tell you when it's right to start.</p><label class="l">How does it feel?</label><div class="chips" data-many="feels">${SCARF.map(f=>`<button type="button" class="chip" data-v="${f}" aria-pressed="false">${f}</button>`).join('')}</div>${note('In your own words')}`;
   if(type=='note')body=`<label class="l" for="ln">Note</label><textarea id="ln" placeholder="A question for the midwife, something that happened, anything"></textarea>`;
-  open(head+body+time+`<div class="row"><button class="btn wide" id="lsave">Save</button></div>`);
-  if(type=='sleep')draft.data.hours=4;
+  open(head+body+(type=='sleep'?'':time)+`<div class="row"><button class="btn wide" id="lsave">Save</button></div>`);
+  if(type=='sleep')sleepDur();
+  if(type=='feed')feedFields();
   if(type=='scar')draft.data.mins=0;
 }
 $('pane').addEventListener('click',ev=>{
   const t=ev.target;
   if(t.closest('[data-close]')){close();return}
   const sm=t.closest('[data-sm]');if(sm){draft.data.mins=Math.max(0,Math.min(60,draft.data.mins+ +sm.dataset.sm));$('smv').textContent=draft.data.mins+' min';return}
-  const st=t.closest('[data-st]');if(st){draft.data.hours=Math.max(0,Math.min(24,draft.data.hours+ +st.dataset.st));$('sv').textContent=draft.data.hours+' h';return}
+  const mlb=t.closest('[data-ml]');if(mlb){$('fml').value=mlb.dataset.ml;for(const o of $('mlp').children)o.setAttribute('aria-pressed',o==mlb);return}
+  if(t.id=='ftimer'){S.timer={start:new Date().toISOString(),kind:picked('kind')[0]||FEEDS[0]};save();close();render();toast('Timer started');return}
   const c=t.closest('.chip');
   if(c){const one=c.parentElement.dataset.one;
     if(one){for(const o of c.parentElement.children)o.setAttribute('aria-pressed',o==c)}
     else c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!='true');
+    if(draft.type=='feed')feedFields();
     if(draft.type=='mood'){const low=[...$('pane').querySelectorAll('[data-flag][aria-pressed=true],[data-v="Very low"][aria-pressed=true]')].length;
       $('inl').innerHTML=low?'<div class="card" style="background:var(--plum);color:var(--sage);border:0;margin-top:14px"><h3 style="color:var(--pink)">You don\'t have to manage this alone</h3><p>If it would help to talk to someone, these are here for you right now.</p>'+routesHTML()+'</div>':''}
     return}
   if(t.id=='lsave')saveLog(false);
 });
-$('pane').addEventListener('input',ev=>{if(ev.target.id=='lt')draft.timeEdited=true;if(ev.target.id=='pl')$('plv').textContent=ev.target.value});
+function sleepRange(){const f=v2('sf'),u=v2('stt');if(!f||!u)return null;const now=new Date(),to=new Date();const [uh,um]=u.split(':').map(Number);to.setHours(uh,um,0,0);if(to-now>5*6e4)to.setDate(to.getDate()-1);
+  const [fh,fm]=f.split(':').map(Number);const from=new Date(to);from.setHours(fh,fm,0,0);if(from>=to)from.setDate(from.getDate()-1);return{from,to,hours:Math.round((to-from)/36e5*4)/4}}
+const v2=id=>$(id)?.value||'';
+function sleepDur(){const r=sleepRange();$('sdur').textContent=r?fmtH(r.hours):''}
+function feedFields(){const k=picked('kind')[0]||FEEDS[0];$('f-time').hidden=isBottle(k);$('f-ml').hidden=isBreast(k)}
+$('pane').addEventListener('input',ev=>{if(ev.target.id=='lt')draft.timeEdited=true;if(ev.target.id=='sf'||ev.target.id=='stt')sleepDur();if(ev.target.id=='fml')for(const o of $('mlp').children)o.setAttribute('aria-pressed',o.dataset.ml==ev.target.value);if(ev.target.id=='pl')$('plv').textContent=ev.target.value});
 const picked=key=>[...$('pane').querySelectorAll(`[data-many="${key}"] [aria-pressed=true],[data-one="${key}"] [aria-pressed=true]`)].map(b=>b.dataset.v);
 function saveLog(){
   const {type}=draft,d=draft.data,v=id=>$(id)?.value.trim()||'';
   let at=new Date();
   if(draft.timeEdited&&v('lt')){const [h,m]=v('lt').split(':').map(Number);at.setHours(h,m,0,0)}
-  if(type=='sleep')Object.assign(d,{note:v('ln')});
-  if(type=='feed')Object.assign(d,{kind:picked('kind')[0]||FEEDS[0],mins:v('fm'),ml:v('fml'),note:v('ln')});
+  if(type=='sleep'){const r=sleepRange();if(!r){toast('Add both times');return}at=r.to;Object.assign(d,{hours:r.hours,from:r.from.toISOString(),to:r.to.toISOString(),quality:picked('sq'),note:v('ln')})}
+  if(type=='feed'){const k=picked('kind')[0]||FEEDS[0];Object.assign(d,{kind:k,mins:isBottle(k)?'':v('fm'),ml:isBreast(k)?'':v('fml'),feel:picked('ffeel'),note:v('ln')})}
   if(type=='bleed')Object.assign(d,{level:+(picked('level')[0]??2),note:v('ln')});
   if(type=='pain')Object.assign(d,{where:picked('where'),level:+$('pl').value,note:v('ln')});
   if(type=='mood'){const f=k=>$('pane').querySelector(`[data-flag="${k}"]`).getAttribute('aria-pressed')=='true';Object.assign(d,{words:picked('words'),own:v('lown'),struggle:f('struggle'),harm:f('harm')})}
@@ -441,6 +475,23 @@ function saveLog(){
   if(isLow(e)){support();return}
   close();toast(TYPES[type][0]+' saved');
 }
+
+/* ---------- feed timer ---------- */
+function lastFeed(){return S.entries.filter(e=>e.type=='feed').sort((a,b)=>a.at<b.at?1:-1)[0]}
+function renderTimer(){
+  const box=$('timerbox');if(!box)return;
+  if(S.timer){const sec=Math.max(0,Math.floor((Date.now()-new Date(S.timer.start))/1000)),mm=Math.floor(sec/60),ss=sec%60;
+    const html=`<div class="timer"><div><small>Feeding · ${esc(S.timer.kind)}</small><b id="tclock">${mm}:${pad(ss)}</b><small>Started ${hm(new Date(S.timer.start))}</small></div><div class="tbtns">${isBreast(S.timer.kind)?'<button class="btn ghost" id="tswitch">Switch side</button>':''}<button class="btn pink" id="tstop">Stop and save</button></div></div>`;
+    if($('tclock'))$('tclock').textContent=`${mm}:${pad(ss)}`;else box.innerHTML=html;return}
+  const lf=lastFeed();box.innerHTML=lf?`<p class="lastf">Last feed <b>${esc(ago(lf.at))}</b> · ${esc(lf.data.kind.toLowerCase())}</p>`:'';
+}
+function stopTimer(){const t=S.timer,mins=Math.max(1,Math.round((Date.now()-new Date(t.start))/6e4));S.timer=null;
+  const e={id:uid(),type:'feed',at:t.start,data:{kind:t.kind,mins:String(mins),ml:'',feel:[],note:''}};S.entries.push(e);save();return e}
+document.addEventListener('click',ev=>{
+  if(ev.target.closest('#tstop')){const e=stopTimer();$('timerbox').innerHTML='';render();toast('Feed saved · '+e.data.mins+' min')}
+  if(ev.target.closest('#tswitch')){const k=S.timer.kind;stopTimer();S.timer={start:new Date().toISOString(),kind:k=='Breast, left'?'Breast, right':'Breast, left'};save();$('timerbox').innerHTML='';render();toast('Switched to '+S.timer.kind.split(', ')[1])}
+});
+setInterval(()=>{if(S&&view=='today')renderTimer()},1000);
 
 /* ---------- other events ---------- */
 document.addEventListener('click',ev=>{
@@ -467,6 +518,9 @@ let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Tap again
 $('addex').onclick=()=>{
   const mk=(dd,h,m,type,data)=>{const d=new Date();d.setDate(d.getDate()-dd);d.setHours(h,m,0,0);return{id:uid(),type,at:d.toISOString(),data}};
   for(let i=6;i>=1;i--){S.entries.push(mk(i,3,10,'feed',{kind:FEEDS[i%2],mins:String(15+i),ml:'',note:''}),mk(i,7,30,'sleep',{hours:3+(6-i)*.5,note:''}),mk(i,9,0,'bleed',{level:i>3?2:1,note:''}),mk(i,11,15,'feed',{kind:'Bottle, expressed',mins:'',ml:String(60+i*5),note:''}),mk(i,14,0,'pain',{where:i>2?['Stitches or perineum']:['Afterpains'],level:Math.max(1,i-1),note:i==5?'Better after the ice pack':''}),mk(i,20,0,'mood',{words:i==4?['Tearful','Tired']:i<3?['Calm','Hopeful']:['Tired'],own:i==4?'Cried in the shower. Felt better after talking to Mum.':'',struggle:false,harm:false}))}
+  for(const e of S.entries)if(e.type=='sleep'&&!e.data.from){const to=new Date(e.at);e.data.from=new Date(to-e.data.hours*36e5).toISOString();e.data.to=to.toISOString();e.data.quality=e.data.hours>=4.5?['Deep']:['Broken']}
+  for(let i=6;i>=1;i--){const n=mk(i,15,30,'sleep',{hours:1,quality:['A nap'],note:''});n.data.to=n.at;n.data.from=new Date(new Date(n.at)-36e5).toISOString();S.entries.push(n)}
+  for(const e of S.entries)if(e.type=='feed'&&!e.data.feel)e.data.feel=/left|right/.test(e.data.kind)?(Math.random()<.5?['Sore']:['Comfortable']):[];
   S.entries.push(mk(2,16,0,'note',{note:'Ask the health visitor about the rash on her cheek.'}));
   S.ms[0].d=ymd(new Date(Date.now()-5*864e5));S.ms[1].d=ymd(new Date(Date.now()-2*864e5));
   save();render();toast('Example entries added');
@@ -491,10 +545,28 @@ function renderPat(){
   const card=(t,body,fact)=>out.push(`<div class="card"><h3>${t}</h3>${fact?`<p class="fact">${esc(fact)}</p>`:''}${body}</div>`);
   const none='<p class="muted">Nothing logged in this range.</p>';
 
+  /* mood words */
+  const me=by('mood'),mw={};for(const e of me)for(const w of e.data.words)mw[w]=(mw[w]||0)+1;
+  const mm=Math.max(1,...Object.values(mw));
+  const helped=Object.keys(S.days).filter(d=>days.includes(d)&&S.days[d].helped).sort().reverse().slice(0,4);
+  const mtot=Object.values(mw).reduce((a,b)=>a+b,0);let acc=0;const C=2*Math.PI*42;
+  const ring=Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const seg=`<circle cx="60" cy="60" r="42" fill="none" stroke="${MOODC[k]||'#7A5F68'}" stroke-width="20" stroke-dasharray="${Math.max(0,v/mtot*C-1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc/mtot*C).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(k)}: ${v}</title></circle>`;acc+=v;return seg}).join('');
+  const donut=me.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Mood words chosen"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--cream)" stroke-width="20"/>${ring}<text x="60" y="58" text-anchor="middle" style="font:24px Alice,serif;fill:var(--ink)">${me.length}</text><text x="60" y="76" text-anchor="middle" style="font:11px 'Albert Sans',sans-serif;fill:var(--soft)">${me.length==1?'entry':'entries'}</text></svg><ul>${Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><i style="background:${MOODC[k]||'#7A5F68'}"></i>${esc(k)} <b>${v}</b></li>`).join('')}</ul></div>`:none;
+  card('Mood, in your words',donut+
+    (helped.length?`<p class="muted" style="margin:16px 0 0">What you said helped</p>${helped.map(d=>`<div class="quote">${esc(S.days[d].helped)}<small>${esc(dayName(d))}</small></div>`).join('')}`:''),
+    me.length?`How often you chose each word`:'');
+
   /* sleep */
   const sl=days.map(d=>by('sleep',d).reduce((s,e)=>s+(+e.data.hours||0),0));
   const sld=sl.filter(Boolean);
-  card('Sleep',sld.length?bars(sl,Math.max(10,...sl),'#6B4451',v=>v+'h'):none,sld.length?`Logged on ${sld.length} of ${prange} days · ${r1(avg(sld))} hours on average on those days`:'');
+  const se2=by('sleep'),longest=Math.max(0,...se2.map(e=>+e.data.hours||0));
+  let sclock='';const stretches=S.entries.filter(e=>e.type=='sleep'&&e.data.from&&e.data.to);
+  if(stretches.length){const rows=days.slice(-Math.min(prange,14));
+    sclock=`<p class="muted" style="margin:14px 0 0">When you slept${prange>14?' (last 14 days)':''}</p><div class="clock">${rows.map(d=>{const d0=parse(d).getTime(),d1=d0+864e5;
+      return `<div class="crow"><small>${esc(parse(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric'}))}</small><div class="ctrack">${stretches.map(e=>{const a=Math.max(d0,+new Date(e.data.from)),b=Math.min(d1,+new Date(e.data.to));return b>a?`<em style="left:${((a-d0)/864e5*100).toFixed(1)}%;width:${((b-a)/864e5*100).toFixed(1)}%"></em>`:''}).join('')}</div></div>`}).join('')}</div><div class="caxis"><span></span><div><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>`}
+  const sq={};for(const e of se2)for(const q of e.data.quality||[])sq[q]=(sq[q]||0)+1;const sqm=Math.max(1,...Object.values(sq));
+  const sqh=Object.keys(sq).length?`<p class="muted" style="margin:14px 0 4px">How you described it</p>`+Object.entries(sq).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/sqm*100}%;--c:#6B4451"></i></span><span class="v">${v}</span></div>`).join(''):'';
+  card('Sleep',sld.length?bars(sl,Math.max(10,...sl),'#6B4451',v=>v+'h')+sclock+sqh:none,sld.length?`Total each day · ${r1(avg(sld))} h on average on days you logged · longest single stretch ${fmtH(longest)}`:'');
 
   /* feeds */
   const fc=days.map(d=>by('feed',d).length),fe=by('feed');
@@ -502,7 +574,9 @@ function renderPat(){
   if(fe.length){const rows=days.slice(-Math.min(prange,14));
     clock=`<p class="muted" style="margin:14px 0 0">When feeds happened${prange>14?' (last 14 days)':''}</p><div class="clock">${rows.map(d=>`<div class="crow"><small>${esc(parse(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric'}))}</small><div class="ctrack">${by('feed',d).map(e=>{const t=new Date(e.at);return `<b style="left:${((t.getHours()*60+t.getMinutes())/1440*100).toFixed(1)}%;--c:#C08497" title="${hm(t)}"></b>`}).join('')}</div></div>`).join('')}</div><div class="caxis"><span></span><div><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>12am</span></div></div>`}
   const kinds={};for(const e of fe)kinds[e.data.kind]=(kinds[e.data.kind]||0)+1;
-  card('Feeds',fe.length?bars(fc,Math.max(...fc),'#C08497',v=>String(v))+clock:none,fe.length?`${fe.length} feeds logged · ${Object.entries(kinds).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k.toLowerCase()+' '+v).join(', ')}`:'');
+  const ff={};for(const e of fe)for(const f of e.data.feel||[])ff[f]=(ff[f]||0)+1;const ffm=Math.max(1,...Object.values(ff));
+  if(Object.keys(ff).length)clock+=`<p class="muted" style="margin:14px 0 4px">How feeding felt for you</p>`+Object.entries(ff).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/ffm*100}%;--c:#C08497"></i></span><span class="v">${v}</span></div>`).join('');
+  card('Feeds',fe.length?bars(fc,Math.max(...fc),'#C08497',v=>String(v))+clock:none,fe.length?`${fe.length} feeds · ${Object.entries(kinds).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k.toLowerCase()+' '+v).join(', ')}`+(fe.some(e=>+e.data.ml)?` · ${fe.reduce((a,e)=>a+(+e.data.ml||0),0)} ml from bottles and expressing`:''):'');
 
   /* pain */
   const pe=by('pain');
@@ -518,17 +592,6 @@ function renderPat(){
   const be=by('bleed');
   const shade=['#DCDCC8','#EBD9DF','#D9AFAE','#B77F8E','#6B4451'];
   card('Bleeding',be.length?`<div class="strip" style="${cols}">${days.map(d=>{const l=by('bleed',d).sort((a,b)=>a.at<b.at?1:-1)[0];return `<i title="${esc(short(d)+': '+(l?BLEED[l.data.level]:'not logged'))}" style="${l?`background:${shade[l.data.level]};border-color:transparent`:''}"></i>`}).join('')}</div>${xl}<div class="lg">${BLEED.map((b,i)=>`<span><i style="background:${shade[i]}"></i>${b}</span>`).join('')}<span><i></i>Not logged</span></div>`:none,be.length?'Your latest description each day':'');
-
-  /* mood words */
-  const me=by('mood'),mw={};for(const e of me)for(const w of e.data.words)mw[w]=(mw[w]||0)+1;
-  const mm=Math.max(1,...Object.values(mw));
-  const helped=Object.keys(S.days).filter(d=>days.includes(d)&&S.days[d].helped).sort().reverse().slice(0,4);
-  const mtot=Object.values(mw).reduce((a,b)=>a+b,0);let acc=0;const C=2*Math.PI*42;
-  const ring=Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const seg=`<circle cx="60" cy="60" r="42" fill="none" stroke="${MOODC[k]||'#7A5F68'}" stroke-width="20" stroke-dasharray="${Math.max(0,v/mtot*C-1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc/mtot*C).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(k)}: ${v}</title></circle>`;acc+=v;return seg}).join('');
-  const donut=me.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Mood words chosen"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--cream)" stroke-width="20"/>${ring}<text x="60" y="58" text-anchor="middle" style="font:24px Alice,serif;fill:var(--ink)">${me.length}</text><text x="60" y="76" text-anchor="middle" style="font:11px 'Albert Sans',sans-serif;fill:var(--soft)">${me.length==1?'entry':'entries'}</text></svg><ul>${Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><i style="background:${MOODC[k]||'#7A5F68'}"></i>${esc(k)} <b>${v}</b></li>`).join('')}</ul></div>`:none;
-  card('Mood, in your words',donut+
-    (helped.length?`<p class="muted" style="margin:16px 0 0">What you said helped</p>${helped.map(d=>`<div class="quote">${esc(S.days[d].helped)}<small>${esc(dayName(d))}</small></div>`).join('')}`:''),
-    me.length?`How often you chose each word`:'');
 
   /* scar */
   if(S.csec){const se=by('scar'),sm=days.map(d=>by('scar',d).reduce((s,e)=>s+(+e.data.mins||0),0)),sf={};for(const e of se)for(const f of e.data.feels)sf[f]=(sf[f]||0)+1;const sx=Math.max(1,...Object.values(sf));
