@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Font comparison: Avenir vs Albert Sans</title>
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3A262D;--raised:#4A323A;--mid:#6B4451;--pink:#D69FB0;--blush:#D9AFAE;--sand:#DDC8BD;--cream:#F4EEE6;--paper:#FBF8F4;--line:#E3D7CC;--ink:#3A262D;--soft:#7A5F68;--sage:#F4EEE6}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E1D9;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header.top{padding:20px 18px 6px;text-align:center}
+header.top h1{font:400 26px Alice,serif;margin:0}
+header.top p{margin:4px 0 0;color:var(--soft)}
+#warn{max-width:720px;margin:10px auto 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;display:none}
+.cols{display:flex;gap:18px;justify-content:center;overflow-x:auto;padding:16px 18px 30px;scroll-snap-type:x mandatory}
+.col{flex:none;width:340px;scroll-snap-align:center}
+.label{text-align:center;font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);margin-bottom:8px}
+.phone{background:var(--cream);border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(58,38,45,.18);border:8px solid #2A1A20}
+.avenir{font-family:"Avenir Next",Avenir,sans-serif}
+.albert{font-family:"Albert Sans",sans-serif}
+.hd{background:var(--plum);color:var(--sage);padding:16px 16px 18px}
+.hd .r{display:flex;justify-content:space-between;align-items:center}
+.word{font:400 17px Alice,serif;color:var(--pink)}
+.res{background:var(--pink);color:var(--plum);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+.hd h2{font:400 28px Alice,serif;margin:12px 0 0}
+.hd small{color:var(--sand);font-size:14px}
+.body{padding:14px}
+.moodq{display:flex;gap:12px;align-items:center;background:var(--pink);border-radius:16px;padding:14px}
+.moodq b{display:block;font:400 19px Alice,serif}
+.moodq small{font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center;font-weight:600;font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.card h3{font:400 19px Alice,serif;margin:0 0 2px}
+.muted{color:var(--soft);font-size:14px;margin:2px 0 0}
+.l{display:block;font-weight:600;font-size:14px;margin-top:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;color:#A08F95;font-size:15px}
+.btn{display:inline-block;border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;margin-top:10px;box-shadow:inset 0 0 0 1.5px var(--mid);color:var(--plum)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
+.chip.on{background:var(--plum);color:var(--sage);border-color:var(--plum)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--plum);color:var(--sand);font-size:11px;text-align:center;padding:10px 4px 12px}
+.tabs .on{color:var(--pink);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><h1>Avenir vs Albert Sans</h1><p>Same screen, same Alice headings. Only the body text changes.</p></header>
+<div id="warn"></div>
+<div class="cols" id="cols"></div>
+<template id="screen">
+  <div class="phone">
+    <div class="hd"><div class="r"><span class="word">fourth &amp; beyond</span><span class="res">Resources</span></div><h2>Good morning</h2><small>Wednesday, 9 December</small></div>
+    <div class="body">
+      <div class="moodq"><span style="font-size:22px">♡</span><span><b>How are you feeling?</b><small>Log your mood in your own words</small></span></div>
+      <div class="quick"><div class="q">Sleep</div><div class="q">Feed</div><div class="q">Bleeding</div><div class="q">Pain</div><div class="q" style="grid-column:span 2">Note</div></div>
+      <div class="card"><h3>Today, in a few words</h3><p class="muted">All optional. Fill in whatever helps.</p>
+        <span class="l">One thing I need that I haven't asked for yet</span>
+        <p class="muted">Asking for help can feel hard. Write it here, then send it to someone you trust in one tap. Nothing is sent unless you choose who.</p>
+        <div class="box">e.g. an hour to sleep, someone to sort dinner</div>
+        <span class="btn">Ask for help</span></div>
+      <div class="card"><h3>How was it?</h3><div class="chips"><span class="chip">Deep</span><span class="chip">Light</span><span class="chip on">Broken</span><span class="chip">Restless</span><span class="chip">A nap</span></div>
+        <p class="muted" style="margin-top:10px">Log each stretch, naps too. They add up in Patterns.</p></div>
+    </div>
+    <div class="tabs"><span class="on">Today</span><span>Diary</span><span>Patterns</span><span>My space</span><span>Help</span></div>
+  </div>
+</template>
+<script>
+const cols=document.getElementById('cols'),tpl=document.getElementById('screen');
+for(const [cls,label] of [['avenir','Avenir'],['albert','Albert Sans']]){
+  const c=document.createElement('div');c.className='col';
+  c.innerHTML=`<div class="label">${label}</div>`;
+  const s=tpl.content.cloneNode(true);s.firstElementChild.classList.add(cls);c.appendChild(s);cols.appendChild(c)}
+/* Avenir is only built into Apple devices: detect it by measuring text */
+function has(font){const t=document.createElement('span');t.textContent='mmmmmmmmmmlli 0123';t.style.cssText='position:absolute;visibility:hidden;font-size:40px;font-family:monospace';document.body.appendChild(t);
+  const w0=t.offsetWidth;t.style.fontFamily=`${font},monospace`;const w1=t.offsetWidth;t.remove();return w0!==w1}
+if(!has('"Avenir Next"')&&!has('Avenir')){const w=document.getElementById('warn');w.style.display='block';
+  w.innerHTML='<b>Heads up:</b> this device doesn\'t have Avenir, so the left side is showing a stand-in font. Open this page on an iPhone, iPad or Mac to see the real Avenir.'}
+</script>
+</body>
+</html>
