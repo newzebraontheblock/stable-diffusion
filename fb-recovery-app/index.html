@@ -13,8 +13,15 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>My Recovery Diary</title>
 <meta name="claude:search" content="A private postpartum recovery diary web app that installs to the home screen and works offline. After a consent screen, she logs sleep, feeds, bleeding, pain, mood in her own words, notes and milestones, reads them back in a diary and weekly table, and can copy them for an appointment. A help screen with support routes is always one tap away. Plum, blush and cream boutique styling.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alice&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Brand fonts: use the copies in /fonts if they've been added (nothing is sent to Google),
+   otherwise fall back to Google Fonts so it still looks right. */
+(function(){var F='fonts/',google=function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Alice&family=Albert+Sans:wght@400;500;600&display=swap';document.head.appendChild(l)};
+ if(location.protocol!=='https:'&&location.protocol!=='http:'){google();return}
+ fetch(F+'Alice-Regular.ttf',{method:'HEAD'}).then(function(r){if(!r.ok)throw 0;var st=document.createElement('style');
+  st.textContent="@font-face{font-family:Alice;src:url("+F+"Alice-Regular.ttf) format('truetype');font-display:swap}@font-face{font-family:'Albert Sans';src:url("+F+"AlbertSans-VariableFont_wght.ttf) format('truetype');font-weight:100 900;font-display:swap}";
+  document.head.appendChild(st)}).catch(google)})();
+</script>
 <style>
 /* VOICE tender and plain; it records, it never judges or advises
    IDEA a pocket diary from the recovery kit: cream pages, plum cover, a ribbon of quick-log buttons
@@ -190,6 +197,13 @@ main{flex:1;padding:18px 16px 110px}
 .sbadge{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--plum);display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper)}.sbadge svg{width:13px;height:13px}
 .askmsg{background:#fff;border:1px dashed var(--mid);border-radius:12px;padding:14px;font:400 19px/1.45 Alice,serif;margin-top:12px;user-select:text;-webkit-user-select:text}
 .askgo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.askgo .btn{text-align:center;text-decoration:none;justify-content:center}
+.lock[hidden]{display:none}
+.lock{position:fixed;inset:0;z-index:80;background:var(--plum);color:var(--sage);overflow:auto;display:flex;justify-content:center}
+.lock .lockin{box-sizing:border-box;width:100%;max-width:420px;margin:0 auto;padding:56px 24px 32px}
+.lock h1{font:400 32px Alice,serif;margin:8px 0 18px;color:var(--sage)}
+.lock input{box-sizing:border-box;width:100%;font-size:28px;letter-spacing:.4em;text-align:center}
+.lockmsg{color:var(--sand);font-size:15px;margin:12px 0 0}
+.linkb.lockl{color:var(--pink);display:block;margin-top:14px}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
 .pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .plogs{border:0;padding:12px 0 0}
@@ -214,7 +228,7 @@ main{flex:1;padding:18px 16px 110px}
 .chip.tile[aria-pressed=true] .tl{font-weight:600}
 .chip.care{border-color:var(--mid)}
 label.l{display:block;font-weight:600;margin-top:16px;font-size:15px}
-input[type=text],input[type=time],input[type=date],input[type=number],textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px}
+input[type=text],input[type=password],input[type=time],input[type=date],input[type=number],textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px}
 textarea{min-height:84px;resize:vertical}
 .step{display:flex;align-items:center;gap:12px;margin-top:8px}
 .step button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--mid);background:var(--paper);font-size:22px;cursor:pointer}
@@ -264,6 +278,12 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 </head>
 <body>
 <div class="app" id="app">
+  <div id="lock" class="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockh">
+    <div class="lockin"><p class="word" style="color:var(--pink)">fourth &amp; beyond</p><h1 id="lockh">Enter your PIN</h1>
+      <form id="lockf"><input type="password" id="lockpin" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN"><button class="btn pink wide" style="margin-top:12px">Unlock</button></form>
+      <p class="lockmsg" id="lockmsg" aria-live="polite"></p>
+      <button class="linkb lockl" id="lockhelp">Need help now?</button><div id="lockroutes"></div>
+      <button class="linkb lockl" id="lockforgot">Forgotten your PIN?</button><div id="lockfg"></div></div></div>
   <div id="consent" class="consent" hidden>
     <div class="word">fourth &amp; beyond</div>
     <h1>Your recovery diary</h1>
@@ -340,6 +360,8 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
           <h3 style="margin-top:20px">Back up your diary</h3><p class="muted">Your diary lives only on this phone. Save a backup file now and then, especially before changing phones.</p>
           <div class="row"><button class="btn ghost" id="backup">Save a backup file</button><label class="btn ghost" for="restore" style="display:inline-flex;align-items:center">Restore a backup</label><input type="file" id="restore" accept="application/json,.json" hidden></div>
           <div class="row"><button class="btn ghost" id="export">Copy all my data</button></div>
+          <h3 style="margin-top:20px">Lock with a PIN</h3><p class="muted">Keeps your diary private if someone else picks up your phone. It locks when you open the app, and after a few minutes away.</p>
+          <div class="row" id="pinrow"></div>
           <p class="muted" style="margin-top:14px" id="persist"></p><p class="muted">Consent given <span id="cdate"></span>. <a href="#" id="pp2" style="color:var(--mid)">Privacy notice</a></p>
           <div class="row"><button class="btn danger" id="wipe">Delete everything and withdraw consent</button></div></div>
       </section>
@@ -924,8 +946,37 @@ if('serviceWorker' in navigator&&location.protocol!='file:'&&!framed){
 /* ---------- routing and start ---------- */
 function route(){let h=location.hash.slice(1);msSec=null;const mm=h.match(/^ms-(prep|people|birth|ms)(?:-(\w+))?$/);if(mm){msSec=mm[1];h='ms';apId=mm[1]=='prep'&&S&&S.appts.some(a=>a.id==mm[2])?mm[2]:null;if(msSec=='prep'&&S){pstep=!apId?0:pastA(AP())?5:hasPrep(AP())?4:0;renderPrep()}}view=['today','diary','pat','ms','help'].includes(h)?h:'today';if(view=='ms'&&S)renderHub();if(S){renderTabs();if(view=='pat')renderPat();scrollTo(0,0)}}
 addEventListener('hashchange',route);
+/* ---------- PIN lock: a privacy screen, not encryption ---------- */
+async function pinHash(pin,salt){const t=salt+':'+pin;
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}
+let locked=false,hiddenAt=0,lockTries=0;
+function lockNow(){if(!S||!S.lock)return;locked=true;$('lock').hidden=false;$('lockpin').value='';$('lockmsg').textContent='';$('lockroutes').innerHTML='';$('lockfg').innerHTML='';setTimeout(()=>$('lockpin').focus(),50)}
+$('lockf').addEventListener('submit',async ev=>{ev.preventDefault();const v=$('lockpin').value.trim();if(!v)return;
+  if(await pinHash(v,S.lock.salt)===S.lock.hash){locked=false;lockTries=0;$('lock').hidden=true;return}
+  lockTries++;$('lockpin').value='';$('lockmsg').textContent=lockTries>=3?'That\'s not it. Take your time, or see "Forgotten your PIN?" below.':'That\'s not it. Try again.'});
+$('lockhelp').onclick=()=>{$('lockroutes').innerHTML=$('lockroutes').innerHTML?'':routesHTML()};
+$('lockforgot').onclick=()=>{$('lockfg').innerHTML=$('lockfg').innerHTML?'':`<p class="lockmsg">To keep your diary private, the PIN can't be reset. You can delete this diary and start again, then use <b>Restore a backup</b> in Help if you saved one.</p><button class="btn danger wide" id="lockwipe">Delete this diary</button>`};
+document.addEventListener('click',ev=>{if(!ev.target.closest('#lockwipe'))return;const b=ev.target.closest('#lockwipe');
+  if(b.dataset.arm!='1'){b.dataset.arm='1';b.textContent='Tap again to delete everything';return}
+  try{localStorage.removeItem(LS)}catch(e){}S=null;locked=false;$('lock').hidden=true;showConsent()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S&&S.lock&&!locked&&hiddenAt&&Date.now()-hiddenAt>2*6e4)lockNow()});
+function renderPin(){const r=$('pinrow');if(!r||!S)return;
+  r.innerHTML=S.lock?`<span class="msg" style="flex-basis:100%;margin:0 0 4px">PIN is on.</span><button class="btn ghost" id="pinset">Change PIN</button><button class="btn ghost" id="pinoff">Turn off</button>`:`<button class="btn ghost" id="pinset">Set a PIN</button>`}
+function pinSheet(){open(`<div class="hd"><h2>${S.lock?'Change your PIN':'Set a PIN'}</h2><button class="x" data-close aria-label="Close">×</button></div>
+  <p class="muted">4 to 6 numbers. Pick something you'll remember: it can't be reset, only removed by deleting the diary.</p>
+  <label class="l" for="pin1">New PIN</label><input type="password" id="pin1" inputmode="numeric" maxlength="6" autocomplete="off">
+  <label class="l" for="pin2">Type it again</label><input type="password" id="pin2" inputmode="numeric" maxlength="6" autocomplete="off">
+  <p class="msg" id="pinmsg" aria-live="polite"></p><div class="row"><button class="btn wide" id="pinsave">Save PIN</button></div>`)}
+document.addEventListener('click',async ev=>{const t=ev.target;
+  if(t.closest('#pinset'))pinSheet();
+  if(t.closest('#pinoff')){if(!confirm('Turn off the PIN lock?'))return;delete S.lock;save();renderPin();toast('PIN turned off')}
+  if(t.closest('#pinsave')){const a=$('pin1').value.trim(),b=$('pin2').value.trim();
+    if(!/^\d{4,6}$/.test(a)){$('pinmsg').textContent='Use 4 to 6 numbers.';return}
+    if(a!==b){$('pinmsg').textContent='Those don\'t match. Try again.';return}
+    const salt=uid()+uid();S.lock={salt,hash:await pinHash(a,salt)};save();close();renderPin();toast('PIN set')}});
 function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
-function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist()}
+function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist();renderPin();if(S.lock)lockNow()}
 $('agree').onchange=()=>{$('start').disabled=!$('agree').checked};
 $('start').onclick=()=>{S=blank();S.consent=new Date().toISOString();save();showMain()};
 S=load();S?showMain():showConsent();

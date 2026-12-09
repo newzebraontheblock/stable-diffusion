@@ -25,3 +25,13 @@ To update later: change the files, bump `VERSION` in `sw.js`, and drag the folde
 - Check the help list (search `const ROUTES`) matches the printed support card.
 - Add the app to the safeguarding and escalation protocol.
 - Record the DPIA decision: data stays on-device, so we hold no diary data.
+
+## Brand fonts (privacy)
+Put `Alice-Regular.ttf` and `AlbertSans-VariableFont_wght.ttf` in the `fonts/` folder before uploading
+(see `fonts/README.txt`). With them in place the app makes no requests to Google.
+Without them it falls back to Google Fonts.
+
+## PIN lock
+Optional, set in Help → Your data. It's a privacy screen, not encryption: it stops someone casually
+opening the diary on her phone. The PIN can't be reset; "Forgotten your PIN?" offers to delete the diary
+so she can restore a backup. Urgent-help numbers are reachable from the lock screen without the PIN.
