@@ -27,12 +27,12 @@
    IDEA a pocket diary from the recovery kit: cream pages, plum cover, a ribbon of quick-log buttons
    PICTURE the day's timeline of her own entries, under big one-tap log buttons
    COLOUR plum cover and tab bar, cream page, blush and sand accents, one fixed palette
-   TYPE Alice display + Albert Sans text
+   TYPE Alice display + Avenir text (Albert Sans where Avenir isn't installed)
    LAYOUT one phone column: plum header, scrolling page, bottom tab bar; centred on wider screens */
 :root{color-scheme:light;--plum:#3A262D;--raised:#4A323A;--mid:#6B4451;--pink:#D69FB0;--blush:#D9AFAE;--sand:#DDC8BD;--cream:#F4EEE6;--paper:#FBF8F4;--line:#E3D7CC;--ink:#3A262D;--soft:#7A5F68;--sage:#E8E8D8;--warn:#A3283A}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--plum);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--plum);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Albert Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Alice,Georgia,serif;font-weight:400;line-height:1.15;margin:0;letter-spacing:-.01em}
 h1{font-size:30px}h2{font-size:22px;margin-bottom:10px}h3{font-size:18px}
 p{margin:6px 0}
@@ -213,8 +213,8 @@ main{flex:1;padding:18px 16px 110px}
 .fullscript{position:fixed;inset:0;z-index:60;background:var(--plum);color:var(--sage);padding:24px 22px;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .fullscript .btn{align-self:flex-end;color:var(--sage);box-shadow:inset 0 0 0 1.5px var(--sand)}
 .fullscript small{color:var(--pink);font-size:15px;font-weight:600}
-.fullscript .fs{font:400 26px/1.4 Alice,serif}.fullscript .sp small{color:var(--pink);font:600 13px 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.sp+.sp{margin-top:12px}.sp small{display:block;font:600 12px 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}.sp p{margin:0}.sp ul{margin:0;padding-left:20px}
+.fullscript .fs{font:400 26px/1.4 Alice,serif}.fullscript .sp small{color:var(--pink);font:600 13px 'Avenir Next',Avenir,'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.sp+.sp{margin-top:12px}.sp small{display:block;font:600 12px 'Avenir Next',Avenir,'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}.sp p{margin:0}.sp ul{margin:0;padding-left:20px}
 .mcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 14px 12px;margin-top:12px}
 .mcard h3{margin:0 0 2px;font:400 20px Alice,serif}
 .grp{margin:14px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
@@ -785,7 +785,7 @@ function renderPat(){
   const helped=Object.keys(S.days).filter(d=>days.includes(d)&&S.days[d].helped).sort().reverse().slice(0,4);
   const mtot=Object.values(mw).reduce((a,b)=>a+b,0);let acc=0;const C=2*Math.PI*42;
   const ring=Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const seg=`<circle cx="60" cy="60" r="42" fill="none" stroke="${MOODC[k]||'#7A5F68'}" stroke-width="20" stroke-dasharray="${Math.max(0,v/mtot*C-1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-acc/mtot*C).toFixed(2)}" transform="rotate(-90 60 60)"><title>${esc(k)}: ${v}</title></circle>`;acc+=v;return seg}).join('');
-  const donut=me.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Mood words chosen"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--cream)" stroke-width="20"/>${ring}<text x="60" y="58" text-anchor="middle" style="font:24px Alice,serif;fill:var(--ink)">${me.length}</text><text x="60" y="76" text-anchor="middle" style="font:11px 'Albert Sans',sans-serif;fill:var(--soft)">${me.length==1?'entry':'entries'}</text></svg><ul>${Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><i style="background:${MOODC[k]||'#7A5F68'}"></i>${esc(k)} <b>${v}</b></li>`).join('')}</ul></div>`:none;
+  const donut=me.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Mood words chosen"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--cream)" stroke-width="20"/>${ring}<text x="60" y="58" text-anchor="middle" style="font:24px Alice,serif;fill:var(--ink)">${me.length}</text><text x="60" y="76" text-anchor="middle" style="font:11px 'Avenir Next',Avenir,'Albert Sans',sans-serif;fill:var(--soft)">${me.length==1?'entry':'entries'}</text></svg><ul>${Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><i style="background:${MOODC[k]||'#7A5F68'}"></i>${esc(k)} <b>${v}</b></li>`).join('')}</ul></div>`:none;
   const ab={};for(const e of me)for(const a of e.data.about||[])ab[a]=(ab[a]||0)+1;const abm=Math.max(1,...Object.values(ab));
   const abh=Object.keys(ab).length?`<p class="muted" style="margin:16px 0 4px">What you said was part of it</p>`+Object.entries(ab).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/abm*100}%;--c:#8A6A9B"></i></span><span class="v">${v}</span></div>`).join(''):'';
   card('Mood, in your words',donut+abh+

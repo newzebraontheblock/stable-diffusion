@@ -1,3 +1,6 @@
+Avenir is used for body text on iPhones, iPads and Macs (it comes built in).
+Albert Sans is the stand-in on Android and Windows, where Avenir isn't installed.
+
 Put the two brand font files in this folder, with exactly these names:
 
   Alice-Regular.ttf
