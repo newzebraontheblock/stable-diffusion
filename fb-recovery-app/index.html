@@ -204,6 +204,9 @@ main{flex:1;padding:18px 16px 110px}
 .lock input{box-sizing:border-box;width:100%;font-size:28px;letter-spacing:.4em;text-align:center}
 .lockmsg{color:var(--sand);font-size:15px;margin:12px 0 0}
 .linkb.lockl{color:var(--pink);display:block;margin-top:14px}
+/* brand: headlines and sub headers in lowercase; acronyms kept */
+h1,h2,h3,.moodq b,.mstile b,.apt b,.atitle,.grp,.sp small,.sixc summary{text-transform:lowercase}
+.keep{text-transform:none}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
 .pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .plogs{border:0;padding:12px 0 0}
@@ -214,10 +217,10 @@ main{flex:1;padding:18px 16px 110px}
 .fullscript .btn{align-self:flex-end;color:var(--sage);box-shadow:inset 0 0 0 1.5px var(--sand)}
 .fullscript small{color:var(--pink);font-size:15px;font-weight:600}
 .fullscript .fs{font:400 26px/1.4 Alice,serif}.fullscript .sp small{color:var(--pink);font:600 13px 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.sp+.sp{margin-top:12px}.sp small{display:block;font:600 12px 'Albert Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}.sp p{margin:0}.sp ul{margin:0;padding-left:20px}
+.sp+.sp{margin-top:12px}.sp small{display:block;font:600 12px 'Albert Sans',sans-serif;letter-spacing:.02em;color:var(--soft);margin-bottom:2px}.sp p{margin:0}.sp ul{margin:0;padding-left:20px}
 .mcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 14px 12px;margin-top:12px}
 .mcard h3{margin:0 0 2px;font:400 20px Alice,serif}
-.grp{margin:14px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.grp{margin:14px 0 0;font-size:13px;letter-spacing:.02em;color:var(--soft);font-weight:600}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;margin-top:10px}
 .chip.tile{border:0;background:none;border-radius:16px;padding:4px 0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
 .tile .ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,#fff);transition:box-shadow .15s,transform .15s}
@@ -279,7 +282,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 <body>
 <div class="app" id="app">
   <div id="lock" class="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockh">
-    <div class="lockin"><p class="word" style="color:var(--pink)">fourth &amp; beyond</p><h1 id="lockh">Enter your PIN</h1>
+    <div class="lockin"><p class="word" style="color:var(--pink)">fourth &amp; beyond</p><h1 id="lockh">Enter your <span class="keep">PIN</span></h1>
       <form id="lockf"><input type="password" id="lockpin" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN"><button class="btn pink wide" style="margin-top:12px">Unlock</button></form>
       <p class="lockmsg" id="lockmsg" aria-live="polite"></p>
       <button class="linkb lockl" id="lockhelp">Need help now?</button><div id="lockroutes"></div>
@@ -350,7 +353,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
           <label class="l" for="c-hv">Health visitor</label><input type="text" id="c-hv" inputmode="tel">
           <label class="l" for="c-gp">GP surgery</label><input type="text" id="c-gp" inputmode="tel">
           <div class="row"><button class="btn" id="csave">Save contacts</button><span class="msg" id="csmsg"></span></div></div>
-        <div class="card"><h2>General NHS guidance</h2><p class="muted">The same for everyone. Call 999 or go to A&amp;E for:</p>
+        <div class="card"><h2>General <span class="keep">NHS</span> guidance</h2><p class="muted">The same for everyone. Call 999 or go to A&amp;E for:</p>
           <ul style="padding-left:20px;margin:6px 0"><li>bleeding that soaks a pad in an hour, or large clots</li><li>chest pain or trouble breathing</li><li>a severe headache with changes in your vision</li><li>thoughts of ending your life, or of harming your baby, that you can't keep safe from</li></ul>
           <p class="muted">For a high temperature, a painful swollen leg, a wound that's hot or smells, or anything worrying you: call your midwife, GP or NHS 111.</p></div>
         <div class="card"><h2>Your data</h2>
@@ -360,7 +363,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
           <h3 style="margin-top:20px">Back up your diary</h3><p class="muted">Your diary lives only on this phone. Save a backup file now and then, especially before changing phones.</p>
           <div class="row"><button class="btn ghost" id="backup">Save a backup file</button><label class="btn ghost" for="restore" style="display:inline-flex;align-items:center">Restore a backup</label><input type="file" id="restore" accept="application/json,.json" hidden></div>
           <div class="row"><button class="btn ghost" id="export">Copy all my data</button></div>
-          <h3 style="margin-top:20px">Lock with a PIN</h3><p class="muted">Keeps your diary private if someone else picks up your phone. It locks when you open the app, and after a few minutes away.</p>
+          <h3 style="margin-top:20px">Lock with a <span class="keep">PIN</span></h3><p class="muted">Keeps your diary private if someone else picks up your phone. It locks when you open the app, and after a few minutes away.</p>
           <div class="row" id="pinrow"></div>
           <p class="muted" style="margin-top:14px" id="persist"></p><p class="muted">Consent given <span id="cdate"></span>. <a href="#" id="pp2" style="color:var(--mid)">Privacy notice</a></p>
           <div class="row"><button class="btn danger" id="wipe">Delete everything and withdraw consent</button></div></div>
@@ -963,7 +966,7 @@ document.addEventListener('click',ev=>{if(!ev.target.closest('#lockwipe'))return
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S&&S.lock&&!locked&&hiddenAt&&Date.now()-hiddenAt>2*6e4)lockNow()});
 function renderPin(){const r=$('pinrow');if(!r||!S)return;
   r.innerHTML=S.lock?`<span class="msg" style="flex-basis:100%;margin:0 0 4px">PIN is on.</span><button class="btn ghost" id="pinset">Change PIN</button><button class="btn ghost" id="pinoff">Turn off</button>`:`<button class="btn ghost" id="pinset">Set a PIN</button>`}
-function pinSheet(){open(`<div class="hd"><h2>${S.lock?'Change your PIN':'Set a PIN'}</h2><button class="x" data-close aria-label="Close">×</button></div>
+function pinSheet(){open(`<div class="hd"><h2>${S.lock?'Change your <span class="keep">PIN</span>':'Set a <span class="keep">PIN</span>'}</h2><button class="x" data-close aria-label="Close">×</button></div>
   <p class="muted">4 to 6 numbers. Pick something you'll remember: it can't be reset, only removed by deleting the diary.</p>
   <label class="l" for="pin1">New PIN</label><input type="password" id="pin1" inputmode="numeric" maxlength="6" autocomplete="off">
   <label class="l" for="pin2">Type it again</label><input type="password" id="pin2" inputmode="numeric" maxlength="6" autocomplete="off">
