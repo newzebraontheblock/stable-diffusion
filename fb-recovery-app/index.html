@@ -164,6 +164,8 @@ main{flex:1;padding:18px 16px 110px}
 .aps em{font-style:normal;font-size:12px;font-weight:600;color:var(--mid);background:var(--cream);border-radius:999px;padding:3px 10px;display:inline-block}.aps em.soft{color:var(--soft);background:none;padding:0}
 .nextap{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:14px;padding:10px 14px;margin-bottom:12px;color:inherit;text-decoration:none}
 .nextap span{font-size:13px;color:var(--soft)}.nextap b{font:400 18px Alice,serif;color:var(--ink)}
+.askmsg{background:#fff;border:1px dashed var(--mid);border-radius:12px;padding:14px;font:400 19px/1.45 Alice,serif;margin-top:12px;user-select:text;-webkit-user-select:text}
+.askgo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.askgo .btn{text-align:center;text-decoration:none;justify-content:center}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
 .pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .plogs{border:0;padding:12px 0 0}
@@ -824,7 +826,14 @@ $('people').addEventListener('click',ev=>{const i=ev.target.dataset.xp;if(i==nul
 $('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim();if(!t){$('nmsg').textContent='Write what you need first.';setTimeout(()=>$('nmsg').textContent='',2500);return}
   const msg='Something that would really help me right now: '+t;
   if(navigator.share){try{await navigator.share({text:msg});return}catch(e){if(e.name=='AbortError')return}}
-  copy(msg,$('nmsg'),'Copied. Paste it in a message.')};
+  askSheet(msg)};
+/* backup when the phone's share menu isn't available or is blocked */
+function askSheet(msg){const u=encodeURIComponent(msg);
+  open(`<div class="hd"><h2>Ask for help</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Your message is ready. Choose how to send it, then pick who.</p>
+  <div class="askmsg" id="askmsg">${esc(msg)}</div>
+  <div class="askgo"><a class="btn pink" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="sms:?&body=${u}">Text</a><a class="btn ghost" href="mailto:?body=${u}">Email</a><button class="btn ghost" id="askcopy">Copy</button></div>
+  <p class="msg" id="askmsgok" aria-live="polite"></p><p class="muted" style="margin-top:6px">Nothing is sent until you press send.</p>`)}
+document.addEventListener('click',ev=>{if(ev.target.closest('#askcopy')){const t=$('askmsg').textContent;navigator.clipboard?.writeText(t).then(()=>$('askmsgok').textContent='Copied. Paste it in a message.',()=>{const r=document.createRange();r.selectNodeContents($('askmsg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('askmsgok').textContent='Your message is selected. Copy it from your phone\'s menu.'})}});
 
 /* ---------- backup, install, offline ---------- */
 $('backup').onclick=()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-recovery-diary-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);S.lastBackup=new Date().toISOString();save();$('dmsg').textContent='Backup saved to your downloads.';setTimeout(()=>$('dmsg').textContent='',3000)};
