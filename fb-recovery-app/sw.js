@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION whenever any app file changes. */
-const VERSION = 'fb-diary-v29';
+const VERSION = 'fb-diary-v30';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => Promise.all(['./fonts/Alice-Regular.ttf', './fonts/AlbertSans-VariableFont_wght.ttf'].map(f => c.add(f).catch(() => {})))))));
