@@ -164,21 +164,30 @@ main{flex:1;padding:18px 16px 110px}
 .aps em{font-style:normal;font-size:12px;font-weight:600;color:var(--mid);background:var(--cream);border-radius:999px;padding:3px 10px;display:inline-block}.aps em.soft{color:var(--soft);background:none;padding:0}
 .nextap{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:14px;padding:10px 14px;margin-bottom:12px;color:inherit;text-decoration:none}
 .nextap span{font-size:13px;color:var(--soft)}.nextap b{font:400 18px Alice,serif;color:var(--ink)}
-.pane.ios{background:#F2F2F7;padding:6px 16px calc(18px + env(safe-area-inset-bottom,0px));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;border-radius:14px 14px 0 0;color:#000}
-.igrab{width:36px;height:5px;border-radius:3px;background:#C7C7CC;margin:0 auto 10px}
-.ihead{display:flex;align-items:center;gap:12px;padding:4px 0 14px;border-bottom:.5px solid #D1D1D6}
-.ilogo{flex:none;width:44px;height:44px;border-radius:10px;background:var(--plum);color:var(--pink);display:grid;place-items:center;font:400 15px Alice,serif}
-.ihtxt{flex:1;min-width:0}.ihtxt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:15px;line-height:1.3}.ihtxt small{color:#8E8E93;font-size:13px}
-.iclose{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#E3E3E8;color:#8E8E93;font-size:20px;line-height:1;cursor:pointer}
-.irow{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 10px}
-.iapp{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:#000;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
-.iapp small{color:#8E8E93;font-size:11px;margin-top:-5px}
-.iico{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;box-shadow:0 0 0 .5px rgba(0,0,0,.08)}.iico svg{width:34px;height:34px}
-.iava{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#A5ABB8,#858994);color:#fff;font-size:22px;font-weight:500}
-.isep{height:.5px;background:#D1D1D6}
-.igroup{background:#fff;border-radius:12px;margin-top:8px;overflow:hidden}
-.iact{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;padding:14px 16px;font:inherit;font-size:17px;color:#000;cursor:pointer}.iact svg{width:22px;height:22px}
-.imsg{text-align:center;color:#8E8E93;font-size:13px;margin:12px 0 0}
+.pane.share{background:var(--cream);padding:8px 16px calc(18px + env(safe-area-inset-bottom,0px));color:var(--ink)}
+.sgrab{width:36px;height:5px;border-radius:3px;background:var(--sand);margin:0 auto 12px}
+.slogo{flex:none;width:44px;height:44px;border-radius:12px;background:var(--plum);color:var(--pink);display:grid;place-items:center;font:400 15px Alice,serif}
+.shead{display:flex;align-items:center;gap:12px;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+.shtxt{flex:1;min-width:0}.shtxt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 17px/1.3 Alice,serif}.shtxt small{color:var(--soft);font-size:13px}
+.sclose{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--sand);color:var(--plum);font-size:20px;line-height:1;cursor:pointer}
+.srow{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 10px}
+.sapp{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--ink);text-decoration:none;font:inherit;font-size:12px;cursor:pointer;text-align:center}
+.sapp small{color:var(--soft);font-size:11px;margin-top:-5px}
+.sico{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}.sico svg{width:32px;height:32px}
+.sava{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--plum);font:400 22px Alice,serif}
+.ssep{height:1px;background:var(--line)}
+.sgroup{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:8px;overflow:hidden}
+.sact{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}.sact svg{width:22px;height:22px;color:var(--mid)}
+.smsg{text-align:center;color:var(--soft);font-size:13px;margin:12px 0 0}
+/* Android layout */
+.pane.share.and{background:var(--paper);border-radius:28px 28px 0 0;padding-top:10px}
+.atitle{text-align:center;font:400 20px Alice,serif;margin:0 0 12px}
+.aprev{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:18px;padding:12px}
+.aprev p{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acopy{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--plum);color:var(--sage);display:grid;place-items:center;cursor:pointer}.acopy svg{width:22px;height:22px}
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;padding:18px 0 12px}.agrid .sapp{width:auto}
+.and .sico{border-radius:50%;width:56px;height:56px}.and .sava{width:56px;height:56px}
+.sbadge{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--plum);display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper)}.sbadge svg{width:13px;height:13px}
 .askmsg{background:#fff;border:1px dashed var(--mid);border-radius:12px;padding:14px;font:400 19px/1.45 Alice,serif;margin-top:12px;user-select:text;-webkit-user-select:text}
 .askgo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.askgo .btn{text-align:center;text-decoration:none;justify-content:center}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
@@ -843,19 +852,28 @@ $('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim
   if(navigator.share){try{await navigator.share({text:msg});return}catch(e){if(e.name=='AbortError')return}}
   askSheet(msg)};
 /* backup when the phone's share menu isn't available or is blocked */
-function askSheet(msg){const u=encodeURIComponent(msg);
-  const G={msg:'<path d="M12 4C7 4 3 7.3 3 11.3c0 2.3 1.3 4.3 3.3 5.6L5.6 20l3.6-1.9c.9.2 1.8.3 2.8.3 5 0 9-3.3 9-7.3S17 4 12 4z" fill="#fff"/>',
-    wa:'<path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.2A8.4 8.4 0 1 0 12 3.5z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M9.2 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1.6 2 2.9 2.5.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.4 1.4-1.1 1.7-.6.3-1.6.4-3.6-.6-2.2-1.1-3.4-3.3-3.7-3.8-.3-.5-.8-1.6-.4-2.6z" fill="#fff"/>',
-    mail:'<rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>',
-    more:'<circle cx="7" cy="12" r="1.6" fill="#8E8E93"/><circle cx="12" cy="12" r="1.6" fill="#8E8E93"/><circle cx="17" cy="12" r="1.6" fill="#8E8E93"/>'};
-  const app=(href,bg,g,l,id)=>`<${href?`a href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener"':''}`:`button type="button"${id?` id="${id}"`:''}`} class="iapp"><span class="iico" style="background:${bg}"><svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg></span><span>${l}</span></${href?'a':'button'}>`;
-  const ppl=S.people.slice(0,4).map(x=>`<a class="iapp" href="sms:?&body=${u}"><span class="iava">${esc(x.n.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span><span>${esc(x.n.split(' ')[0])}</span><small>Messages</small></a>`).join('');
-  open(`<div class="igrab"></div>
-  <div class="ihead"><span class="ilogo">f&amp;b</span><div class="ihtxt"><b id="askmsg">${esc(msg)}</b><small>Text · from my diary</small></div><button class="iclose" data-close aria-label="Close">×</button></div>
-  ${ppl?`<div class="irow ippl">${ppl}</div><div class="isep"></div>`:''}
-  <div class="irow">${app(`sms:?&body=${u}`,'linear-gradient(#5BF675,#2CD148)',G.msg,'Messages')}${app(`https://wa.me/?text=${u}`,'linear-gradient(#5FFC7B,#28D146)',G.wa,'WhatsApp')}${app(`mailto:?body=${u}`,'linear-gradient(#1E9BFF,#1A6DFF)',G.mail,'Mail')}${app('', '#fff',G.more,'More','askmore')}</div>
-  <div class="igroup"><button type="button" class="iact" id="askcopy"><span>Copy</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
-  <p class="imsg" id="askmsgok" aria-live="polite">Nothing is sent until you press send.</p>`,'ios')}
+const isAndroid=/Android/i.test(navigator.userAgent)||/[?&]android\b/.test(location.search);
+function askSheet(msg){const u=encodeURIComponent(msg),W='#FBF8F4';
+  const G={msg:`<path d="M12 4C7 4 3 7.3 3 11.3c0 2.3 1.3 4.3 3.3 5.6L5.6 20l3.6-1.9c.9.2 1.8.3 2.8.3 5 0 9-3.3 9-7.3S17 4 12 4z" fill="${W}"/>`,
+    wa:`<path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.2A8.4 8.4 0 1 0 12 3.5z" fill="none" stroke="${W}" stroke-width="1.8"/><path d="M9.2 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1.6 2 2.9 2.5.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.4 1.4-1.1 1.7-.6.3-1.6.4-3.6-.6-2.2-1.1-3.4-3.3-3.7-3.8-.3-.5-.8-1.6-.4-2.6z" fill="${W}"/>`,
+    mail:`<rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="${W}" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="${W}" stroke-width="1.8" stroke-linejoin="round"/>`,
+    more:'<circle cx="7" cy="12" r="1.6" fill="#6B4451"/><circle cx="12" cy="12" r="1.6" fill="#6B4451"/><circle cx="17" cy="12" r="1.6" fill="#6B4451"/>',
+    copy:'<rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.7"/>'};
+  const APPS=[[`sms:?&body=${u}`,'#3A262D',G.msg,'Messages'],[`https://wa.me/?text=${u}`,'#6B4451',G.wa,'WhatsApp'],[`mailto:?body=${u}`,'#B77F8E',G.mail,'Mail'],['','#F4EEE6',G.more,'More','askmore']];
+  const app=([href,bg,g,l,id])=>`<${href?`a href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener"':''}`:`button type="button"${id?` id="${id}"`:''}`} class="sapp"><span class="sico" style="background:${bg}"><svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg></span><span>${l}</span></${href?'a':'button'}>`;
+  const ini=n=>n.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const ppl=S.people.slice(0,isAndroid?4:4).map(x=>`<a class="sapp" href="sms:?&body=${u}"><span class="sava">${esc(ini(x.n))}${isAndroid?`<i class="sbadge"><svg viewBox="0 0 24 24" aria-hidden="true">${G.msg}</svg></i>`:''}</span><span>${esc(x.n.split(' ')[0])}</span>${isAndroid?'':'<small>Messages</small>'}</a>`).join('');
+  const foot=`<p class="smsg" id="askmsgok" aria-live="polite">Nothing is sent until you press send.</p>`;
+  if(isAndroid){
+    open(`<div class="sgrab"></div><p class="atitle">Share</p>
+    <div class="aprev"><span class="slogo">f&amp;b</span><p id="askmsg">${esc(msg)}</p><button type="button" class="acopy" id="askcopy" aria-label="Copy">${`<svg viewBox="0 0 24 24" aria-hidden="true">${G.copy}</svg>`}</button></div>
+    ${ppl?`<div class="agrid">${ppl}</div><div class="ssep"></div>`:''}
+    <div class="agrid">${APPS.map(app).join('')}</div>${foot}`,'share and');return}
+  open(`<div class="sgrab"></div>
+  <div class="shead"><span class="slogo">f&amp;b</span><div class="shtxt"><b id="askmsg">${esc(msg)}</b><small>Text · from my diary</small></div><button class="sclose" data-close aria-label="Close">×</button></div>
+  ${ppl?`<div class="srow">${ppl}</div><div class="ssep"></div>`:''}
+  <div class="srow">${APPS.map(app).join('')}</div>
+  <div class="sgroup"><button type="button" class="sact" id="askcopy"><span>Copy</span><svg viewBox="0 0 24 24" aria-hidden="true">${G.copy}</svg></button></div>${foot}`,'share ios')}
 document.addEventListener('click',ev=>{if(ev.target.closest('#askmore'))$('askcopy').click()});
 document.addEventListener('click',ev=>{if(ev.target.closest('#askcopy')){const t=$('askmsg').textContent;navigator.clipboard?.writeText(t).then(()=>$('askmsgok').textContent='Copied. Paste it in a message.',()=>{const r=document.createRange();r.selectNodeContents($('askmsg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('askmsgok').textContent='Your message is selected. Copy it from your phone\'s menu.'})}});
 
