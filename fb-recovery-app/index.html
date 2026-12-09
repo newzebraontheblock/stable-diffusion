@@ -207,6 +207,8 @@ main{flex:1;padding:18px 16px 110px}
 /* brand: headlines and sub headers in lowercase; acronyms kept */
 h1,h2,h3,.moodq b,.mstile b,.apt b,.atitle,.grp,.sp small,.sixc summary{text-transform:lowercase}
 .keep{text-transform:none}
+.tagline{font:italic 400 16px Alice,serif;color:var(--blush);margin:2px 0 14px;letter-spacing:.01em}.tagline.dark{color:var(--mid);margin:2px 0 0}
+.msline{font:400 18px Alice,serif;color:var(--mid);margin:2px 0 4px}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
 .pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .plogs{border:0;padding:12px 0 0}
@@ -282,13 +284,13 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 <body>
 <div class="app" id="app">
   <div id="lock" class="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockh">
-    <div class="lockin"><p class="word" style="color:var(--pink)">fourth &amp; beyond</p><h1 id="lockh">Enter your <span class="keep">PIN</span></h1>
+    <div class="lockin"><p class="word" style="color:var(--pink);margin-bottom:0">fourth &amp; beyond</p><p class="tagline">your matrescence, your way</p><h1 id="lockh">Enter your <span class="keep">PIN</span></h1>
       <form id="lockf"><input type="password" id="lockpin" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN"><button class="btn pink wide" style="margin-top:12px">Unlock</button></form>
       <p class="lockmsg" id="lockmsg" aria-live="polite"></p>
       <button class="linkb lockl" id="lockhelp">Need help now?</button><div id="lockroutes"></div>
       <button class="linkb lockl" id="lockforgot">Forgotten your PIN?</button><div id="lockfg"></div></div></div>
   <div id="consent" class="consent" hidden>
-    <div class="word">fourth &amp; beyond</div>
+    <div class="word">fourth &amp; beyond</div><p class="tagline">your matrescence, your way</p>
     <h1>Your recovery diary</h1>
     <p>A private place to note how you're doing in the weeks after birth: sleep, feeds, bleeding, pain, mood in your own words, and the small milestones.</p>
     <div class="box"><h3 style="color:var(--pink)">What it is, and isn't</h3>
@@ -343,7 +345,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
           <label class="l" for="b-conf">Moments that felt confusing, rushed or unclear</label><textarea id="b-conf" data-b="unclear"></textarea>
           <label class="l" for="b-q">Questions I still have</label><textarea id="b-q" data-b="questions"></textarea>
           <p class="muted" style="margin-top:10px" id="bsaved">Saves as you type.</p></div>
-        <div class="card mssec" data-sec="ms"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>Milestones</h2><p class="muted">Tick them off in your own time. There's no right order.</p><div id="mslist"></div>
+        <div class="card mssec" data-sec="ms"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>Milestones</h2><p class="msline">recovery doesn't end at six weeks.</p><p class="muted">Tick them off in your own time. There's no right order.</p><div id="mslist"></div>
           <form class="row" id="msadd"><input type="text" id="msnew" placeholder="Add your own" aria-label="New milestone" style="flex:1"><button class="btn">Add</button></form></div>
       </section>
       <section class="view" id="v-help">
@@ -623,7 +625,7 @@ function msStatus(k){
   if(k=='ms'){const n=S.ms.filter(m=>m.d).length;return n?`${n} of ${S.ms.length} ticked`:''}
 }
 function renderHub(){
-  $('mshub').innerHTML=`<div class="mshead"><h2>My space</h2><p class="muted">Private to you, kept on this phone. Open one when it helps.</p></div>`+
+  $('mshub').innerHTML=`<div class="mshead"><h2>My space</h2><p class="tagline dark">your matrescence, your way</p><p class="muted">Private to you, kept on this phone. Open one when it helps.</p></div>`+
     MSSEC.map(([k,t,sub,svg])=>{const st=msStatus(k);return `<a class="mstile" href="#ms-${k}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></span><span class="mt"><b>${esc(t)}</b><small>${esc(sub)}</small>${st?`<em>${esc(st)}</em>`:''}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('');
   $('v-ms').dataset.open=msSec||'';
 }
