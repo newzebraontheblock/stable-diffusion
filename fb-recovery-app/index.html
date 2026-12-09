@@ -209,6 +209,7 @@ h1,h2,h3,.moodq b,.mstile b,.apt b,.atitle,.grp,.sp small,.sixc summary{text-tra
 .keep{text-transform:none}
 .tagline{font:italic 400 16px Alice,serif;color:var(--blush);margin:2px 0 14px;letter-spacing:.01em}.tagline.dark{color:var(--mid);margin:2px 0 0}
 .msline{font:400 18px Alice,serif;color:var(--mid);margin:2px 0 4px}
+.sech{font:400 22px Alice,serif;margin:22px 2px 2px}
 .pnav{display:flex;gap:10px;margin-top:20px}.pnav .btn:last-child{flex:1}
 .pappt{display:inline-block;margin:2px 0 0;background:var(--cream);color:var(--mid);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
 .plogs{border:0;padding:12px 0 0}
@@ -327,6 +328,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
       <section class="view" id="v-diary">
         <div class="card"><h2>This week</h2><p class="muted">What you logged, day by day.</p><div class="scroll"><table class="wk"><thead><tr><th>Day</th><th class="n">Feeds</th><th class="n">Sleep</th><th class="n">Pain</th><th>Bleeding</th><th>Mood</th></tr></thead><tbody id="week"></tbody></table></div>
           <div class="row"><button class="btn ghost" id="copy">Copy for my appointment</button><span class="msg" id="cmsg" aria-live="polite"></span></div></div>
+        <h2 class="sech">every entry</h2><p class="muted" style="margin:0 2px 4px">Tap a type to show only those entries in the list below.</p>
         <div class="filters" id="filters"></div>
         <div id="diary"></div>
       </section>
