@@ -61,6 +61,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .q.wide{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:60px;gap:10px}
 .install{background:var(--sand);border:0}
 .install ol{margin:6px 0 0;padding-left:20px}
+.ipop{text-align:center;padding:6px 4px 0}.ipop .iicon{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 12px;box-shadow:0 4px 14px rgba(58,38,45,.25)}
+.ipop h2{margin:0 0 6px}.ipop>p{margin:0 0 12px}
+.iwhy{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}.iwhy li{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:15px}
+.isteps{text-align:left;background:var(--sand);border-radius:14px;padding:12px 14px 12px 34px;margin:0 0 14px;line-height:1.6}
+.ipop #doinstall{width:100%;margin-bottom:8px}.ipop .ibtns{justify-content:center}
 .update{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--pink);color:var(--plum);border-radius:999px;padding:8px 8px 8px 16px;z-index:40;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .update button{background:var(--plum);color:var(--sage);border:0;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
 .consent{padding-top:calc(28px + env(safe-area-inset-top,0px))}
@@ -930,17 +935,24 @@ document.addEventListener('click',ev=>{
   if(ev.target.closest('#dobk')){$('backup').click();renderBackup()}
   if(ev.target.closest('#nobk')){S.backupSnooze=new Date(Date.now()+3*864e5).toISOString();save();renderBackup()}
 });
-function renderInstall(){
-  const el=$('install');if(framed){el.hidden=true;return}let dismissed=false;try{dismissed=localStorage.getItem('fb-install-dismissed')=='1'}catch(e){}
-  if(standalone()||dismissed){el.hidden=true;return}
-  el.hidden=false;
-  el.innerHTML=`<h3>Put your diary on your home screen</h3>`+(deferred?`<p class="muted">It opens like an app and works without signal.</p><div class="row"><button class="btn" id="doinstall">Add to home screen</button><button class="btn ghost" id="noinstall">Not now</button></div>`:
-    isIOS?`<ol><li>Tap the <b>Share</b> button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol><div class="row"><button class="btn ghost" id="noinstall">Got it</button></div>`:
-    `<p class="muted">Open your browser menu and choose <b>Install app</b> or <b>Add to home screen</b>.</p><div class="row"><button class="btn ghost" id="noinstall">Got it</button></div>`);
+function renderInstall(){$('install').hidden=true}
+let instShown=false;
+function installPop(force){
+  let dismissed=false;try{dismissed=localStorage.getItem('fb-install-dismissed')=='1'}catch(e){}
+  if(!force&&(instShown||standalone()||dismissed||!$('lock').hidden||$('sheet').classList.contains('on')))return;
+  instShown=true;
+  const how=deferred?`<button class="btn" id="doinstall">Add to home screen</button>`:
+    isIOS?`<ol class="isteps"><li>Tap the <b>Share</b> button at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`:
+    `<ol class="isteps"><li>Tap your browser menu (the three dots).</li><li>Tap <b>Install app</b> or <b>Add to home screen</b>.</li></ol>`;
+  open(`<div class="ipop"><img src="icons/icon-192.png" alt="" class="iicon"><h2>save it to your home screen</h2>
+  <p>Your diary can sit on your home screen like an app.</p>
+  <ul class="iwhy"><li>One tap to open, even at 3am</li><li>Works without signal or wifi</li><li>Your phone is less likely to clear it</li></ul>
+  ${how}<div class="row ibtns"><button class="btn ghost" id="noinstall">Maybe later</button><button class="btn ghost" id="neverinstall">Don't show again</button></div></div>`,'ipane');
 }
 document.addEventListener('click',async ev=>{
-  if(ev.target.closest('#doinstall')&&deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;renderInstall()}
-  if(ev.target.closest('#noinstall')){try{localStorage.setItem('fb-install-dismissed','1')}catch(e){}renderInstall()}
+  if(ev.target.closest('#doinstall')&&deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;close()}
+  if(ev.target.closest('#noinstall'))close();
+  if(ev.target.closest('#neverinstall')){try{localStorage.setItem('fb-install-dismissed','1')}catch(e){}close()}
 });
 async function persist(){try{if(navigator.storage?.persist){const ok=await navigator.storage.persisted()||await navigator.storage.persist();$('persist').textContent=ok?'This phone has agreed to keep your diary safe from automatic clean-up.':'Tip: install the app to your home screen so your phone keeps your diary.'}}catch(e){}}
 if('serviceWorker' in navigator&&location.protocol!='file:'&&!framed){
@@ -962,7 +974,7 @@ async function pinHash(pin,salt){const t=salt+':'+pin;
 let locked=false,hiddenAt=0,lockTries=0;
 function lockNow(){if(!S||!S.lock)return;locked=true;$('lock').hidden=false;$('lockpin').value='';$('lockmsg').textContent='';$('lockroutes').innerHTML='';$('lockfg').innerHTML='';setTimeout(()=>$('lockpin').focus(),50)}
 $('lockf').addEventListener('submit',async ev=>{ev.preventDefault();const v=$('lockpin').value.trim();if(!v)return;
-  if(await pinHash(v,S.lock.salt)===S.lock.hash){locked=false;lockTries=0;$('lock').hidden=true;return}
+  if(await pinHash(v,S.lock.salt)===S.lock.hash){locked=false;lockTries=0;$('lock').hidden=true;setTimeout(installPop,600);return}
   lockTries++;$('lockpin').value='';$('lockmsg').textContent=lockTries>=3?'That\'s not it. Take your time, or see "Forgotten your PIN?" below.':'That\'s not it. Try again.'});
 $('lockhelp').onclick=()=>{$('lockroutes').innerHTML=$('lockroutes').innerHTML?'':routesHTML()};
 $('lockforgot').onclick=()=>{$('lockfg').innerHTML=$('lockfg').innerHTML?'':`<p class="lockmsg">To keep your diary private, the PIN can't be reset. You can delete this diary and start again, then use <b>Restore a backup</b> in Help if you saved one.</p><button class="btn danger wide" id="lockwipe">Delete this diary</button>`};
@@ -985,7 +997,7 @@ document.addEventListener('click',async ev=>{const t=ev.target;
     if(a!==b){$('pinmsg').textContent='Those don\'t match. Try again.';return}
     const salt=uid()+uid();S.lock={salt,hash:await pinHash(a,salt)};save();close();renderPin();toast('PIN set')}});
 function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
-function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist();renderPin();if(S.lock)lockNow()}
+function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist();renderPin();if(S.lock)lockNow();setTimeout(installPop,1200)}
 $('agree').onchange=()=>{$('start').disabled=!$('agree').checked};
 $('start').onclick=()=>{S=blank();S.consent=new Date().toISOString();save();showMain()};
 S=load();S?showMain():showConsent();
