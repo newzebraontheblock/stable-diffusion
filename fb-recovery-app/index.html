@@ -284,7 +284,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 .logo.ltitle{width:230px;margin:0 auto 14px;background-position:center}
 .titlep .tagline{font-size:20px}
 .titlep .tname{font:400 34px Alice,serif;color:var(--sage);margin:10px 0 6px;text-transform:lowercase}
-.consent{background:var(--plum);color:var(--sage);min-height:100%;padding:28px 20px 40px}
+.consent{background:var(--plum);color:var(--sage);min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:28px 20px 40px}
 .consent h1{color:var(--sage);font-size:32px;margin:18px 0 10px}
 .consent .box{background:var(--raised);border-radius:14px;padding:16px;margin-top:16px}
 .consent ul{margin:8px 0 0;padding-left:20px}.consent li{margin:5px 0}
@@ -312,8 +312,7 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
   <div id="consent" class="consent" hidden>
     <h1>Before you start</h1>
     <p>A private place to note how you're doing in the weeks after birth: sleep, feeds, bleeding, pain, mood in your own words, and the small milestones.</p>
-    <div class="box"><h3 style="color:var(--pink)">What it is, and isn't</h3>
-      <ul><li>It records what you tell it. It doesn't score you, diagnose anything or give medical advice.</li><li>Your midwife, GP and health visitor are still the people to ask.</li><li>Help routes are always one tap away, top right.</li></ul></div>
+    <p class="dataline">It records, it never diagnoses. Your midwife or GP is still the one to ask.</p>
     <p class="dataline">Everything stays on this phone. Nothing is sent to us. <a href="#" id="pp">Privacy notice</a></p>
     <label class="tick"><input type="checkbox" id="agree"><span>I understand this diary holds health information about me, and I agree to it being stored as described.</span></label>
     <div class="row" style="margin-top:20px"><button class="btn pink wide" id="start" disabled>Start my diary</button></div>
