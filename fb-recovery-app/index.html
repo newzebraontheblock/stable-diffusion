@@ -278,6 +278,12 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
 .filters .chip{flex:none}
 .dayh{font-family:Alice,serif;font-size:18px;margin:18px 0 4px}
+.titlep{background:var(--plum);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(28px + env(safe-area-inset-top,0px)) 24px calc(36px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.titlep[hidden]{display:none}
+.titlep .tmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo.ltitle{width:230px;margin:0 auto 14px;background-position:center}
+.titlep .tagline{font-size:20px}
+.titlep .tname{font:400 15px "Albert Sans",system-ui,sans-serif;letter-spacing:.18em;text-transform:lowercase;color:var(--sand);text-align:center;margin:0 0 16px}
 .consent{background:var(--plum);color:var(--sage);min-height:100%;padding:28px 20px 40px}
 .consent h1{color:var(--sage);font-size:32px;margin:18px 0 10px}
 .consent .box{background:var(--raised);border-radius:14px;padding:16px;margin-top:16px}
@@ -298,9 +304,13 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
       <p class="lockmsg" id="lockmsg" aria-live="polite"></p>
       <button class="linkb lockl" id="lockhelp">Need help now?</button><div id="lockroutes"></div>
       <button class="linkb lockl" id="lockforgot">Forgotten your PIN?</button><div id="lockfg"></div></div></div>
+  <div id="title" class="titlep" hidden>
+    <div class="tmid"><span class="logo ltitle" role="img" aria-label="fourth &amp; beyond"></span>
+    <p class="tagline">your matrescence, your way</p></div>
+    <div class="tbot"><p class="tname">your recovery diary</p><button class="btn pink wide" id="begin">Begin</button></div>
+  </div>
   <div id="consent" class="consent" hidden>
-    <span class="logo lbig" role="img" aria-label="fourth &amp; beyond"></span><p class="tagline">your matrescence, your way</p>
-    <h1>Your recovery diary</h1>
+    <h1>Before you start</h1>
     <p>A private place to note how you're doing in the weeks after birth: sleep, feeds, bleeding, pain, mood in your own words, and the small milestones.</p>
     <div class="box"><h3 style="color:var(--pink)">What it is, and isn't</h3>
       <ul><li>It records what you tell it. It doesn't score you, diagnose anything or give medical advice.</li><li>Your midwife, GP and health visitor are still the people to ask.</li><li>Help routes are always one tap away, top right.</li></ul></div>
@@ -993,7 +1003,8 @@ document.addEventListener('click',async ev=>{const t=ev.target;
     if(!/^\d{4,6}$/.test(a)){$('pinmsg').textContent='Use 4 to 6 numbers.';return}
     if(a!==b){$('pinmsg').textContent='Those don\'t match. Try again.';return}
     const salt=uid()+uid();S.lock={salt,hash:await pinHash(a,salt)};save();close();renderPin();toast('PIN set')}});
-function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=false}
+function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=true;$('title').hidden=false}
+$('begin').onclick=()=>{$('title').hidden=true;$('consent').hidden=false;scrollTo(0,0)};
 function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist();renderPin();if(S.lock)lockNow();setTimeout(installPop,1200)}
 $('agree').onchange=()=>{$('start').disabled=!$('agree').checked};
 $('start').onclick=()=>{S=blank();S.consent=new Date().toISOString();save();showMain()};
