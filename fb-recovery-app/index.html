@@ -422,7 +422,7 @@ const PAINAT=['Stitches or perineum','Caesarean wound','Afterpains','Breasts or 
 const MOODS=['Calm','Happy','Hopeful','Tired','Tearful','Anxious','Irritable','Overwhelmed','Numb','Lonely','Low','Very low'];
 const FEEDS=['Breast, left','Breast, right','Bottle, formula','Bottle, expressed','Expressing'];
 const FFEEL=['Comfortable','Sore','Painful latch','Engorged','Leaking','Cracked nipples','Relaxed','Stressful'];
-const SLEEPQ=['Deep','Light','Broken','Restless','A nap','Couldn\'t sleep when I had the chance'];
+const SLEEPQ=['Deep','Light','Broken','Restless','A nap'];
 const MLP=[30,60,90,120,150];
 const fmtH=h=>{const m=Math.round(h*60);return (m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':'')||'0 min'};
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4));return m<1?'just now':m<60?m+' min ago':m>=2880?Math.floor(m/1440)+' days ago':m>=1440?'yesterday':Math.floor(m/60)+' h '+(m%60?m%60+' min ':'')+'ago'};
