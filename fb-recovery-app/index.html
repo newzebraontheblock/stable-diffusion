@@ -696,7 +696,7 @@ function periOut(){const b=$('peribor').value,x=PERI.find(x=>x.b.includes(b)),o=
   <p class="muted small">These teams support moderate to severe difficulties. For milder worries, NHS Talking Therapies takes self-referrals everywhere. In a crisis, use Urgent help above. Links checked January 2027.</p>`}
 document.addEventListener('change',ev=>{if(ev.target.id=='peribor')periOut()});
 function support(){
-  open(`<div class="hd"><h2>You don't have to manage this alone</h2><button class="x" data-close aria-label="Close">×</button></div><p>Thank you for being honest about how you're feeling. If it would help to talk to someone, these are here for you, any time.</p>${routesHTML()}<div class="row"><button class="btn ghost wide" id="goperi">Find your local perinatal team</button><button class="btn pink wide" data-close>Back to my diary</button></div>`,'support');
+  open(`<div class="hd"><h2>You don't have to manage this alone</h2><button class="x" data-close aria-label="Close">×</button></div><p>Below are resources you can contact.</p>${routesHTML()}<div class="row"><button class="btn ghost wide" id="goperi">Find your local perinatal team</button><button class="btn pink wide" data-close>Back to my diary</button></div>`,'support');
 }
 let draft=null;
 function logSheet(type){
