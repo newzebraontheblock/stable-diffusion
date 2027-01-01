@@ -1017,7 +1017,7 @@ $('prep').addEventListener('click',ev=>{const t=ev.target,P=AP(),g=a=>t.closest(
   else if(t.closest('#pcopy')){copy(scriptText(),$('smsg'),'Copied.');return}
   else if(t.closest('#pshare')){navigator.share({text:scriptText()}).catch(()=>{});return}
   else if(t.closest('#pfull')){const o=document.createElement('div');o.className='fullscript';o.setAttribute('role','dialog');o.setAttribute('aria-label','What to say');o.innerHTML=`<button class="btn ghost" data-fclose>Close</button>${apptLabel()?`<small>${esc(apptLabel())}</small>`:''}<div class="fs">${scriptHTML()}</div>`;o.onclick=e=>{if(e.target.closest('[data-fclose]'))o.remove()};document.body.appendChild(o);return}
-  else if(t.closest('#pdel')){if(!confirm('Delete this appointment and its notes?'))return;S.appts=S.appts.filter(a=>a.id!=apId);save();location.hash='ms-prep';return}
+  else if(t.closest('#pdel')){open(`<div class="hd"><h2>Delete this appointment?</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Its notes will be deleted too.</p><div class="row"><button class="btn danger wide" id="apdelyes">Delete</button><button class="btn ghost wide" data-close>Keep it</button></div>`);return}
   else if(t.closest('#apnew')){const a=fixAppt({});S.appts.push(a);save();location.hash='ms-prep-'+a.id;return}
   else return;
   save();renderPrep();if(t.closest('#pnext,#pback,[data-pgo]'))$('prep').scrollIntoView({block:'start'});
@@ -1156,7 +1156,9 @@ document.addEventListener('click',async ev=>{const t=ev.target;
   if(t.closest('#rcopy'))copy($('rcode').textContent,$('rcmsg'),'Copied.');
   if(t.closest('#pincode')&&S.lock&&S.lock.code)codeSheet(S.lock.code);
   if(t.closest('#pinset'))pinSheet();
-  if(t.closest('#pinoff')){if(!confirm('Turn off the PIN lock?'))return;delete S.lock;save();renderPin();toast('PIN turned off')}
+  if(t.closest('#pinoff'))open(`<div class="hd"><h2>Turn off the <span class="keep">PIN</span> lock?</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Anyone with your phone could open your diary.</p><div class="row"><button class="btn wide" id="pinoffyes">Turn off</button><button class="btn ghost wide" data-close>Keep it on</button></div>`);
+  if(t.closest('#pinoffyes')){delete S.lock;save();renderPin();close();toast('PIN turned off')}
+  if(t.closest('#apdelyes')){S.appts=S.appts.filter(a=>a.id!=apId);save();close();location.hash='ms-prep'}
   if(t.closest('#pinsave')){const a=$('pin1').value.trim(),b=$('pin2').value.trim();
     if(!/^\d{4,6}$/.test(a)){$('pinmsg').textContent='Use 4 to 6 numbers.';return}
     if(a!==b){$('pinmsg').textContent='Those don\'t match. Try again.';return}
