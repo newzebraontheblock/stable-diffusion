@@ -1006,7 +1006,7 @@ $('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim
   askSheet(msg)};
 /* backup when the phone's share menu isn't available or is blocked */
 const isAndroid=/Android/i.test(navigator.userAgent)||/[?&]android\b/.test(location.search);
-const CARE=['Had some water lately? Keep a glass within reach.','Grab a snack if you can. Something easy counts.','A little fresh air can help, even at an open window.','Take some deep breaths and practise a mini body scan to see where you\'re holding tension.'];
+const CARE=['Had some water lately? Keep a glass within reach.','Grab a snack if you can. Something easy counts.','Stepping out for some fresh air and a change of scenery can help boost your mood.','Take some deep breaths and practise a mini body scan to see where you\'re holding tension.'];
 function careNudge(){if(!S||S.lastCare==ymd(new Date())||$('sheet').classList.contains('on'))return;S.lastCare=ymd(new Date());save();
   document.querySelector('.toast')?.remove();document.querySelector('.careb')?.remove();
   const c=document.createElement('div');c.className='careb';c.setAttribute('role','status');c.innerHTML=`<p>${esc(CARE[Math.floor(Math.random()*CARE.length)])}</p><button type="button">Thanks</button>`;
