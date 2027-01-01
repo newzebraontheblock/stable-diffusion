@@ -60,6 +60,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 .q.note{grid-column:span 2;flex-direction:row;justify-content:center;gap:10px}
 .q.wide{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:60px;gap:10px}
 .install{background:var(--sand);border:0}
+#peribor{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper)}
+.pbox{background:var(--cream);border-radius:14px;padding:14px;margin-top:14px}.pbox small{color:var(--soft);font-size:12px;letter-spacing:.04em}
+.pself{font:400 20px Alice,serif;margin:4px 0 6px;text-transform:lowercase}.pself.y{color:var(--mid)}.pself.n{color:var(--plum)}
+.pbox p{margin:0 0 4px}.pbox .row a{text-decoration:none}.small{font-size:13px;margin-top:10px}
 .dataline{font-size:14px;opacity:.85;margin:18px 0 0}
 .install ol{margin:6px 0 0;padding-left:20px}
 .ipop{text-align:center;padding:6px 4px 0}.ipop .iicon{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 12px;box-shadow:0 4px 14px rgba(58,38,45,.25)}
@@ -367,6 +371,9 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
       </section>
       <section class="view" id="v-help">
         <div class="card" style="background:var(--plum);color:var(--sage);border:0"><h2 style="color:var(--pink)">Urgent help</h2><div id="routesHelp"></div></div>
+        <div class="card" id="peri"><h2>Your local perinatal team</h2><p class="muted">Specialist NHS mental health support in pregnancy and the first year. London only for now.</p>
+          <label class="l" for="peribor">Where do you live?</label><select id="peribor"><option value="">Choose your borough</option></select>
+          <div id="periout" aria-live="polite"></div></div>
         <div class="card"><h2>My contacts</h2><p class="muted">Add your own numbers so they're here when you need them.</p>
           <label class="l" for="c-mw">Midwife</label><input type="text" id="c-mw" inputmode="tel">
           <label class="l" for="c-hv">Health visitor</label><input type="text" id="c-hv" inputmode="tel">
@@ -660,7 +667,7 @@ function renderMs(){
 const RICON=['<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>','<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>','<path d="M4 6h16v10H9l-5 4z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'];
 const routesHTML=light=>ROUTES.map(([t,n,s],i)=>`<div class="route${light?' light':''}"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RICON[i]||RICON[3]}</svg></span><b>${esc(t)}</b>${n?`<a href="tel:${n.replace(/\s/g,'')}">${esc(n)}</a>`:''}<small>${esc(s)}</small></div>`).join('')+(['mw','hv','gp'].some(k=>S.contacts[k])?`<div class="route${light?' light':''}"><b>My contacts</b>${[['mw','Midwife'],['hv','Health visitor'],['gp','GP']].filter(([k])=>S.contacts[k]).map(([k,l])=>`<small>${l}: <span style="white-space:nowrap">${esc(S.contacts[k])}</span></small>`).join('')}</div>`:'');
 function renderHelp(){
-  $('routesHelp').innerHTML=routesHTML();
+  $('routesHelp').innerHTML=routesHTML();renderPeri();
   for(const k of['mw','hv','gp'])$('c-'+k).value=S.contacts[k];
   $('birth').value=S.birth;$('csec').checked=!!S.csec;$('cdate').textContent=new Date(S.consent).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
 }
@@ -669,8 +676,27 @@ function render(){renderHead();renderTabs();renderToday();renderRefl();renderDia
 /* ---------- sheets ---------- */
 function open(html,cls){$('pane').className='pane'+(cls?' '+cls:'');$('pane').innerHTML=html;$('sheet').classList.add('on');$('pane').querySelector('button,input,textarea')?.focus()}
 function close(){$('sheet').classList.remove('on')}
+const PERI=[
+ {t:'North London NHS Foundation Trust',b:['Barnet','Camden','Enfield','Haringey','Islington'],self:1,how:'Fill in the online form, or email nlft.NCL.perinatal@nhs.net',l:[['Self-referral form','https://www.northlondonmentalhealth.nhs.uk/service-details/service/specialist-perinatal-mental-health-service-124/']]},
+ {t:'East London NHS Foundation Trust',b:['City of London','Hackney','Newham','Tower Hamlets'],self:1,how:'Fill in the online form for your borough. They aim to reply within 7 days.',l:[['Self-referral form','https://www.elft.nhs.uk/perinatal/what-we-help/self-referral']]},
+ {t:'North East London NHS Foundation Trust',b:['Barking and Dagenham','Havering','Redbridge','Waltham Forest'],self:1,how:'Call the advice line, weekdays 12:30 to 4:15pm. Someone fills in the form with you.',tel:'0300 555 1119',l:[['Service page','https://www.nelft.nhs.uk/services-bdhvrbwf-ppimhs']]},
+ {t:'West London NHS Trust',b:['Ealing','Hammersmith and Fulham','Hounslow'],self:1,how:'Fill in the online form.',l:[['Self-referral form','https://westlondon.nhs.uk/perinatal-self-referral-form']]},
+ {t:'Central and North West London NHS Foundation Trust',b:['Brent','Harrow'],self:1,how:'Fill in the online form (over 18s living in Brent or Harrow).',l:[['Self-referral details','https://www.cnwl.nhs.uk/news/brent-and-harrow-perinatal-mental-health-service-open-self-referral']]},
+ {t:'Central and North West London NHS Foundation Trust',b:['Hillingdon','Kensington and Chelsea','Westminster'],self:0,l:[['Service page','https://www.cnwl.nhs.uk/services/mental-health-services/perinatal-mental-health']]},
+ {t:'South West London and St George\'s',b:['Kingston','Merton','Richmond','Sutton','Wandsworth'],self:0,how:'You can call the team to talk it through, weekdays 9am to 5pm.',tel:'020 3513 6577',l:[['Service page','https://swlstg.nhs.uk/service-detail/service/perinatal-mental-health-service-77/']]},
+ {t:'South London and Maudsley',b:['Croydon','Lambeth','Lewisham','Southwark'],self:0,l:[['Service page','https://slam.nhs.uk/service-detail/service/perinatal-service-128/']]},
+ {t:'Oxleas NHS Foundation Trust',b:['Bexley','Bromley','Greenwich'],self:0,l:[['Service page','https://oxleas.nhs.uk/services/service/perinatal-service-bexley-bromley-and-greenwich-62/']]}];
+function renderPeri(){const sel=$('peribor');if(!sel||sel.options.length>1)return;
+  PERI.flatMap(x=>x.b).sort().forEach(b=>sel.add(new Option(b,b)))}
+function periOut(){const b=$('peribor').value,x=PERI.find(x=>x.b.includes(b)),o=$('periout');if(!x){o.innerHTML='';return}
+  o.innerHTML=`<div class="pbox"><small>${esc(x.t)}</small>
+  <p class="pself ${x.self?'y':'n'}">${x.self?'You can refer yourself':'You need someone to refer you'}</p>
+  <p>${x.self?esc(x.how):'Ask your GP, midwife or health visitor to refer you.'+(x.how?' '+esc(x.how):'')}</p>
+  <div class="row">${x.tel?`<a class="btn ghost" href="tel:${x.tel.replace(/\s/g,'')}">Call ${esc(x.tel)}</a>`:''}${x.l.map(([t,u])=>`<a class="btn${x.self&&!x.tel?'':' ghost'}" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
+  <p class="muted small">These teams support moderate to severe difficulties. For milder worries, NHS Talking Therapies takes self-referrals everywhere. In a crisis, use Urgent help above. Links checked January 2027.</p>`}
+document.addEventListener('change',ev=>{if(ev.target.id=='peribor')periOut()});
 function support(){
-  open(`<div class="hd"><h2>You don't have to manage this alone</h2><button class="x" data-close aria-label="Close">×</button></div><p>Thank you for being honest about how you're feeling. If it would help to talk to someone, these are here for you, any time.</p>${routesHTML()}<div class="row"><button class="btn pink wide" data-close>Back to my diary</button></div>`,'support');
+  open(`<div class="hd"><h2>You don't have to manage this alone</h2><button class="x" data-close aria-label="Close">×</button></div><p>Thank you for being honest about how you're feeling. If it would help to talk to someone, these are here for you, any time.</p>${routesHTML()}<div class="row"><button class="btn ghost wide" id="goperi">Find your local perinatal team</button><button class="btn pink wide" data-close>Back to my diary</button></div>`,'support');
 }
 let draft=null;
 function logSheet(type){
@@ -757,6 +783,7 @@ setInterval(()=>{if(S&&view=='today')renderTimer()},1000);
 document.addEventListener('click',ev=>{
   const t=ev.target;
   const q=t.closest('[data-log]');if(q){logSheet(q.dataset.log);return}
+  if(t.closest('#goperi')){close();location.hash='help';setTimeout(()=>$('peri')?.scrollIntoView({block:'start',behavior:'smooth'}),150);return}
   if(t.closest('[data-support]')||t.closest('#helpnow')){support();return}
   const del=t.closest('[data-del]');if(del){const i=S.entries.findIndex(e=>e.id==del.dataset.del);if(i>-1){S.entries.splice(i,1);save();render();toast('Entry deleted')}return}
   const f=t.closest('[data-f]');if(f){filter=f.dataset.f;renderDiary();return}
