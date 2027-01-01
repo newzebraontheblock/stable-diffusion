@@ -60,6 +60,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .q.note{grid-column:span 2;flex-direction:row;justify-content:center;gap:10px}
 .q.wide{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:60px;gap:10px}
 .install{background:var(--sand);border:0}
+.cbx{border-left:5px solid;border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--paper)}.cbx b{display:block;font-weight:600}.cbx ul{padding-left:20px;margin:6px 0}.cbx p{margin:6px 0 0}.cbx .sm{font-size:14px;color:var(--soft)}
+.cbx.e{border-color:#A3283A}.cbx.u{border-color:#C98A3C}.cbx.n{border-color:#6B4451}
 #peribor{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper)}
 .pbox{background:var(--cream);border-radius:14px;padding:14px;margin-top:14px}.pbox small{color:var(--soft);font-size:12px;letter-spacing:.04em}
 .pself{font:400 20px Alice,serif;margin:4px 0 6px;text-transform:lowercase}.pself.y{color:var(--mid)}.pself.n{color:var(--plum)}
@@ -379,9 +381,14 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
           <label class="l" for="c-hv">Health visitor</label><input type="text" id="c-hv" inputmode="tel">
           <label class="l" for="c-gp">GP surgery</label><input type="text" id="c-gp" inputmode="tel">
           <div class="row"><button class="btn" id="csave">Save contacts</button><span class="msg" id="csmsg"></span></div></div>
-        <div class="card"><h2>General <span class="keep">NHS</span> guidance</h2><p class="muted">The same for everyone. Call 999 or go to A&amp;E for:</p>
-          <ul style="padding-left:20px;margin:6px 0"><li>bleeding that soaks a pad in an hour, or large clots</li><li>chest pain or trouble breathing</li><li>a severe headache with changes in your vision</li><li>thoughts of ending your life, or of harming your baby, that you can't keep safe from</li></ul>
-          <p class="muted">For a high temperature, a painful swollen leg, a wound that's hot or smells, or anything worrying you: call your midwife, GP or NHS 111.</p></div>
+        <div class="card nhsg"><h2>When to get help: <span class="keep">NHS</span> guidance</h2>
+          <div class="cbx e"><b>Call 999 if you've got postnatal bleeding and:</b><ul><li>the bleeding is sudden and very heavy</li><li>you feel faint, dizzy or have a pounding heart</li></ul><p>This could mean you're having a very heavy bleed (postpartum haemorrhage) and need emergency treatment.</p></div>
+          <div class="cbx e"><b>Call 999 or go to A&amp;E if:</b><ul><li>you have difficulty breathing which comes on suddenly</li><li>you feel pain in your chest or upper back</li><li>your heart is beating very fast</li><li>someone has passed out</li></ul><p>These could be signs of a pulmonary embolism or another serious condition.</p></div>
+          <div class="cbx e"><b>Go to A&amp;E or call 999 if you think you, or someone you know, may be in danger of imminent harm.</b><p>See a GP immediately if you think you, or someone you know, may have developed symptoms of postpartum psychosis. You should request an urgent assessment on the same day.</p></div>
+          <div class="cbx u"><b>Get urgent medical help if:</b><p>You're pregnant or have given birth in the last few weeks and:</p><ul><li>you have symptoms of pre-eclampsia</li></ul><p>If you've recently given birth or cannot call your maternity unit, call 111.</p>
+            <p class="sm">Symptoms of pre-eclampsia</p><ul><li>a severe headache that does not go away with simple painkillers</li><li>vision problems, such as blurred vision or seeing flashing lights</li><li>pain below the ribs</li><li>sudden swelling of the face, hands or feet</li><li>feeling very unwell</li><li>heartburn that does not go away with heartburn medicines</li><li>being sick (vomiting)</li></ul></div>
+          <div class="cbx n"><b>Speak to your GP, midwife or health visitor if you've got postnatal bleeding and any of these:</b><ul><li>a high temperature over 38C</li><li>the bleeding smells unusual for you</li><li>tummy pain that gets worse</li><li>the bleeding gets heavier or does not get any less</li><li>lumps (clots) in the blood</li><li>pain between your vagina and anus (perineum) that gets worse</li></ul><p>It could be a sign of infection.</p></div>
+          <p class="muted small">Wording from the <span class="keep">NHS</span> website, January 2027: <a href="https://www.nhs.uk/pregnancy/labour-and-birth/early-days/" target="_blank" rel="noopener">Early days</a>, <a href="https://www.nhs.uk/conditions/pulmonary-embolism/" target="_blank" rel="noopener">Pulmonary embolism</a>, <a href="https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/" target="_blank" rel="noopener">Postpartum psychosis</a>, <a href="https://www.nhs.uk/conditions/pre-eclampsia/" target="_blank" rel="noopener">Pre-eclampsia</a>. Contains public sector information licensed under the Open Government Licence v3.0.</p></div>
         <div class="card"><h2>Your data</h2>
           <label class="l" for="birth">Baby's birthday (optional)</label><input type="date" id="birth">
           <label class="switch"><input type="checkbox" id="csec"> I had a caesarean (adds a scar log)</label>
