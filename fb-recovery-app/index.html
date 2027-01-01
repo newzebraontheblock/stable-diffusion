@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>My Recovery Diary</title>
+<title>Recovery Diary Prototype</title>
 <meta name="claude:search" content="A private postpartum recovery diary web app that installs to the home screen and works offline. After a consent screen, she logs sleep, feeds, bleeding, pain, mood in her own words, notes and milestones, reads them back in a diary and weekly table, and can copy them for an appointment. A help screen with support routes is always one tap away. Plum, blush and cream boutique styling.">
 <script>
 /* Brand fonts: use the copies in /fonts if they've been added (nothing is sent to Google),
@@ -46,6 +46,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .top h1{color:var(--sage);margin-top:12px}
 .top .sub{color:var(--sand);font-size:14px}
 .proto{background:var(--raised);color:var(--sand);font-size:13px;text-align:center;padding:6px 12px}
+.demo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.demotag{border:1.5px solid var(--plum);color:var(--plum);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.demox{width:40px;height:40px;border-radius:50%;border:0;background:var(--raised);color:var(--sage);font-size:24px;line-height:1;cursor:pointer;flex:none}.demox[hidden]{display:none}.demo[hidden]{display:none}
+.demo button{background:var(--plum);color:var(--sage);border:0;border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;min-height:36px}
+.demo-on #v-help>.card:last-child{display:none}
 .timer{background:var(--plum);color:var(--sage);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .timer small{display:block;color:var(--sand);font-size:13px}
 .timer b{display:block;font:400 40px/1.1 Alice,serif;color:var(--pink);font-variant-numeric:tabular-nums}
@@ -60,13 +65,13 @@ button,input,textarea,select{font:inherit;color:inherit}
 .q.note{grid-column:span 2;flex-direction:row;justify-content:center;gap:10px}
 .q.wide{grid-column:1/-1;flex-direction:row;justify-content:center;min-height:60px;gap:10px}
 .install{background:var(--sand);border:0}
-.cbx{border-left:5px solid;border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--paper)}.cbx b{display:block;font-weight:600}.cbx ul{padding-left:20px;margin:6px 0}.cbx p{margin:6px 0 0}.cbx .sm{font-size:14px;color:var(--soft)}
-.cbx.e{border-color:#A3283A}.cbx.u{border-color:#C98A3C}.cbx.n{border-color:#6B4451}
 #peribor{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper)}
 .pbox{background:var(--cream);border-radius:14px;padding:14px;margin-top:14px}.pbox small{color:var(--soft);font-size:12px;letter-spacing:.04em}
 .pself{font:400 20px Alice,serif;margin:4px 0 6px;text-transform:lowercase}.pself.y{color:var(--mid)}.pself.n{color:var(--plum)}
 .pbox p{margin:0 0 4px}.pbox .row a{text-decoration:none}.small{font-size:13px;margin-top:10px}
 .dataline{font-size:14px;opacity:.85;margin:18px 0 0}
+.cbx{border-left:5px solid;border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--paper)}.cbx b{display:block;font-weight:600}.cbx ul{padding-left:20px;margin:6px 0}.cbx p{margin:6px 0 0}.cbx .sm{font-size:14px;color:var(--soft)}
+.cbx.e{border-color:#A3283A}.cbx.u{border-color:#C98A3C}.cbx.n{border-color:#8FA58A}
 .install ol{margin:6px 0 0;padding-left:20px}
 .ipop{text-align:center;padding:6px 4px 0}.ipop .iicon{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 12px;box-shadow:0 4px 14px rgba(58,38,45,.25)}
 .ipop h2{margin:0 0 6px}.ipop>p{margin:0 0 12px}
@@ -291,6 +296,13 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 .logo.ltitle{width:230px;margin:0 auto 14px;background-position:center}
 .titlep .tagline{font-size:20px}
 .titlep .tname{font:400 34px Alice,serif;color:var(--sage);margin:10px 0 6px;text-transform:lowercase}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.ttile{position:relative;text-align:left;border-radius:16px;padding:16px 44px 18px 14px;min-height:92px;background:transparent;color:var(--sage);border:1.5px solid var(--sand);cursor:pointer;font:inherit}
+.ttile b{display:block;font:400 19px Alice,serif;margin-bottom:6px}.ttile small{font-size:13px;color:var(--sand)}
+.ttile.wide{grid-column:1/-1}
+.ttile i{position:absolute;right:12px;top:14px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--sand);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ttile[aria-pressed=true]{background:#EFD6DE;border-color:#EFD6DE;color:var(--plum)}.ttile[aria-pressed=true] small{color:var(--mid)}
+.ttile[aria-pressed=true] i{background:var(--plum);border-color:var(--plum);color:#EFD6DE}.ttile[aria-pressed=true] i::after{content:'\2713'}
 .consent{background:var(--plum);color:var(--sage);min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:28px 20px 40px}
 .consent h1{color:var(--sage);font-size:32px;margin:18px 0 10px}
 .consent .box{background:var(--raised);border-radius:14px;padding:16px;margin-top:16px}
@@ -299,6 +311,17 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 .consent .tick input{width:24px;height:24px;accent-color:var(--pink);flex:none;margin-top:2px}
 .consent a{color:var(--pink)}
 .msg{color:var(--mid);font-weight:600;font-size:14px}
+.careb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));width:calc(100% - 32px);max-width:448px;background:#EFD6DE;color:var(--plum);border-radius:16px;padding:14px 14px 14px 18px;z-index:31;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.careb p{margin:0;flex:1;font:400 17px/1.35 Alice,serif}
+.careb button{flex:none;background:var(--plum);color:var(--sage);border:0;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+.set{border-top:1px solid var(--line)}.card>h2+.set{border-top:0}
+.set summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;cursor:pointer;min-height:52px}.set summary::-webkit-details-marker{display:none}
+.set summary b{font:400 18px Alice,serif;flex:1;color:var(--ink)}.set summary>span{color:var(--soft);font-size:14px;text-align:right}
+.set summary::after{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(-45deg);margin:0 6px 0 4px;transition:transform .15s}.set[open] summary::after{transform:rotate(45deg)}
+.setin{padding:0 0 16px}.setin .row:first-child{margin-top:0}
+.tgrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:16px;cursor:pointer}
+.tg{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .15s}
+.tg::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.tg:checked{background:var(--mid)}.tg:checked::after{left:21px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--plum);color:var(--sage);padding:10px 18px;border-radius:999px;font-size:14px;z-index:30}
 @media(prefers-reduced-motion:no-preference){.pane{animation:up .22s ease-out}@keyframes up{from{transform:translate(-50%,30px);opacity:.4}}}
 </style>
@@ -306,28 +329,34 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
 <body>
 <div class="app" id="app">
   <div id="lock" class="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockh">
-    <div class="lockin"><span class="logo lbig" role="img" aria-label="fourth &amp; beyond"></span><p class="tagline">your matrescence, your way</p><h1 id="lockh">Enter your <span class="keep">PIN</span></h1>
+    <div class="lockin"><span class="logo lbig" role="img" aria-label="fourth &amp; beyond"></span><p class="tagline">your renaissance, your way</p><h1 id="lockh">Enter your <span class="keep">PIN</span></h1>
       <form id="lockf"><input type="password" id="lockpin" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN"><button class="btn pink wide" style="margin-top:12px">Unlock</button></form>
       <p class="lockmsg" id="lockmsg" aria-live="polite"></p>
       <button class="linkb lockl" id="lockhelp">Need help now?</button><div id="lockroutes"></div>
       <button class="linkb lockl" id="lockforgot">Forgotten your PIN?</button><div id="lockfg"></div></div></div>
   <div id="title" class="titlep" hidden>
     <div class="tmid"><span class="logo ltitle" role="img" aria-label="fourth &amp; beyond"></span>
-    <h1 class="tname">your recovery diary</h1><p class="tagline">your matrescence, your way</p></div>
+    <h1 class="tname">your recovery diary</h1><p class="tagline">your renaissance, your way</p></div>
     <div class="tbot"><button class="btn pink wide" id="begin">Begin</button></div>
   </div>
   <div id="consent" class="consent" hidden>
     <h1>Before you start</h1>
-    <p>A private place to note how you're doing in the weeks after birth: sleep, feeds, bleeding, pain, mood in your own words, and the small milestones.</p>
+    <p>A private place to track your recovery after birth: sleep, feeds, bleeding, pain, mood and milestones.</p>
     <p class="dataline">Everything stays on this phone. Nothing is sent to us. <a href="#" id="pp">Privacy notice</a></p>
     <label class="tick"><input type="checkbox" id="agree"><span>I understand this diary holds health information about me, and I agree to it being stored as described.</span></label>
-    <div class="row" style="margin-top:20px"><button class="btn pink wide" id="start" disabled>Start my diary</button></div>
+    <div class="row" style="margin-top:20px"><button class="btn pink wide" id="start" disabled>Next</button></div>
+  </div>
+  <div id="trackp" class="consent" hidden>
+    <h1>What would you like to track?</h1>
+    <p>You can change this any time in Support.</p>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="row" style="margin-top:24px"><button class="btn pink wide" id="tstart">Start my diary</button></div>
   </div>
 
   <div id="main" hidden style="display:flex;flex-direction:column;min-height:100%">
     <div class="proto" id="pilot">Pilot · your diary stays on this phone</div>
     <header class="top">
-      <div class="r"><span class="logo lhead" role="img" aria-label="fourth &amp; beyond"></span><button class="helpbtn" id="helpnow">Resources</button></div>
+      <div class="r"><span class="logo lhead" role="img" aria-label="fourth &amp; beyond"></span><span style="display:flex;gap:8px;align-items:center"><button class="helpbtn" id="helpnow">Get support</button><button type="button" class="demox" id="demoexit" hidden aria-label="Close example diary">×</button></span></div>
       <h1 id="hello">Today</h1><div class="sub" id="dayline"></div>
     </header>
     <main>
@@ -338,32 +367,34 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
         <div id="nextappt"></div>
         <div id="timerbox"></div>
         <div class="quick" id="quick"></div>
-        <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Today so far</h2><span class="muted" id="tcount"></span></div><ul class="tl" id="todaylist"></ul></div>
-        <div class="card refl"><div class="row" style="margin:0"><h2 style="margin:0">Today, in a few words</h2><span class="saved" id="rsaved"></span></div><p class="muted">All optional. Fill in whatever helps.</p>
+        <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Logged today</h2><span class="muted" id="tcount"></span></div><ul class="tl" id="todaylist"></ul></div>
+        <div class="card refl"><div class="row" style="margin:0"><h2 style="margin:0">How today felt</h2><span class="saved" id="rsaved"></span></div><p class="muted">All optional.</p>
           <label class="l" for="r-hard">What felt hardest today?</label><textarea id="r-hard" data-r="hard"></textarea>
+          <label class="l" for="r-easy">What felt easiest today?</label><textarea id="r-easy" data-r="easy"></textarea>
           <label class="l" for="r-help">What helped, even a little?</label><textarea id="r-help" data-r="helped"></textarea>
-          <label class="l" for="r-need">One thing I need that I haven't asked for yet</label><p class="muted" style="margin:2px 0 6px">Asking for help can feel hard. Write it here, then send it to someone you trust in one tap. Nothing is sent unless you choose who.</p><textarea id="r-need" data-r="need" placeholder="e.g. an hour to sleep, someone to sort dinner"></textarea>
+          <label class="l" for="r-need">One thing I need but haven't asked for</label><p class="muted" style="margin:2px 0 6px">Write it here and send it to someone you trust.</p><textarea id="r-need" data-r="need" placeholder="e.g. an hour to sleep, someone to sort dinner"></textarea>
           <div class="row"><button class="btn ghost" id="sendneed">Ask for help</button><span class="msg" id="nmsg" aria-live="polite"></span></div></div>
-        <div class="card" id="examples" hidden><h3>Want to see it in use?</h3><p class="muted">Add a few example entries from the last week. You can delete them all in Help.</p><div class="row"><button class="btn ghost" id="addex">Add example entries</button></div></div>
+        <div class="card"><h2 style="margin:0">Share an update</h2><p class="muted">Let your people know how this week has been.</p><div class="row"><button class="btn ghost" id="shareup">Write an update</button></div></div>
+        <div class="card" id="examples" hidden><h3>Want to see it in use?</h3><p class="muted">See a week of sample entries.</p><div class="row"><button class="btn ghost" data-demo>See an example diary</button></div></div>
       </section>
       <section class="view" id="v-diary">
-        <div class="card"><h2>This week</h2><p class="muted">What you logged, day by day.</p><div class="scroll"><table class="wk"><thead><tr><th>Day</th><th class="n">Feeds</th><th class="n">Sleep</th><th class="n">Pain</th><th>Bleeding</th><th>Mood</th></tr></thead><tbody id="week"></tbody></table></div>
+        <div class="card"><h2>This week</h2><p class="muted">What you logged, day by day.</p><div class="scroll"><table class="wk"><thead id="weekh"></thead><tbody id="week"></tbody></table></div>
           <div class="row"><button class="btn ghost" id="copy">Copy for my appointment</button><span class="msg" id="cmsg" aria-live="polite"></span></div></div>
-        <h2 class="sech">every entry</h2><p class="muted" style="margin:0 2px 4px">Select one entry to filter below.</p>
+        <h2 class="sech">All entries</h2><p class="muted" style="margin:0 2px 4px">Select a category to filter.</p>
         <div class="filters" id="filters"></div>
         <div id="diary"></div>
       </section>
       <section class="view" id="v-pat">
-        <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Patterns</h2><div class="seg" id="prange" role="group" aria-label="Range"><button type="button" data-pr="7">7 days</button><button type="button" data-pr="14">14</button><button type="button" data-pr="30">30</button></div></div>
-          <p class="muted" style="margin-top:10px">What you've logged, laid out over time so you can see it at a glance. It doesn't judge or interpret anything. If something here worries you, talk to your midwife, GP or health visitor.</p></div>
+        <div class="card"><div class="row" style="margin:0;justify-content:space-between"><h2 style="margin:0">Patterns</h2><div class="seg" id="prange" role="group" aria-label="Range"><button type="button" data-pr="7">7 days</button><button type="button" data-pr="14">14 days</button><button type="button" data-pr="30">30 days</button></div></div>
+          <p class="muted" style="margin-top:10px">Your entries over time. If anything worries you, talk to your midwife, GP or health visitor.</p></div>
         <div id="pats"></div>
       </section>
       <section class="view" id="v-ms">
         <div id="mshub"></div>
         <div class="card mssec" data-sec="prep"><div id="prep"></div></div>
-        <div class="card mssec" data-sec="people"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My people</h2><p class="muted">Who can you reach out to without explaining everything? Kept on this phone only.</p><div id="people"></div>
+        <div class="card mssec" data-sec="people"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My people</h2><p class="muted">Who can you reach out to without explaining everything?</p><div id="people"></div>
           <form class="row" id="padd"><input type="text" id="pname" placeholder="Name" aria-label="Name" style="flex:1"><button class="btn">Add</button></form></div>
-        <div class="card mssec" data-sec="birth"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My birth, in my words</h2><p class="muted">Only if it feels useful, and at your own pace. Many NHS maternity units offer a birth reflections appointment, where you can go through your notes with a midwife. You can ask for one.</p>
+        <div class="card mssec" data-sec="birth"><a class="msback" href="#ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>My space</span></a><h2>My birth, in my words</h2><p class="muted">Only if it feels useful. Many NHS maternity units offer a birth reflections appointment to go through your notes with a midwife. You can ask for one.</p>
           <label class="l" for="b-stand">What stands out to me about the birth</label><textarea id="b-stand" data-b="stand"></textarea>
           <label class="l" for="b-conf">Moments that felt confusing, rushed or unclear</label><textarea id="b-conf" data-b="unclear"></textarea>
           <label class="l" for="b-q">Questions I still have</label><textarea id="b-q" data-b="questions"></textarea>
@@ -372,34 +403,29 @@ input[type=range]{width:100%;accent-color:var(--mid);min-height:40px}
           <form class="row" id="msadd"><input type="text" id="msnew" placeholder="Add your own" aria-label="New milestone" style="flex:1"><button class="btn">Add</button></form></div>
       </section>
       <section class="view" id="v-help">
-        <div class="card" style="background:var(--plum);color:var(--sage);border:0"><h2 style="color:var(--pink)">Urgent help</h2><div id="routesHelp"></div></div>
-        <div class="card" id="peri"><h2>Your local perinatal team</h2><p class="muted">Specialist NHS mental health support in pregnancy and the first year. London only for now.</p>
+        <div class="card" id="peri"><h2>Find your local perinatal health team</h2><p class="muted">Specialist NHS perinatal mental health support during pregnancy and up to two years after birth. London only for now.</p>
           <label class="l" for="peribor">Where do you live?</label><select id="peribor"><option value="">Choose your borough</option></select>
           <div id="periout" aria-live="polite"></div></div>
+        <div class="card" style="background:var(--plum);color:var(--sage);border:0"><h2 style="color:var(--pink)">Urgent help</h2><div id="routesHelp"></div></div>
+        <div class="card nhsg"><h2>When to get help: <span class="keep">NHS</span> guidance</h2>
+          <div class="cbx e"><b>Call 999 or go to A&amp;E if:</b><ul><li>you've got postnatal bleeding and the bleeding is sudden and very heavy</li><li>you've got postnatal bleeding and you feel faint, dizzy or have a pounding heart</li><li>you have difficulty breathing which comes on suddenly</li><li>you feel pain in your chest or upper back</li><li>your heart is beating very fast</li><li>someone has passed out</li><li>you think you, or someone you know, may be in danger of imminent harm</li></ul></div>
+          <div class="cbx u"><b>Get urgent medical help if:</b><p>You're pregnant or have given birth in the last few weeks and:</p><ul><li>you have symptoms of pre-eclampsia:<ul><li>a severe headache that does not go away with simple painkillers</li><li>vision problems, such as blurred vision or seeing flashing lights</li><li>pain below the ribs</li><li>sudden swelling of the face, hands or feet</li><li>feeling very unwell</li><li>heartburn that does not go away with heartburn medicines</li><li>being sick (vomiting)</li></ul></li></ul><p>If you've recently given birth or cannot call your maternity unit, call 111.</p><p>See a GP immediately if you think you, or someone you know, may have developed symptoms of postpartum psychosis. You should request an urgent assessment on the same day.</p></div>
+          <div class="cbx u"><b>Call your GP, midwife or 111 immediately if you have:</b><ul><li>pain, swelling and tenderness in 1 leg, usually at the back of your lower leg (calf) – the pain may be worse when you walk</li><li>a heavy ache or warm skin in the affected area</li><li>red skin, particularly at the back of your leg below the knee</li></ul><p>These can be signs of deep vein thrombosis.</p></div><div class="cbx u"><b>Contact your midwife or a GP straight away if you have any of the following symptoms after a caesarean:</b><ul><li>severe pain</li><li>leaking urine</li><li>pain when peeing</li><li>heavy vaginal bleeding</li><li>your wound becomes more red, painful and swollen</li><li>a discharge of pus or foul-smelling fluid from your wound</li><li>a cough or shortness of breath</li><li>swelling or pain in your lower leg</li></ul></div><div class="cbx n"><b>Speak to your GP, midwife or health visitor if you've got postnatal bleeding and any of these:</b><ul><li>a high temperature over 38C</li><li>the bleeding smells unusual for you</li><li>tummy pain that gets worse</li><li>the bleeding gets heavier or does not get any less</li><li>lumps (clots) in the blood</li><li>pain between your vagina and anus (perineum) that gets worse</li></ul><p>It could be a sign of infection.</p></div>
+          <p class="muted small">Wording from the <span class="keep">NHS</span> website, January 2027: <a href="https://www.nhs.uk/pregnancy/labour-and-birth/early-days/" target="_blank" rel="noopener">Early days</a>, <a href="https://www.nhs.uk/conditions/pulmonary-embolism/" target="_blank" rel="noopener">Pulmonary embolism</a>, <a href="https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/" target="_blank" rel="noopener">Postpartum psychosis</a>, <a href="https://www.nhs.uk/conditions/pre-eclampsia/" target="_blank" rel="noopener">Pre-eclampsia</a>, <a href="https://www.nhs.uk/pregnancy/related-conditions/complications/deep-vein-thrombosis/" target="_blank" rel="noopener">DVT in pregnancy</a>, <a href="https://www.nhs.uk/tests-and-treatments/caesarean-section/recovery/" target="_blank" rel="noopener">Caesarean recovery</a>. Contains public sector information licensed under the Open Government Licence v3.0.</p></div>
+        
         <div class="card"><h2>My contacts</h2><p class="muted">Add your own numbers so they're here when you need them.</p>
           <label class="l" for="c-mw">Midwife</label><input type="text" id="c-mw" inputmode="tel">
           <label class="l" for="c-hv">Health visitor</label><input type="text" id="c-hv" inputmode="tel">
           <label class="l" for="c-gp">GP surgery</label><input type="text" id="c-gp" inputmode="tel">
           <div class="row"><button class="btn" id="csave">Save contacts</button><span class="msg" id="csmsg"></span></div></div>
-        <div class="card nhsg"><h2>When to get help: <span class="keep">NHS</span> guidance</h2>
-          <div class="cbx e"><b>Call 999 if you've got postnatal bleeding and:</b><ul><li>the bleeding is sudden and very heavy</li><li>you feel faint, dizzy or have a pounding heart</li></ul><p>This could mean you're having a very heavy bleed (postpartum haemorrhage) and need emergency treatment.</p></div>
-          <div class="cbx e"><b>Call 999 or go to A&amp;E if:</b><ul><li>you have difficulty breathing which comes on suddenly</li><li>you feel pain in your chest or upper back</li><li>your heart is beating very fast</li><li>someone has passed out</li></ul><p>These could be signs of a pulmonary embolism or another serious condition.</p></div>
-          <div class="cbx e"><b>Go to A&amp;E or call 999 if you think you, or someone you know, may be in danger of imminent harm.</b><p>See a GP immediately if you think you, or someone you know, may have developed symptoms of postpartum psychosis. You should request an urgent assessment on the same day.</p></div>
-          <div class="cbx u"><b>Get urgent medical help if:</b><p>You're pregnant or have given birth in the last few weeks and:</p><ul><li>you have symptoms of pre-eclampsia</li></ul><p>If you've recently given birth or cannot call your maternity unit, call 111.</p>
-            <p class="sm">Symptoms of pre-eclampsia</p><ul><li>a severe headache that does not go away with simple painkillers</li><li>vision problems, such as blurred vision or seeing flashing lights</li><li>pain below the ribs</li><li>sudden swelling of the face, hands or feet</li><li>feeling very unwell</li><li>heartburn that does not go away with heartburn medicines</li><li>being sick (vomiting)</li></ul></div>
-          <div class="cbx n"><b>Speak to your GP, midwife or health visitor if you've got postnatal bleeding and any of these:</b><ul><li>a high temperature over 38C</li><li>the bleeding smells unusual for you</li><li>tummy pain that gets worse</li><li>the bleeding gets heavier or does not get any less</li><li>lumps (clots) in the blood</li><li>pain between your vagina and anus (perineum) that gets worse</li></ul><p>It could be a sign of infection.</p></div>
-          <p class="muted small">Wording from the <span class="keep">NHS</span> website, January 2027: <a href="https://www.nhs.uk/pregnancy/labour-and-birth/early-days/" target="_blank" rel="noopener">Early days</a>, <a href="https://www.nhs.uk/conditions/pulmonary-embolism/" target="_blank" rel="noopener">Pulmonary embolism</a>, <a href="https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/" target="_blank" rel="noopener">Postpartum psychosis</a>, <a href="https://www.nhs.uk/conditions/pre-eclampsia/" target="_blank" rel="noopener">Pre-eclampsia</a>. Contains public sector information licensed under the Open Government Licence v3.0.</p></div>
+
         <div class="card"><h2>Your data</h2>
-          <label class="l" for="birth">Baby's birthday (optional)</label><input type="date" id="birth">
-          <label class="switch"><input type="checkbox" id="csec"> I had a caesarean (adds a scar log)</label>
-          <div class="row"><button class="btn ghost" id="bsave">Save</button><span class="msg" id="dmsg"></span></div>
-          <h3 style="margin-top:20px">Back up your diary</h3><p class="muted">Your diary lives only on this phone. Save a backup file now and then, especially before changing phones.</p>
-          <div class="row"><button class="btn ghost" id="backup">Save a backup file</button><label class="btn ghost" for="restore" style="display:inline-flex;align-items:center">Restore a backup</label><input type="file" id="restore" accept="application/json,.json" hidden></div>
-          <div class="row"><button class="btn ghost" id="export">Copy all my data</button></div>
-          <h3 style="margin-top:20px">Lock with a <span class="keep">PIN</span></h3><p class="muted">Keeps your diary private if someone else picks up your phone. It locks when you open the app, and after a few minutes away.</p>
-          <div class="row" id="pinrow"></div>
-          <p class="muted" style="margin-top:14px" id="persist"></p><p class="muted">Consent given <span id="cdate"></span>. <a href="#" id="pp2" style="color:var(--mid)">Privacy notice</a></p>
-          <div class="row"><button class="btn danger" id="wipe">Delete everything and withdraw consent</button></div></div>
+          <details class="set"><summary><b>Baby's birthday</b><span id="st-birth"></span></summary><div class="setin"><input type="date" id="birth" aria-label="Baby's birthday"></div></details>
+          <details class="set"><summary><b>Your tracker</b><span id="st-trk"></span></summary><div class="setin"><label class="tgrow"><span>Sleep</span><input type="checkbox" class="tg" id="trk-sleep"></label><label class="tgrow"><span>Feeds</span><input type="checkbox" class="tg" id="trk-feed"></label><label class="tgrow"><span>Bleeding</span><input type="checkbox" class="tg" id="trk-bleed"></label><label class="tgrow"><span>Pain</span><input type="checkbox" class="tg" id="trk-pain"></label><label class="tgrow"><span>Caesarean scar</span><input type="checkbox" class="tg" id="csec"></label></div></details>
+          <details class="set"><summary><b><span class="keep">PIN</span> lock</b><span id="st-pin"></span></summary><div class="setin"><p class="muted" style="margin-top:0">Keeps your diary private. Locks when you open the app, and after a few minutes of inactivity.</p><div class="row" id="pinrow"></div></div></details>
+          <details class="set"><summary><b>Backup</b><span id="st-bk"></span></summary><div class="setin"><p class="muted" style="margin-top:0">Save a backup now and then.</p><div class="row"><button class="btn ghost" id="backup">Save a backup file</button><label class="btn ghost" for="restore" style="display:inline-flex;align-items:center">Restore a backup</label><input type="file" id="restore" accept="application/json,.json" hidden></div></div></details>
+          <details class="set"><summary><b>Privacy</b><span></span></summary><div class="setin"><p class="muted" style="margin-top:0">Consent given <span id="cdate"></span>. <a href="#" id="pp2" style="color:var(--mid)">Privacy notice</a></p><div class="row"><button class="btn ghost" id="export">Copy all my data</button></div><div class="row"><button class="btn danger" id="wipe">Delete everything and withdraw consent</button></div></div></details>
+          <p class="msg" id="dmsg" aria-live="polite"></p><p id="persist" hidden></p></div>
       </section>
     </main>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
@@ -456,27 +482,32 @@ const MOODI={Calm:'<path d="M3 10c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/
  Low:'<path d="M7 17a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 17z"/>',
  'Very low':'<path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 14z"/><path d="M8 17v3M12 17v4M16 17v3"/>'};
 /* what was part of it: neutral context, never called triggers */
-const ABOUT=[['In me',[['Sleep','<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5z"/>'],['Feeding','<path d="M9 3h6M10 3v3l-2 3v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M8 13h8"/>'],['My body','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],['My thoughts','<path d="M5 11a6 6 0 0 1 6-6h2a6 6 0 0 1 0 12h-4l-4 3v-4.5A6 6 0 0 1 5 11z"/>']]],
+const ABOUT=[['Me',[['Sleep','<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5z"/>'],['Feeding','<path d="M9 3h6M10 3v3l-2 3v11a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9l-2-3V3M8 13h8"/>'],['My body','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],['My thoughts','<path d="M5 11a6 6 0 0 1 6-6h2a6 6 0 0 1 0 12h-4l-4 3v-4.5A6 6 0 0 1 5 11z"/>']]],
  ['Around me',[['Baby','<circle cx="12" cy="12" r="8"/><path d="M9 11h.01M15 11h.01M10 15c1 .8 3 .8 4 0M12 4c0 2 1 3 2 3"/>'],['Home','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Money','<circle cx="12" cy="12" r="8"/><path d="M14.5 8.8a2.5 2.5 0 0 0-4.5 1.4V16M8.5 12.5h4M8.5 16h6.5"/>'],['Weather','<circle cx="9" cy="9" r="3"/><path d="M9 3v1M3 9h1M4.8 4.8l.7.7M10 19h8a3 3 0 0 0 0-6 4.5 4.5 0 0 0-8.6 1.2A2.5 2.5 0 0 0 10 19z"/>']]],
  ['People',[['Partner','<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'],['Family','<circle cx="7" cy="8" r="2.2"/><circle cx="17" cy="8" r="2.2"/><circle cx="12" cy="12" r="2"/><path d="M3 19c0-3 1.8-5 4-5s4 2 4 5M13 19c0-3 1.8-5 4-5s4 2 4 5"/>'],['Friends','<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14c3 0 6 2 6 5"/>'],['Time alone','<circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>']]]];
 const tile=(v,svg,c)=>`<button type="button" class="chip tile" data-v="${esc(v)}" aria-pressed="false" style="--c:${c}"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></span><span class="tl">${esc(v)}</span></button>`;
 /* one fixed colour per word, mixed so colour never hints at good or bad */
 const MOODC={Calm:'#7FA3A8',Happy:'#C9A27E',Hopeful:'#A9B59B',Tired:'#6B4451',Tearful:'#D69FB0',Anxious:'#BFA65A',Irritable:'#B07A55',Overwhelmed:'#8A6A9B',Numb:'#9C8AB8',Lonely:'#5E7D6B',Low:'#C08497','Very low':'#4A6B8A'};
 const SCARF=['Numb','Tingling','Itchy','Tender','Pulling','Sore','Raised','Feels softer','Less sensitive'];
-const DEF_MS=['First shower at home','First time sitting down comfortably','First poo without dreading it','Peed without worrying about leaking','First walk outside','First full night\'s sleep in a row','First outing with baby','First outing on my own','First time out for a meal or coffee','Baby\'s first bath at home','Trusted my own instinct about something','Felt like I was coping, even for a day','Felt like myself for a while'];
+const DEF_MS=['First shower at home','First time sitting down comfortably','First poo without dreading it','Peed without worrying about leaking','First walk outside','First outing with baby','First outing on my own','First time out for a meal or coffee','Baby\'s first bath at home','Trusted my own instinct about something','Felt like I was coping, even for a day','Felt like myself for a while'];
 /* Fixed list, shown the same way to everyone. Match it to the printed support card. */
 const ROUTES=[
  ['If you are in danger now','999','Or go to your nearest A&E. If you can\'t keep yourself or your baby safe.'],
  ['NHS 111, choose option 2','111','Urgent mental health help in England, 24 hours a day.'],
  ['Samaritans','116 123','Free, any time, day or night. Or email jo@samaritans.org.'],
- ['PANDAS Foundation','0808 1961 776','Free peer support for parents\' mental health. Usually open 11am to 10pm every day; holiday hours can be shorter. If it\'s busy, leave a message and they\'ll call back.'],
+ ['PANDAS Foundation','0808 1961 776','Free peer support for parents\' mental health. Free helpline on weekdays, plus a bookable call-back. Check their website for today\'s hours.'],
  ['Your midwife, GP or health visitor','','Tell them how you\'ve been feeling. Your numbers are below.']];
 const LS='fb-diary-proto-v1';
-let S=null,view='today',filter='all';
+let S=null,view='today',filter='all',REAL=null;
 const APF=()=>({kind:'',tell:[],who:'',date:'',topics:[],what:'',when:'',change:'',asks:[],ask:'',logs:true,pick:[],notes:'',next:''});
 function fixAppt(a){const b={...APF(),...a,id:a.id||uid()};for(const k of['tell','topics','asks','pick'])if(!Array.isArray(b[k]))b[k]=[];return b}
-function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],appts:[],ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''}}}
-function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function blank(){return{consent:null,birth:'',csec:false,entries:[],days:{},debrief:{stand:'',unclear:'',questions:''},people:[],appts:[],ms:DEF_MS.map(t=>({t,d:''})),contacts:{mw:'',hv:'',gp:''},track:{sleep:true,feed:true,bleed:true,pain:true}}}
+const TRK=[['sleep','Sleep','Stretches and naps'],['feed','Feeds','Breast, bottle, expressing'],['bleed','Bleeding','How it looks each day'],['pain','Pain','Where, and how much'],['scar','Caesarean scar','Only if you had a caesarean']];
+const TK={Sleep:'sleep',Feeds:'feed',Pain:'pain',Bleeding:'bleed'};
+const on=k=>k=='scar'?!!S.csec:!(S.track&&S.track[k]===false);
+const vis=k=>k=='mood'||k=='note'||on(k);
+const WKC=()=>[['feed','Feeds',1],['sleep','Sleep',1],['pain','Pain',1],['bleed','Bleeding',0],['mood','Mood',0]].filter(([k])=>vis(k));
+function save(){if(REAL)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.consent){const b=blank(),o=Object.assign(b,r);o.debrief={...blank().debrief,...(r.debrief||{})};o.appts=(Array.isArray(r.appts)?r.appts:[]).map(fixAppt);if(r.prep&&(r.prep.what||r.prep.date||r.prep.kind||(r.prep.topics||[]).length))o.appts.push(fixAppt(r.prep));delete o.prep;for(const t of DEF_MS)if(!o.ms.some(m=>m.t==t))o.ms.push({t,d:''});return o}}catch(e){}return null}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let tt;function toast(m){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2200)}
@@ -496,28 +527,29 @@ const isLow=e=>e.type=='mood'&&(e.data.words.includes('Very low')||e.data.strugg
 
 /* ---------- views ---------- */
 function renderHead(){
+  if(REAL){$('hello').textContent='Example diary';$('dayline').textContent='Sample entries to look around. Nothing here is saved.';return}
   const b=S.birth,n=b?Math.round((parse(ymd(new Date()))-parse(b))/864e5)+1:null;
   const h=new Date().getHours();
   $('hello').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   $('dayline').textContent=(n&&n>0?`Day ${n} since birth · `:'')+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 }
 function renderTabs(){
-  $('tabs').innerHTML=[['today','Today'],['diary','Diary'],['pat','Patterns'],['ms','My space'],['help','Help']].map(([k,l])=>`<a href="#${k}" ${view==k?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('');
+  $('tabs').innerHTML=[['today','Today'],['diary','Diary'],['pat','Patterns'],['ms','My space'],['help','Support']].map(([k,l])=>`<a href="#${k}" ${view==k?'aria-current="page"':''}>${ic(k)}${l}</a>`).join('');
   for(const k of['today','diary','pat','ms','help'])$('v-'+k).classList.toggle('on',k==view);
 }
 function renderToday(){
   const na=upcoming().find(a=>a.date&&(a.date.includes('T')?new Date(a.date):parse(a.date))-Date.now()<14*864e5);
   $('nextappt').innerHTML=na?`<a class="nextap" href="#ms-prep-${na.id}"><span>Next appointment</span><b>${esc(apptLabel(na))}</b></a>`:'';
-  const order=['mood','sleep','feed','bleed','pain','note','scar'].filter(k=>k!='scar'||S.csec);
+  const order=['mood','sleep','feed','bleed','pain','note','scar'].filter(k=>k=='mood'||k=='note'||on(k));
   $('quick').innerHTML=order.map(k=>{const [l,c]=TYPES[k];
-    if(k=='mood')return `<button class="q moodq" data-log="mood">${ic('mood','#3A262D')}<span><b>How are you feeling?</b><small>Log your mood in your own words</small></span></button>`;
+    if(k=='mood')return `<button class="q moodq" data-log="mood">${ic('mood','#3A262D')}<span><b>How are you feeling?</b><small>Pick what fits today</small></span></button>`;
     return `<button class="q${k=='scar'?' wide':''}${k=='note'?' note':''}" data-log="${k}">${ic(k,c)}${k=='scar'?'Caesarean scar':l}</button>`}).join('');
   renderInstall();renderBackup();renderTimer();
-  const t=ymd(new Date()),es=S.entries.filter(e=>ymd(new Date(e.at))==t).sort((a,b)=>a.at<b.at?1:-1);
+  const t=ymd(new Date()),es=S.entries.filter(e=>ymd(new Date(e.at))==t&&vis(e.type)).sort((a,b)=>a.at<b.at?1:-1);
   $('tcount').textContent=es.length?es.length+(es.length==1?' entry':' entries'):'';
   $('todaylist').innerHTML=es.map(row).join('')||'<li style="display:block;border:0" class="muted">Nothing yet. Tap a button above to log something. One thing is plenty.</li>';
   $('examples').hidden=S.entries.length>0;
-  $('lowban').innerHTML=es.some(isLow)?'<div class="banner"><b>You don\'t have to manage this alone.</b>Support is here whenever you want it.<br><button class="btn pink" data-support>See support</button></div>':'';
+  $('lowban').innerHTML=es.some(isLow)?'<div class="banner"><b>You don\'t have to manage this alone.</b>Support is here whenever you want it.<br><div class="row" style="margin-top:0"><button class="btn pink" data-support>See support</button><button class="btn ghost" data-goperi style="color:var(--sage);box-shadow:inset 0 0 0 1.5px var(--sand)">Find your local perinatal health team</button></div></div>':'';
 }
 function row(e){
   const [a,b]=describe(e),[l,c]=TYPES[e.type];
@@ -525,15 +557,18 @@ function row(e){
 }
 function renderDiary(){
   const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return ymd(d)});
+  $('weekh').innerHTML='<tr><th>Day</th>'+WKC().map(([k,l,n])=>`<th${n?' class="n"':''}>${l}</th>`).join('')+'</tr>';
   $('week').innerHTML=days.map(d=>{
     const es=S.entries.filter(e=>ymd(new Date(e.at))==d),by=t=>es.filter(e=>e.type==t);
     const sl=by('sleep').reduce((s,e)=>s+(+e.data.hours||0),0),pn=by('pain').map(e=>e.data.level),bl=by('bleed').sort((a,b)=>a.at<b.at?1:-1)[0],md=[...new Set(by('mood').flatMap(e=>e.data.words))];
-    return `<tr><td style="white-space:nowrap">${esc(dayName(d))}</td><td class="n">${by('feed').length||'–'}</td><td class="n">${sl?sl+' h':'–'}</td><td class="n">${pn.length?esc(pn.join(', ')):'–'}</td><td>${bl?esc(BLEED[bl.data.level]):'–'}</td><td>${esc(md.join(', '))||'–'}</td></tr>`}).join('');
-  $('filters').innerHTML=[['all','Everything'],...Object.entries(TYPES).filter(([k])=>k!='scar'||S.csec).map(([k,[l]])=>[k,l])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter==k}">${l}</button>`).join('');
-  const es=S.entries.filter(e=>filter=='all'||e.type==filter).sort((a,b)=>a.at<b.at?1:-1),g={};
+    const cell={feed:`<td class="n">${by('feed').length||'–'}</td>`,sleep:`<td class="n">${sl?sl+' h':'–'}</td>`,pain:`<td class="n">${pn.length?esc(pn.join(', ')):'–'}</td>`,bleed:`<td>${bl?esc(BLEED[bl.data.level]):'–'}</td>`,mood:`<td>${esc(md.join(', '))||'–'}</td>`};
+    return `<tr><td style="white-space:nowrap">${esc(dayName(d))}</td>${WKC().map(([k])=>cell[k]).join('')}</tr>`}).join('');
+  $('filters').innerHTML=[['all','Everything'],...Object.entries(TYPES).filter(([k])=>k=='mood'||k=='note'||on(k)).map(([k,[l]])=>[k,l])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter==k}">${l}</button>`).join('');
+  if(filter!='all'&&!vis(filter))filter='all';
+  const es=S.entries.filter(e=>vis(e.type)&&(filter=='all'||e.type==filter)).sort((a,b)=>a.at<b.at?1:-1),g={};
   for(const e of es)(g[ymd(new Date(e.at))]??=[]).push(e);
-  if(filter=='all')for(const d in S.days){const r=S.days[d];if(r.hard||r.helped||r.need)g[d]??=[]}
-  const reflHTML=d=>{const r=S.days[d];if(filter!='all'||!r||!(r.hard||r.helped||r.need))return '';return `<li style="display:block"><b><span class="dot" style="background:var(--pink)"></span>In my words</b>${r.hard?`<div class="d">Hardest: ${esc(r.hard)}</div>`:''}${r.helped?`<div class="d">Helped: ${esc(r.helped)}</div>`:''}${r.need?`<div class="d">I need: ${esc(r.need)}</div>`:''}</li>`};
+  if(filter=='all')for(const d in S.days){const r=S.days[d];if(r.hard||r.easy||r.helped||r.need)g[d]??=[]}
+  const reflHTML=d=>{const r=S.days[d];if(filter!='all'||!r||!(r.hard||r.easy||r.helped||r.need))return '';return `<li style="display:block"><b><span class="dot" style="background:var(--pink)"></span>In my words</b>${r.hard?`<div class="d">Hardest: ${esc(r.hard)}</div>`:''}${r.easy?`<div class="d">Easiest: ${esc(r.easy)}</div>`:''}${r.helped?`<div class="d">Helped: ${esc(r.helped)}</div>`:''}${r.need?`<div class="d">I need: ${esc(r.need)}</div>`:''}</li>`};
   $('diary').innerHTML=Object.keys(g).sort().reverse().map(d=>`<div class="dayh">${esc(dayName(d))}</div><div class="card" style="padding:4px 14px"><ul class="tl">${reflHTML(d)}${g[d].map(row).join('')}</ul></div>`).join('')||'<p class="muted">Nothing logged yet.</p>';
 }
 const CHANGE=['Getting better','About the same','Getting worse','Comes and goes'];
@@ -558,7 +593,7 @@ const PHYTELL=['I leak pee','It\'s hard to hold in wind or poo','A heavy or drag
 const PHYQS=['Which exercises are safe for me now?','When can I run, lift or go back to the gym?','How do I check my tummy gap myself?','How often should I do pelvic floor exercises?','What should I stop doing for now?','Do I need to come back, and when?'];
 let apId=null;const AP=()=>S.appts.find(a=>a.id==apId)||APF();
 const hasPrep=a=>!!(a.what||a.topics.length||KI(a.kind)||a.tell.length);
-const KI=k=>({[SIXWK]:{short:'6-week check',title:'What the 6-week check usually covers',cover:SIXCOVER,tell:SIXTELL,qs:SIXQS,extra:`<p class="muted">It can be just before or after your baby's 6 to 8 week check, or at a separate time if you'd prefer. You should still be offered it if your baby isn't with you, or if your baby has died. Your own health still matters. What's offered can vary by area.</p><p class="src">Based on NHS guidance</p>`},[PHYSIO]:{short:'Physio assessment',title:'What a physio assessment usually covers',cover:PHYCOVER,tell:PHYTELL,qs:PHYQS,extra:`<p class="muted">It's usually with a women's health physiotherapist, from around 6 weeks after the birth. It's different from your GP check, and they work well together. Ask your GP or midwife about NHS referral, or book privately.</p>`}})[k]||null;
+const KI=k=>({[SIXWK]:{short:'6-week check',title:'What the 6-week check usually covers',cover:SIXCOVER,tell:SIXTELL,qs:SIXQS,extra:`<p class="muted">It can be just before or after your baby's 6 to 8 week check, or at a separate time if you'd prefer. You should still be invited to your 6-week postnatal check if your baby is not with you (for example, if they are still in hospital) or if you have lost your baby (such as from a stillbirth). What's offered can vary by area.</p><p class="src">Based on NHS guidance</p>`},[PHYSIO]:{short:'Physio assessment',title:'What a physio assessment usually covers',cover:PHYCOVER,tell:PHYTELL,qs:PHYQS,extra:`<p class="muted">Usually with a women's health physio, from about 6 weeks after birth. Ask your GP or midwife for an NHS referral, or book privately.</p>`}})[k]||null;
 const pastA=a=>!!a.date&&(a.date.includes('T')?+new Date(a.date)<Date.now()-2*36e5:a.date<ymd(new Date()));
 const upcoming=()=>S.appts.filter(a=>!pastA(a)).sort((x,y)=>(x.date||'9')<(y.date||'9')?-1:1);
 const previous=()=>S.appts.filter(pastA).sort((x,y)=>x.date<y.date?1:-1);
@@ -599,7 +634,7 @@ function apptLabel(a){const p=a||AP();if(!p.date&&!p.who&&!p.kind)return '';cons
   return [P_kind(p),d?d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+(p.date.includes('T')?', '+hm(d):''):'',p.who].filter(Boolean).join(' · ')}
 function apCard(a){const d=a.date?(a.date.includes('T')?new Date(a.date):parse(a.date)):null,past=pastA(a);
   const title=KI(a.kind)?a.kind:a.who||'Appointment',sub=[KI(a.kind)?a.who:'',d&&a.date.includes('T')?hm(d):''].filter(Boolean).join(' · ');
-  const st=past?(a.notes||a.next?esc((a.notes||a.next).slice(0,70))+((a.notes||a.next).length>70?'…':''):'<em>Add notes</em>'):(hasPrep(a)?'<em>Ready to show</em>':'<em class="soft">Not prepared yet</em>');
+  const st=past?(a.notes||a.next?esc((a.notes||a.next).slice(0,70))+((a.notes||a.next).length>70?'…':''):'<em>Add notes</em>'):(hasPrep(a)?'<em>Ready to show</em>':'<em class="soft">Not started</em>');
   return `<a class="apcard${past?' past':''}" href="#ms-prep-${a.id}"><span class="apd">${d?`<b>${d.getDate()}</b><small>${d.toLocaleDateString(undefined,{month:'short'})}</small>`:'<small class="nod">No<br>date</small>'}</span><span class="apt"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}<span class="aps">${st}</span></span></a>`}
 function renderPrep(){
   const box=$('prep');if(!box)return;
@@ -637,7 +672,7 @@ function renderPrep(){
     ${t?`<div class="script" id="pscript">${scriptHTML()}</div>
     <label class="ms plogs"><input type="checkbox" id="plogs" ${P.logs?'checked':''}><span>Add what I logged in my diary this week</span></label>
     ${recentNP().length?`<h3 class="grp npg">Notes and pain to bring</h3><p class="muted">Tick the ones you want to mention.</p>${recentNP().map(e=>`<label class="ms plogs np"><input type="checkbox" data-pick="${e.id}" ${P.pick.includes(e.id)?'checked':''}><span><small>${esc(npDay(e.at))}</small>${esc(npLine(e))}</span></label>`).join('')}`:''}
-    <div class="pact"><button class="btn pink" id="pfull">Show it big</button><button class="btn ghost" id="pcopy">Copy</button>${navigator.share?'<button class="btn ghost" id="pshare">Share</button>':''}</div><p class="msg" id="smsg" aria-live="polite"></p>`
+    <div class="pact"><button class="btn pink" id="pfull">Show full screen</button><button class="btn ghost" id="pcopy">Copy</button>${navigator.share?'<button class="btn ghost" id="pshare">Share</button>':''}</div><p class="msg" id="smsg" aria-live="polite"></p>`
     :`<p class="muted">Add what's been happening, or something to tell them, first.</p>`}
     <div class="pedit"><button class="linkb" data-pgo="0">Edit who and when</button><button class="linkb" data-pgo="1">Edit what's happening</button><button class="linkb" data-pgo="3">Edit questions</button><button class="linkb" data-pgo="5">Add notes after the appointment</button><button class="linkb" id="pdel">Delete this appointment</button></div>`}
   if(pstep==5){const al=apptLabel();
@@ -663,7 +698,7 @@ function msStatus(k){
   if(k=='ms'){const n=S.ms.filter(m=>m.d).length;return n?`${n} of ${S.ms.length} ticked`:''}
 }
 function renderHub(){
-  $('mshub').innerHTML=`<div class="mshead"><h2>My space</h2><p class="tagline dark">your matrescence, your way</p><p class="muted">Private to you, kept on this phone. Open one when it helps.</p></div>`+
+  $('mshub').innerHTML=`<div class="mshead"><h2>My space</h2><p class="tagline dark">your renaissance, your way</p><p class="muted">Private to you. Open one when it helps.</p></div>`+
     MSSEC.map(([k,t,sub,svg])=>{const st=msStatus(k);return `<a class="mstile" href="#ms-${k}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></span><span class="mt"><b>${esc(t)}</b><small>${esc(sub)}</small>${st?`<em>${esc(st)}</em>`:''}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`}).join('');
   $('v-ms').dataset.open=msSec||'';
 }
@@ -676,7 +711,11 @@ const routesHTML=light=>ROUTES.map(([t,n,s],i)=>`<div class="route${light?' ligh
 function renderHelp(){
   $('routesHelp').innerHTML=routesHTML();renderPeri();
   for(const k of['mw','hv','gp'])$('c-'+k).value=S.contacts[k];
-  $('birth').value=S.birth;$('csec').checked=!!S.csec;$('cdate').textContent=new Date(S.consent).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+  $('birth').value=S.birth;$('csec').checked=!!S.csec;for(const k of['sleep','feed','bleed','pain'])$('trk-'+k).checked=on(k);$('cdate').textContent=new Date(S.consent).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+  $('st-birth').textContent=S.birth?parse(S.birth).toLocaleDateString(undefined,{day:'numeric',month:'long'}):'Not set';
+  $('st-trk').textContent=TRK.filter(([k])=>on(k)).length+' on';
+  $('st-pin').textContent=S.lock?'On':'Off';
+  $('st-bk').textContent=S.lastBackup?'Last saved '+ago(S.lastBackup):'Not saved yet';
 }
 function render(){renderHead();renderTabs();renderToday();renderRefl();renderDiary();renderPat();renderMs();renderSpace();renderHelp()}
 
@@ -700,30 +739,30 @@ function periOut(){const b=$('peribor').value,x=PERI.find(x=>x.b.includes(b)),o=
   <p class="pself ${x.self?'y':'n'}">${x.self?'You can refer yourself':'You need someone to refer you'}</p>
   <p>${x.self?esc(x.how):'Ask your GP, midwife or health visitor to refer you.'+(x.how?' '+esc(x.how):'')}</p>
   <div class="row">${x.tel?`<a class="btn ghost" href="tel:${x.tel.replace(/\s/g,'')}">Call ${esc(x.tel)}</a>`:''}${x.l.map(([t,u])=>`<a class="btn${x.self&&!x.tel?'':' ghost'}" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>
-  <p class="muted small">These teams support moderate to severe difficulties. For milder worries, NHS Talking Therapies takes self-referrals everywhere. In a crisis, use Urgent help above. Links checked January 2027.</p>`}
+  <p class="muted small">In a crisis, use Urgent help below.<br>Links checked January 2027.</p>`}
 document.addEventListener('change',ev=>{if(ev.target.id=='peribor')periOut()});
 function support(){
-  open(`<div class="hd"><h2>You don't have to manage this alone</h2><button class="x" data-close aria-label="Close">×</button></div><p>Below are resources you can contact.</p>${routesHTML()}<div class="row"><button class="btn ghost wide" id="goperi">Find your local perinatal team</button><button class="btn pink wide" data-close>Back to my diary</button></div>`,'support');
+  open(`<div class="hd"><h2>You don't have to manage this alone</h2><button class="x" data-close aria-label="Close">×</button></div><p>Contact the below.</p>${routesHTML()}<div class="row"><button class="btn ghost wide" id="goperi">Find your local perinatal health team</button><button class="btn pink wide" data-close>Back to my diary</button></div>`,'support');
 }
 let draft=null;
 function logSheet(type){
   const now=new Date();draft={type,timeEdited:false,data:{}};
-  const head=`<div class="hd"><h2>${TYPES[type][0]}</h2><button class="x" data-close aria-label="Close">×</button></div>`;
+  const head=`<div class="hd"><h2>${type=='mood'?'How are you feeling?':TYPES[type][0]}</h2><button class="x" data-close aria-label="Close">×</button></div>`;
   const time=`<label class="l" for="lt">Time</label><input type="time" id="lt" value="${hm(now)}">`;
   const note=(lab,id='ln')=>`<label class="l" for="${id}">${lab}</label><textarea id="${id}" placeholder="Optional"></textarea>`;
   let body='';
   if(type=='sleep'){const fr=new Date(now-3*36e5);body=`<label class="l">When did you sleep?</label><div class="row" style="flex-wrap:nowrap;margin-top:6px"><div style="flex:1"><label class="sub3" for="sf">From</label><input type="time" id="sf" value="${hm(fr)}"></div><div style="flex:1"><label class="sub3" for="stt">Until</label><input type="time" id="stt" value="${hm(now)}"></div></div><p class="dur" id="sdur"></p><p class="muted" style="margin:0">Log each stretch, naps too. They add up in Patterns.</p><label class="l">How was it?</label><div class="chips" data-many="sq">${SLEEPQ.map(q=>`<button type="button" class="chip" data-v="${esc(q)}" aria-pressed="false">${esc(q)}</button>`).join('')}</div>${note('Anything to remember')}`}
-  if(type=='feed'){const lf=lastFeed();body=(lf?`<p class="muted" style="margin:0 0 6px">Last feed: ${esc(lf.data.kind.toLowerCase())}, ${esc(ago(lf.at))}</p>`:'')+`<label class="l">Type</label><div class="chips" data-one="kind">${FEEDS.map((f,i)=>`<button type="button" class="chip" data-v="${esc(f)}" aria-pressed="${i==0}">${esc(f)}</button>`).join('')}</div>
+  if(type=='feed'){const lf=lastFeed();body=(lf?`<p class="muted" style="margin:0 0 6px">Last feed: ${esc(lf.data.kind.toLowerCase())}, ${esc(ago(lf.at))}</p>`:'')+`<label class="l">Breast or bottle?</label><div class="chips" data-one="kind">${FEEDS.map((f,i)=>`<button type="button" class="chip" data-v="${esc(f)}" aria-pressed="${i==0}">${esc(f)}</button>`).join('')}</div>
   <div id="f-time"><label class="l" for="fm">How long</label><div class="row" style="margin-top:6px;flex-wrap:nowrap"><button type="button" class="btn pink" id="ftimer" style="flex:none">Start a timer</button><input type="number" id="fm" inputmode="numeric" min="0" placeholder="or minutes" style="flex:1"></div></div>
   <div id="f-ml" hidden><label class="l" for="fml">Amount (ml)</label><div class="chips" id="mlp">${MLP.map(m=>`<button type="button" class="chip" data-ml="${m}" aria-pressed="false">${m}</button>`).join('')}</div><input type="number" id="fml" inputmode="numeric" min="0" placeholder="Or type an amount" style="margin-top:8px"></div>
   <label class="l">How did it feel for you?</label><div class="chips" data-many="ffeel">${FFEEL.map(f=>`<button type="button" class="chip" data-v="${f}" aria-pressed="false">${f}</button>`).join('')}</div>${note('Notes')}`}
-  if(type=='bleed')body=`<label class="l">How would you describe it?</label><div class="chips" data-one="level">${BLEED.map((b,i)=>`<button type="button" class="chip" data-v="${i}" aria-pressed="${i==2}">${b}</button>`).join('')}</div>${note('In your own words')}`;
+  if(type=='bleed')body=`<label class="l">How would you describe it?</label><div class="chips" data-one="level">${BLEED.map((b,i)=>`<button type="button" class="chip" data-v="${i}" aria-pressed="false">${b}</button>`).join('')}</div><div id="binl" aria-live="polite"></div>${note('In your own words')}`;
   if(type=='pain')body=`<label class="l">Where?</label><div class="chips" data-many="where">${PAINAT.map(p=>`<button type="button" class="chip" data-v="${esc(p)}" aria-pressed="false">${esc(p)}</button>`).join('')}</div><label class="l" for="pl">How much, out of 10 <span id="plv" style="float:right;font-family:Alice,serif;font-size:20px">4</span></label><input type="range" id="pl" min="0" max="10" value="4"><div class="scale"><span>0 none</span><span>10 the worst you can imagine</span></div>${note('What helps, or what makes it worse')}`;
   if(type=='mood')body=`<div class="mcard"><h3>Which words fit right now?</h3><p class="muted" style="margin:0">Pick as many as you like.</p><div class="tiles" data-many="words">${MOODS.map(m=>tile(m,MOODI[m],MOODC[m])).join('')}</div></div>
-  <div class="mcard"><h3>What's been part of it?</h3><p class="muted" style="margin:0">Optional. Anything on your mind today.</p>${ABOUT.map(([g,items])=>`<p class="grp">${g}</p><div class="tiles" data-many="about">${items.map(([v,svg])=>tile(v,svg,'#6B4451')).join('')}</div>`).join('')}</div>${note('In your own words','lown')}
-  <label class="l">If it's like this, tick it</label><div class="chips"><button type="button" class="chip care" data-flag="struggle" aria-pressed="false">I'm finding it really hard to cope</button><button type="button" class="chip care" data-flag="harm" aria-pressed="false">I've had thoughts of harming myself or my baby</button></div><div id="inl" aria-live="polite"></div>`;
+  <div class="mcard"><h3>What's been part of it?</h3><p class="muted" style="margin:0">Optional. Anything on your mind today.</p><div class="tiles" data-many="about">${ABOUT.flatMap(([g,items])=>items).map(([v,svg])=>tile(v,svg,'#6B4451')).join('')}</div></div>${note('In your own words','lown')}
+  <label class="l">Tick if either is true</label><div class="chips"><button type="button" class="chip care" data-flag="struggle" aria-pressed="false">I'm finding it really hard to cope</button><button type="button" class="chip care" data-flag="harm" aria-pressed="false">I've had thoughts of harming myself or my baby</button></div><div id="inl" aria-live="polite"></div>`;
   if(type=='scar')body=`<label class="l">Scar massage today</label><div class="step"><button type="button" data-sm="-1" aria-label="Less">−</button><b id="smv">0 min</b><button type="button" data-sm="1" aria-label="More">+</button></div><p class="muted">Leave at 0 if you didn't. Your midwife or physio can tell you when it's right to start.</p><label class="l">How does it feel?</label><div class="chips" data-many="feels">${SCARF.map(f=>`<button type="button" class="chip" data-v="${f}" aria-pressed="false">${f}</button>`).join('')}</div>${note('In your own words')}`;
-  if(type=='note')body=`<label class="l" for="ln">Note</label><textarea id="ln" placeholder="A question for the midwife, something that happened, an observation, or something that made you laugh"></textarea>`;
+  if(type=='note')body=`<label class="l" for="ln">Note</label><textarea id="ln" placeholder="A question for your midwife, something that happened, or something that made you laugh"></textarea>`;
   open(head+body+(type=='sleep'?'':time)+`<div class="row"><button class="btn wide" id="lsave">Save</button></div>`);
   if(type=='sleep')sleepDur();
   if(type=='feed')feedFields();
@@ -740,8 +779,9 @@ $('pane').addEventListener('click',ev=>{
     if(one){for(const o of c.parentElement.children)o.setAttribute('aria-pressed',o==c)}
     else c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!='true');
     if(draft.type=='feed')feedFields();
+    if(draft.type=='bleed'){const hv=picked('level')[0]=='4';$('binl').innerHTML=hv?'<div class="card" style="background:var(--plum);color:var(--sage);border:0;margin-top:12px"><b style="color:var(--pink)">Soaking a pad in an hour, or passing large clots?</b><p style="margin:4px 0 10px">Call 999 or go to A&amp;E.</p><a class="btn pink" href="tel:999" style="display:inline-block;text-decoration:none">Call 999</a></div>':''}
     if(draft.type=='mood'){const low=[...$('pane').querySelectorAll('[data-flag][aria-pressed=true],[data-v="Very low"][aria-pressed=true]')].length;
-      $('inl').innerHTML=low?'<div class="card" style="background:var(--plum);color:var(--sage);border:0;margin-top:14px"><h3 style="color:var(--pink)">You don\'t have to manage this alone</h3><p>If it would help to talk to someone, these are here for you right now.</p>'+routesHTML()+'</div>':''}
+      $('inl').innerHTML=low?'<div class="card" style="background:var(--plum);color:var(--sage);border:0;margin-top:14px"><h3 style="color:var(--pink)">You don\'t have to manage this alone</h3><p>These are here if you want to talk to someone.</p>'+routesHTML()+'</div>':''}
     return}
   if(t.id=='lsave')saveLog(false);
 });
@@ -758,7 +798,7 @@ function saveLog(){
   if(draft.timeEdited&&v('lt')){const [h,m]=v('lt').split(':').map(Number);at.setHours(h,m,0,0)}
   if(type=='sleep'){const r=sleepRange();if(!r){toast('Add both times');return}at=r.to;Object.assign(d,{hours:r.hours,from:r.from.toISOString(),to:r.to.toISOString(),quality:picked('sq'),note:v('ln')})}
   if(type=='feed'){const k=picked('kind')[0]||FEEDS[0];Object.assign(d,{kind:k,mins:isBottle(k)?'':v('fm'),ml:isBreast(k)?'':v('fml'),feel:picked('ffeel'),note:v('ln')})}
-  if(type=='bleed')Object.assign(d,{level:+(picked('level')[0]??2),note:v('ln')});
+  if(type=='bleed'){const p=picked('level')[0];if(p==null){toast('Choose one first');return}Object.assign(d,{level:+p,note:v('ln')})}
   if(type=='pain')Object.assign(d,{where:picked('where'),level:+$('pl').value,note:v('ln')});
   if(type=='mood'){const f=k=>$('pane').querySelector(`[data-flag="${k}"]`).getAttribute('aria-pressed')=='true';Object.assign(d,{words:picked('words'),about:picked('about'),own:v('lown'),struggle:f('struggle'),harm:f('harm')})}
   if(type=='scar')Object.assign(d,{feels:picked('feels'),note:v('ln')});
@@ -766,13 +806,13 @@ function saveLog(){
   const e={id:uid(),type,at:at.toISOString(),data:{...d}};
   S.entries.push(e);save();render();
   if(isLow(e)){support();return}
-  close();toast(TYPES[type][0]+' saved');
+  close();toast(TYPES[type][0]+' saved');setTimeout(careNudge,1200);
 }
 
 /* ---------- feed timer ---------- */
 function lastFeed(){return S.entries.filter(e=>e.type=='feed').sort((a,b)=>a.at<b.at?1:-1)[0]}
 function renderTimer(){
-  const box=$('timerbox');if(!box)return;
+  const box=$('timerbox');if(!box)return;if(!on('feed')&&!S.timer){box.innerHTML='';return}
   if(S.timer){const sec=Math.max(0,Math.floor((Date.now()-new Date(S.timer.start))/1000)),mm=Math.floor(sec/60),ss=sec%60;
     const html=`<div class="timer"><div><small>Feeding · ${esc(S.timer.kind)}</small><b id="tclock">${mm}:${pad(ss)}</b><small>Started ${hm(new Date(S.timer.start))}</small></div><div class="tbtns">${isBreast(S.timer.kind)?'<button class="btn ghost" id="tswitch">Switch side</button>':''}<button class="btn pink" id="tstop">Stop and save</button></div></div>`;
     if($('tclock'))$('tclock').textContent=`${mm}:${pad(ss)}`;else box.innerHTML=html;return}
@@ -789,8 +829,10 @@ setInterval(()=>{if(S&&view=='today')renderTimer()},1000);
 /* ---------- other events ---------- */
 document.addEventListener('click',ev=>{
   const t=ev.target;
+  if(t.closest('[data-demo]')){enterDemo();return}
+  if(t.closest('#demoexit')){exitDemo();return}
   const q=t.closest('[data-log]');if(q){logSheet(q.dataset.log);return}
-  if(t.closest('#goperi')){close();location.hash='help';setTimeout(()=>$('peri')?.scrollIntoView({block:'start',behavior:'smooth'}),150);return}
+  if(t.closest('#goperi,[data-goperi]')){close();location.hash='help';setTimeout(()=>$('peri')?.scrollIntoView({block:'start',behavior:'smooth'}),150);return}
   if(t.closest('[data-support]')||t.closest('#helpnow')){support();return}
   const del=t.closest('[data-del]');if(del){const i=S.entries.findIndex(e=>e.id==del.dataset.del);if(i>-1){S.entries.splice(i,1);save();render();toast('Entry deleted')}return}
   const f=t.closest('[data-f]');if(f){filter=f.dataset.f;renderDiary();return}
@@ -798,18 +840,20 @@ document.addEventListener('click',ev=>{
 });
 $('sheet').addEventListener('click',ev=>{if(ev.target.matches('.scrim'))close()});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape')close()});
-$('mslist').addEventListener('change',ev=>{const i=ev.target.dataset.mi;if(i==null)return;S.ms[i].d=ev.target.checked?ymd(new Date()):'';save();renderMs();if(ev.target.checked)toast('Well done. That counts.')});
+$('mslist').addEventListener('change',ev=>{const i=ev.target.dataset.mi;if(i==null)return;S.ms[i].d=ev.target.checked?ymd(new Date()):'';save();renderMs()});
 $('msadd').addEventListener('submit',ev=>{ev.preventDefault();const t=$('msnew').value.trim();if(!t)return;S.ms.push({t,d:''});$('msnew').value='';save();renderMs()});
 $('csave').onclick=()=>{for(const k of['mw','hv','gp'])S.contacts[k]=$('c-'+k).value.trim();save();renderHelp();$('csmsg').textContent='Saved.';setTimeout(()=>$('csmsg').textContent='',2000)};
-$('bsave').onclick=()=>{S.birth=$('birth').value;S.csec=$('csec').checked;save();render();$('dmsg').textContent='Saved.';setTimeout(()=>$('dmsg').textContent='',2000)};
+document.addEventListener('change',ev=>{const id=ev.target.id;if(!S)return;
+  if(id=='birth'){S.birth=ev.target.value;save();render()}
+  else if(id=='csec'||/^trk-/.test(id)){S.csec=$('csec').checked;S.track={...S.track};for(const k of['sleep','feed','bleed','pain'])S.track[k]=$('trk-'+k).checked;save();render()}});
 async function copy(txt,el,ok){try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(e){el.textContent='Your browser blocked copying.'}setTimeout(()=>el.textContent='',2500)}
-$('copy').onclick=()=>{const since=Date.now()-7*864e5,es=S.entries.filter(e=>new Date(e.at)>=since).sort((a,b)=>a.at<b.at?-1:1);
-  const rf=Object.keys(S.days).filter(d=>parse(d)>=new Date(since-864e5)).sort().flatMap(d=>{const r=S.days[d];return [r.hard&&`${dayName(d)} · Hardest: ${r.hard}`,r.helped&&`${dayName(d)} · Helped: ${r.helped}`].filter(Boolean)});
-  copy(['My recovery diary, last 7 days (my own notes, not a medical record)',...es.map(e=>{const [a,b]=describe(e);return `${dayName(ymd(new Date(e.at)))} ${hm(new Date(e.at))} · ${TYPES[e.type][0]}: ${a}${b?' ("'+b+'")':''}`}),...(rf.length?['','In my words',...rf]:[]),...(scriptText()?['','What I want to raise',scriptText()]:[])].join('\n'),$('cmsg'),'Copied. Paste it anywhere.')};
+$('copy').onclick=()=>{const since=Date.now()-7*864e5,es=S.entries.filter(e=>new Date(e.at)>=since&&vis(e.type)).sort((a,b)=>a.at<b.at?-1:1);
+  const rf=Object.keys(S.days).filter(d=>parse(d)>=new Date(since-864e5)).sort().flatMap(d=>{const r=S.days[d];return [r.hard&&`${dayName(d)} · Hardest: ${r.hard}`,r.easy&&`${dayName(d)} · Easiest: ${r.easy}`,r.helped&&`${dayName(d)} · Helped: ${r.helped}`].filter(Boolean)});
+  copy(['My recovery diary, last 7 days',...es.map(e=>{const [a,b]=describe(e);return `${dayName(ymd(new Date(e.at)))} ${hm(new Date(e.at))} · ${TYPES[e.type][0]}: ${a}${b?' ("'+b+'")':''}`}),...(rf.length?['','In my words',...rf]:[]),...(scriptText()?['','What I want to raise',scriptText()]:[])].join('\n'),$('cmsg'),'Copied. Paste it anywhere.')};
 $('export').onclick=()=>copy(JSON.stringify(S,null,2),$('dmsg'),'All your data is copied.');
 let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Tap again to delete everything';setTimeout(()=>{arm=0;$('wipe').textContent='Delete everything and withdraw consent'},5000);return}
   try{localStorage.removeItem(LS)}catch(e){}S=null;$('agree').checked=false;$('start').disabled=true;showConsent()};
-$('addex').onclick=()=>{
+function fillExamples(){
   const mk=(dd,h,m,type,data)=>{const d=new Date();d.setDate(d.getDate()-dd);d.setHours(h,m,0,0);return{id:uid(),type,at:d.toISOString(),data}};
   for(let i=6;i>=1;i--){S.entries.push(mk(i,3,10,'feed',{kind:FEEDS[i%2],mins:String(15+i),ml:'',note:''}),mk(i,7,30,'sleep',{hours:3+(6-i)*.5,note:''}),mk(i,9,0,'bleed',{level:i>3?2:1,note:''}),mk(i,11,15,'feed',{kind:'Bottle, expressed',mins:'',ml:String(60+i*5),note:''}),mk(i,14,0,'pain',{where:i>2?['Stitches or perineum']:['Afterpains'],level:Math.max(1,i-1),note:i==5?'Better after the ice pack':''}),mk(i,20,0,'mood',{words:i==4?['Tearful','Tired']:i<3?['Calm','Hopeful']:['Tired'],about:i==4?['Sleep','Feeding','My body']:i<3?['Partner','Time alone']:['Sleep','Baby'],own:i==4?'Cried in the shower. Felt better after talking to Mum.':'',struggle:false,harm:false}))}
   for(const e of S.entries)if(e.type=='sleep'&&!e.data.from){const to=new Date(e.at);e.data.from=new Date(to-e.data.hours*36e5).toISOString();e.data.to=to.toISOString();e.data.quality=e.data.hours>=4.5?['Deep']:['Broken']}
@@ -820,8 +864,31 @@ $('addex').onclick=()=>{
      fixAppt({who:'GP',kind:SIXWK,date:ymd(d(5))+'T10:30',tell:['I leak pee'],asks:['Should I take vitamin D?']}))}
   S.entries.push(mk(2,16,0,'note',{note:'Ask the health visitor about the rash on her cheek.'}));
   S.ms[0].d=ymd(new Date(Date.now()-5*864e5));S.ms[1].d=ymd(new Date(Date.now()-2*864e5));
-  save();render();toast('Example entries added');
+  
 };
+
+/* ---------- example diary: sample data in memory only, never saved ---------- */
+function demoToday(){
+  const now=Date.now(),mid=new Date();mid.setHours(0,15,0,0);const t0=Math.max(+mid,now-8*36e5),t1=now-5*6e4;
+  const at=f=>new Date(t0+(t1-t0)*f);
+  const add=(f,type,data)=>S.entries.push({id:uid(),type,at:at(f).toISOString(),data});
+  const sf=at(0),st=at(.3);
+  S.entries.push({id:uid(),type:'sleep',at:st.toISOString(),data:{hours:Math.max(.25,Math.round((st-sf)/36e5*4)/4),from:sf.toISOString(),to:st.toISOString(),quality:['Broken'],note:''}});
+  add(.35,'feed',{kind:'Breast, left',mins:'18',ml:'',feel:['Sore'],note:'Took a while to latch'});
+  add(.5,'bleed',{level:2,note:''});
+  add(.6,'pain',{where:['Afterpains'],level:3,note:'Eased with a hot water bottle'});
+  add(.75,'mood',{words:['Tired','Hopeful'],about:['Sleep','Partner'],own:'Slow start, but we made it outside.',struggle:false,harm:false});
+  add(.9,'feed',{kind:'Bottle, expressed',mins:'',ml:'90',feel:['Relaxed'],note:''});
+  S.days[ymd(new Date())]={hard:'Getting her to latch at 4am.',easy:'A short walk with the pram.',helped:'My partner made breakfast.',need:'An hour to nap this afternoon'};
+  for(const [n,r] of [[2,{hard:'Stitches stinging when I sat down.',easy:'Her bath. She loved it.',helped:'Ice pack and a long shower.'}],[3,{hard:'Visitors staying too long.',helped:'Mum held the baby so I could eat.'}]]){const d=new Date();d.setDate(d.getDate()-n);S.days[ymd(d)]=r}
+  S.debrief={stand:'How calm the midwife was when things sped up.',unclear:'Why I needed stitches.',questions:'Can I have a birth reflections appointment?'};
+  if(S.ms[4])S.ms[4].d=ymd(new Date(now-864e5));
+}
+function enterDemo(){if(REAL)return;REAL=S;S=blank();S.consent=REAL.consent;S.track={...S.track,...(REAL.track||{})};S.csec=!!REAL.csec;if(REAL.lock)S.lock=REAL.lock;
+  const b=new Date();b.setDate(b.getDate()-11);S.birth=ymd(b);S.people=[{n:'Mum',knows:true},{n:'Priya',knows:false}];
+  S.days[ymd(new Date(Date.now()-864e5))]={hard:'The 3am feed. I felt so alone.',helped:'A hot shower while my partner had the baby.',need:''};
+  fillExamples();demoToday();document.body.classList.add('demo-on');$('demoexit').hidden=false;close();location.hash='today';render();scrollTo(0,0)}
+function exitDemo(){if(!REAL)return;S=REAL;REAL=null;document.body.classList.remove('demo-on');$('demoexit').hidden=true;close();location.hash='today';render();scrollTo(0,0);toast('Back to your diary')}
 
 /* ---------- patterns: her data laid out, never interpreted ---------- */
 let prange=14;
@@ -839,7 +906,7 @@ function renderPat(){
   const r1=v=>String(Math.round(v*10)/10);
   const bars=(vals,max,c,lab)=>`<div class="vb" style="${cols}">${vals.map(v=>`<span title="${esc(lab(v))}">${v&&prange<=14?esc(lab(v)):''}<i class="${v?'':'z'}" style="height:${v?Math.max(4,v/max*88):0}%;--c:${c}"></i></span>`).join('')}</div>`+xl;
   const out=[];
-  const card=(t,body,fact)=>out.push(`<div class="card"><h3>${t}</h3>${fact?`<p class="fact">${esc(fact)}</p>`:''}${body}</div>`);
+  const card=(t,body,fact)=>(TK[t]&&!on(TK[t]))||out.push(`<div class="card"><h3>${t}</h3>${fact?`<p class="fact">${esc(fact)}</p>`:''}${body}</div>`);
   const none='<p class="muted">Nothing logged in this range.</p>';
 
   /* mood words */
@@ -851,7 +918,7 @@ function renderPat(){
   const donut=me.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Mood words chosen"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--cream)" stroke-width="20"/>${ring}<text x="60" y="58" text-anchor="middle" style="font:24px Alice,serif;fill:var(--ink)">${me.length}</text><text x="60" y="76" text-anchor="middle" style="font:11px 'Albert Sans',sans-serif;fill:var(--soft)">${me.length==1?'entry':'entries'}</text></svg><ul>${Object.entries(mw).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><i style="background:${MOODC[k]||'#7A5F68'}"></i>${esc(k)} <b>${v}</b></li>`).join('')}</ul></div>`:none;
   const ab={};for(const e of me)for(const a of e.data.about||[])ab[a]=(ab[a]||0)+1;const abm=Math.max(1,...Object.values(ab));
   const abh=Object.keys(ab).length?`<p class="muted" style="margin:16px 0 4px">What you said was part of it</p>`+Object.entries(ab).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/abm*100}%;--c:#8A6A9B"></i></span><span class="v">${v}</span></div>`).join(''):'';
-  card('Mood, in your words',donut+abh+
+  card('Your mood',donut+abh+
     (helped.length?`<p class="muted" style="margin:16px 0 0">What you said helped</p>${helped.map(d=>`<div class="quote">${esc(S.days[d].helped)}<small>${esc(dayName(d))}</small></div>`).join('')}`:''),
     me.length?`How often you chose each word`:'');
 
@@ -884,7 +951,7 @@ function renderPat(){
     const wh={};for(const e of pe)for(const w of e.data.where)wh[w]=(wh[w]||0)+1;
     const wm=Math.max(1,...Object.values(wh));
     const where=Object.keys(wh).length?`<p class="muted" style="margin:14px 0 4px">Where you noted it</p>`+Object.entries(wh).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="t"><i style="width:${v/wm*100}%;--c:#B07A55"></i></span><span class="v">${v}</span></div>`).join(''):'';
-    card('Pain',dp+where,`${pe.length} entries on ${loggedOn('pain')} days · each dot is one rating you gave`);
+    card('Pain',dp+where,'');
   }else card('Pain',none,'');
 
   /* bleeding */
@@ -939,6 +1006,18 @@ $('sendneed').onclick=async()=>{const t=(S.days[ymd(new Date())]||{}).need?.trim
   askSheet(msg)};
 /* backup when the phone's share menu isn't available or is blocked */
 const isAndroid=/Android/i.test(navigator.userAgent)||/[?&]android\b/.test(location.search);
+const CARE=['Had some water lately? Keep a glass within reach.','Grab a snack if you can. Something easy counts.','A little fresh air can help, even at an open window.','Take some deep breaths and practise a mini body scan to see where you\'re holding tension.'];
+function careNudge(){if(!S||S.lastCare==ymd(new Date())||$('sheet').classList.contains('on'))return;S.lastCare=ymd(new Date());save();
+  document.querySelector('.toast')?.remove();document.querySelector('.careb')?.remove();
+  const c=document.createElement('div');c.className='careb';c.setAttribute('role','status');c.innerHTML=`<p>${esc(CARE[Math.floor(Math.random()*CARE.length)])}</p><button type="button">Thanks</button>`;
+  c.querySelector('button').onclick=()=>c.remove();document.body.appendChild(c);setTimeout(()=>c.remove(),9000)}
+function updateSheet(){open(`<div class="hd"><h2>Share an update</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Write it your way. Nothing is sent until you press send.</p><textarea id="upd" style="min-height:170px" placeholder="e.g. A quick update from me: this week I've been feeling tired but hopeful. What would really help: someone to cook dinner on Tuesday."></textarea><div class="row"><button class="btn wide" id="updsend">Send</button></div><p class="msg" id="updmsg" aria-live="polite"></p>`)}
+document.addEventListener('click',async ev=>{
+  if(ev.target.closest('#shareup')){updateSheet();return}
+  if(ev.target.closest('#updsend')){const t=$('upd').value.trim();if(!t){$('updmsg').textContent='Write something first.';return}
+    if(navigator.share){try{await navigator.share({text:t});close();return}catch(e){if(e.name=='AbortError')return}}
+    askSheet(t)}
+});
 function askSheet(msg){const u=encodeURIComponent(msg),W='#FBF8F4';
   const G={msg:`<path d="M12 4C7 4 3 7.3 3 11.3c0 2.3 1.3 4.3 3.3 5.6L5.6 20l3.6-1.9c.9.2 1.8.3 2.8.3 5 0 9-3.3 9-7.3S17 4 12 4z" fill="${W}"/>`,
     wa:`<path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L3.6 20.5l4.4-1.2A8.4 8.4 0 1 0 12 3.5z" fill="none" stroke="${W}" stroke-width="1.8"/><path d="M9.2 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1.6 2 2.9 2.5.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.4 1.4-1.1 1.7-.6.3-1.6.4-3.6-.6-2.2-1.1-3.4-3.3-3.7-3.8-.3-.5-.8-1.6-.4-2.6z" fill="${W}"/>`,
@@ -964,7 +1043,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest('#askmore'))$('askco
 document.addEventListener('click',ev=>{if(ev.target.closest('#askcopy')){const t=$('askmsg').textContent;navigator.clipboard?.writeText(t).then(()=>$('askmsgok').textContent='Copied. Paste it in a message.',()=>{const r=document.createRange();r.selectNodeContents($('askmsg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('askmsgok').textContent='Your message is selected. Copy it from your phone\'s menu.'})}});
 
 /* ---------- backup, install, offline ---------- */
-$('backup').onclick=()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-recovery-diary-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);S.lastBackup=new Date().toISOString();save();$('dmsg').textContent='Backup saved to your downloads.';setTimeout(()=>$('dmsg').textContent='',3000)};
+$('backup').onclick=()=>{const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-recovery-diary-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);S.lastBackup=new Date().toISOString();save();renderHelp();$('dmsg').textContent='Backup saved to your downloads.';setTimeout(()=>$('dmsg').textContent='',3000)};
 $('restore').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const r=JSON.parse(await f.text());if(!r||!Array.isArray(r.entries)||!r.consent)throw 0;
   const ids=new Set(S.entries.map(e=>e.id));let n=0;for(const e of r.entries)if(e&&e.id&&TYPES[e.type]&&!ids.has(e.id)){S.entries.push(e);n++}
   if(!S.birth&&r.birth)S.birth=r.birth;for(const d in r.days||{})if(!S.days[d])S.days[d]={...r.days[d]};for(const k in S.debrief)if(!S.debrief[k]&&r.debrief?.[k])S.debrief[k]=String(r.debrief[k]);for(const p of r.people||[])if(p&&p.n&&!S.people.some(x=>x.n==p.n))S.people.push({n:String(p.n),knows:!!p.knows});if(r.csec)S.csec=true;for(const a of r.appts||[])if(a&&a.id&&!S.appts.some(x=>x.id==a.id))S.appts.push(fixAppt(a));for(const m of r.ms||[])if(m&&m.t&&!S.ms.some(x=>x.t==m.t))S.ms.push({t:String(m.t),d:m.d||''});else if(m&&m.d){const x=S.ms.find(x=>x.t==m.t);if(x&&!x.d)x.d=m.d}
@@ -979,7 +1058,7 @@ function renderBackup(){
   const el=$('bkup');if(!el)return;const last=S.lastBackup?+new Date(S.lastBackup):0,snooze=S.backupSnooze?+new Date(S.backupSnooze):0;
   const due=S.entries.length>0&&Date.now()-last>7*864e5&&Date.now()>snooze;
   el.hidden=!due;if(!due)return;
-  el.innerHTML=`<h3>Save a backup</h3><p class="muted">Your diary lives only on this phone. If you clear your browser or lose your phone, it can't be got back. A backup file keeps it safe.${last?` Your last backup was ${esc(ago(S.lastBackup))}.`:''}</p><div class="row"><button class="btn" id="dobk">Save a backup</button><button class="btn ghost" id="nobk">Later</button></div>`;
+  el.innerHTML=`<h3>Save a backup</h3><p class="muted">Your diary only lives on this phone. Save a backup so you don't lose it.${last?` Your last backup was ${esc(ago(S.lastBackup))}.`:''}</p><div class="row"><button class="btn" id="dobk">Save a backup</button><button class="btn ghost" id="nobk">Later</button></div>`;
 }
 document.addEventListener('click',ev=>{
   if(ev.target.closest('#dobk')){$('backup').click();renderBackup()}
@@ -1025,30 +1104,45 @@ $('lockf').addEventListener('submit',async ev=>{ev.preventDefault();const v=$('l
   if(await pinHash(v,S.lock.salt)===S.lock.hash){locked=false;lockTries=0;$('lock').hidden=true;setTimeout(installPop,600);return}
   lockTries++;$('lockpin').value='';$('lockmsg').textContent=lockTries>=3?'That\'s not it. Take your time, or see "Forgotten your PIN?" below.':'That\'s not it. Try again.'});
 $('lockhelp').onclick=()=>{$('lockroutes').innerHTML=$('lockroutes').innerHTML?'':routesHTML()};
-$('lockforgot').onclick=()=>{$('lockfg').innerHTML=$('lockfg').innerHTML?'':`<p class="lockmsg">To keep your diary private, the PIN can't be reset. You can delete this diary and start again, then use <b>Restore a backup</b> in Help if you saved one.</p><button class="btn danger wide" id="lockwipe">Delete this diary</button>`};
+$('lockforgot').onclick=()=>{const rc=!!(S.lock&&S.lock.rhash);
+  const wipe=`<p class="lockmsg">${rc?'Lost your code too? ':''}You can delete this diary and start again, then restore a backup if you have one.</p><button class="btn danger wide" id="lockwipe">Delete this diary</button>`;
+  $('lockfg').innerHTML=$('lockfg').innerHTML?'':(rc?`<form id="recf"><p class="lockmsg">Type your recovery code.</p><input type="text" id="reccode" autocomplete="off" autocapitalize="characters" aria-label="Recovery code" placeholder="e.g. PLUM-4827-FERN" style="font-size:20px;letter-spacing:.05em"><button class="btn pink wide" style="margin-top:10px">Use code</button><p class="lockmsg" id="recmsg" aria-live="polite"></p></form>`:'')+wipe};
+document.addEventListener('submit',async ev=>{if(ev.target.id!='recf')return;ev.preventDefault();const v=normCode($('reccode').value);if(!v||!S||!S.lock)return;
+  if(await pinHash(v,S.lock.rsalt)===S.lock.rhash){delete S.lock;save();locked=false;lockTries=0;$('lock').hidden=true;renderPin();pinSheet();toast('Code accepted. Set a new PIN.')}
+  else $('recmsg').textContent='That code doesn\'t match. Check it and try again.'});
 document.addEventListener('click',ev=>{if(!ev.target.closest('#lockwipe'))return;const b=ev.target.closest('#lockwipe');
   if(b.dataset.arm!='1'){b.dataset.arm='1';b.textContent='Tap again to delete everything';return}
   try{localStorage.removeItem(LS)}catch(e){}S=null;locked=false;$('lock').hidden=true;showConsent()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(S&&S.lock&&!locked&&hiddenAt&&Date.now()-hiddenAt>2*6e4)lockNow()});
-function renderPin(){const r=$('pinrow');if(!r||!S)return;
-  r.innerHTML=S.lock?`<span class="msg" style="flex-basis:100%;margin:0 0 4px">PIN is on.</span><button class="btn ghost" id="pinset">Change PIN</button><button class="btn ghost" id="pinoff">Turn off</button>`:`<button class="btn ghost" id="pinset">Set a PIN</button>`}
+function renderPin(){const r=$('pinrow');if(!r||!S)return;if($('st-pin'))$('st-pin').textContent=S.lock?'On':'Off';
+  r.innerHTML=S.lock?`<span class="msg" style="flex-basis:100%;margin:0 0 4px">PIN is on.</span><button class="btn ghost" id="pinset">Change PIN</button>${S.lock.code?'<button class="btn ghost" id="pincode">Show recovery code</button>':''}<button class="btn ghost" id="pinoff">Turn off</button>`:`<button class="btn ghost" id="pinset">Set a PIN</button>`}
+const CW=['PLUM','FERN','MOSS','SAGE','ROSE','WREN','DOVE','PEAR','LARK','MINT','OAK','IRIS','BIRCH','HONEY','MAPLE','ROBIN'];
+function rnd(n){try{return crypto.getRandomValues(new Uint32Array(1))[0]%n}catch(e){return Math.floor(Math.random()*n)}}
+function makeCode(){return CW[rnd(CW.length)]+'-'+String(rnd(10000)).padStart(4,'0')+'-'+CW[rnd(CW.length)]}
+const normCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function codeSheet(code){open(`<div class="hd"><h2>Your recovery code</h2></div><p class="muted">If you forget your PIN, this code gets you back in. Screenshot it or write it down. You can see it again in Support, under Lock with a PIN.</p><div class="script" style="text-align:center;font-size:26px;letter-spacing:.06em" id="rcode">${esc(code)}</div><div class="row"><button class="btn ghost" id="rcopy">Copy</button><span class="msg" id="rcmsg" aria-live="polite"></span></div><div class="row"><button class="btn wide" data-close>I've saved it</button></div>`)}
 function pinSheet(){open(`<div class="hd"><h2>${S.lock?'Change your <span class="keep">PIN</span>':'Set a <span class="keep">PIN</span>'}</h2><button class="x" data-close aria-label="Close">×</button></div>
-  <p class="muted">4 to 6 numbers. Pick something you'll remember: it can't be reset, only removed by deleting the diary.</p>
+  <p class="muted">4 to 6 numbers. You'll get a recovery code in case you forget it.</p>
   <label class="l" for="pin1">New PIN</label><input type="password" id="pin1" inputmode="numeric" maxlength="6" autocomplete="off">
   <label class="l" for="pin2">Type it again</label><input type="password" id="pin2" inputmode="numeric" maxlength="6" autocomplete="off">
   <p class="msg" id="pinmsg" aria-live="polite"></p><div class="row"><button class="btn wide" id="pinsave">Save PIN</button></div>`)}
 document.addEventListener('click',async ev=>{const t=ev.target;
+  if(t.closest('#rcopy'))copy($('rcode').textContent,$('rcmsg'),'Copied.');
+  if(t.closest('#pincode')&&S.lock&&S.lock.code)codeSheet(S.lock.code);
   if(t.closest('#pinset'))pinSheet();
   if(t.closest('#pinoff')){if(!confirm('Turn off the PIN lock?'))return;delete S.lock;save();renderPin();toast('PIN turned off')}
   if(t.closest('#pinsave')){const a=$('pin1').value.trim(),b=$('pin2').value.trim();
     if(!/^\d{4,6}$/.test(a)){$('pinmsg').textContent='Use 4 to 6 numbers.';return}
     if(a!==b){$('pinmsg').textContent='Those don\'t match. Try again.';return}
-    const salt=uid()+uid();S.lock={salt,hash:await pinHash(a,salt)};save();close();renderPin();toast('PIN set')}});
-function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=true;$('title').hidden=false}
+    const salt=uid()+uid(),code=makeCode(),rsalt=uid()+uid();S.lock={salt,hash:await pinHash(a,salt),rsalt,rhash:await pinHash(normCode(code),rsalt),code};save();renderPin();codeSheet(code)}});
+function showConsent(){$('main').hidden=true;$('main').style.display='none';$('consent').hidden=true;$('trackp').hidden=true;$('title').hidden=false}
 $('begin').onclick=()=>{$('title').hidden=true;$('consent').hidden=false;scrollTo(0,0)};
 function showMain(){$('consent').hidden=true;$('main').hidden=false;$('main').style.display='flex';route();render();persist();renderPin();if(S.lock)lockNow();setTimeout(installPop,1200)}
 $('agree').onchange=()=>{$('start').disabled=!$('agree').checked};
-$('start').onclick=()=>{S=blank();S.consent=new Date().toISOString();save();showMain()};
+$('start').onclick=()=>{S=blank();S.consent=new Date().toISOString();save();showTrack()};
+function showTrack(){$('consent').hidden=true;$('trackp').hidden=false;$('tgrid').innerHTML=TRK.map(([k,t,sub])=>`<button type="button" class="ttile${k=='scar'?' wide':''}" data-trk="${k}" aria-pressed="${on(k)}"><b>${t}</b><small>${sub}</small><i aria-hidden="true"></i></button>`).join('');scrollTo(0,0)}
+$('tgrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-trk]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!='true'))});
+$('tstart').onclick=()=>{for(const b of $('tgrid').children){const k=b.dataset.trk,v=b.getAttribute('aria-pressed')=='true';if(k=='scar')S.csec=v;else S.track[k]=v}save();$('trackp').hidden=true;showMain()};
 S=load();S?showMain():showConsent();
 }
 </script>
