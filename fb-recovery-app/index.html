@@ -1015,7 +1015,7 @@ $('prep').addEventListener('click',ev=>{const t=ev.target,P=AP(),g=a=>t.closest(
   else if(t.closest('#pnext'))pstep=pstep==3&&pastA(AP())?5:Math.min(PSTEPS,pstep+1);
   else if(t.closest('#pback'))pstep=Math.max(0,pstep-1);
   else if(t.closest('#pcopy')){copy(scriptText(),$('smsg'),'Copied.');return}
-  else if(t.closest('#pshare')){navigator.share({text:scriptText()}).catch(()=>{});return}
+  else if(t.closest('#pshare')){navigator.share({text:scriptText()}).catch(e=>{if(e.name!='AbortError')copy(scriptText(),$('smsg'),'Copied instead. Paste it anywhere.')});return}
   else if(t.closest('#pfull')){const o=document.createElement('div');o.className='fullscript';o.setAttribute('role','dialog');o.setAttribute('aria-label','What to say');o.innerHTML=`<button class="btn ghost" data-fclose>Close</button>${apptLabel()?`<small>${esc(apptLabel())}</small>`:''}<div class="fs">${scriptHTML()}</div>`;o.onclick=e=>{if(e.target.closest('[data-fclose]'))o.remove()};document.body.appendChild(o);return}
   else if(t.closest('#pdel')){open(`<div class="hd"><h2>Delete this appointment?</h2><button class="x" data-close aria-label="Close">×</button></div><p class="muted">Its notes will be deleted too.</p><div class="row"><button class="btn danger wide" id="apdelyes">Delete</button><button class="btn ghost wide" data-close>Keep it</button></div>`);return}
   else if(t.closest('#apnew')){const a=fixAppt({});S.appts.push(a);save();location.hash='ms-prep-'+a.id;return}
